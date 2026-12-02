@@ -91,6 +91,7 @@ details p{font-size:14px;color:var(--muted)}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
 .tbl th,.tbl td{text-align:left;padding:6px 6px;border-top:1px solid var(--line);vertical-align:top}
 .tbl th{white-space:nowrap}
+.tbl.prix th{white-space:normal;width:38%}
 .src{font-size:13px;color:var(--muted)}
 details.calc{margin:0 0 12px}
 .tr{font-size:12px;color:var(--muted);margin-top:1px}
@@ -546,6 +547,16 @@ summary::marker{color:var(--gold)}
       <summary>🔓 Recherche Duel : débloquer les 9 coffres</summary>
       <p><b>À retenir :</b> sans recherche, seuls les 3 premiers coffres du duel sont accessibles. Les coffres 4 à 9 se débloquent dans l'arbre <b>Duel d'Alliance</b> de la recherche. Monte d'abord chaque case au niveau indiqué sur l'image, de haut en bas, sans dépasser.</p>
       <div style="text-align:center"><img src="/img/arbre-duel.webp" width="480" height="1173" loading="lazy" alt="" style="max-width:min(100%,340px);height:auto;border-radius:12px"></div>
+      <p><b>Prix d'un niveau</b>, en médailles d'honneur :</p>
+      <table class="tbl prix">
+        <tr><th>Info, Accélérations, Recrutement</th><td>Niv. 1 à 3 : 100<br>Niv. 4 à 6 : 200<br><b>Total : 900 chacune</b></td></tr>
+        <tr><th>Récompenses Avancées</th><td><b>Total : 1 000</b> (un seul niveau)</td></tr>
+        <tr><th>Maître du Duel</th><td>Niv. 1 et 2 : 300<br>Niv. 3 et 4 : 600<br>Niv. 5 et 6 : 900<br>Niv. 7 et 8 : 1 200<br>Niv. 9 et 10 : 1 500<br><b>Total : 9 000</b></td></tr>
+        <tr><th>Bâtiments, Tech</th><td>Niv. 1 et 2 : 300<br>Niv. 3 et 4 : 600<br>Niv. 5 : 900<br><b>Total : 2 700 chacune</b></td></tr>
+        <tr><th>Entraînement, Élimination</th><td>Niv. 1 et 2 : 300<br>Niv. 3 et 4 : 600<br>Niv. 5 : 900<br>Niv. 6 : 1 200<br><b>Total : 3 900 chacune</b></td></tr>
+        <tr><th>Super Récompense</th><td><b>Total : 5 000</b> (un seul niveau)</td></tr>
+        <tr><th>Les 9 coffres</th><td><b>Total : 30 900</b></td></tr>
+      </table>
       <ul>
         <li>Les niveaux affichés sur l'image sont le <b>minimum</b> à atteindre. Sous chaque case : le total de <b>médailles d'honneur</b> pour l'amener à ce niveau en partant de zéro.</li>
         <li><b>Coffre violet</b> (Récompenses Avancées) : les 3 cases du haut au niveau 6 débloquent les <b>coffres 4 à 6</b> (660 K, 1 M et 2,3 M points). Coût : <b>3 700 médailles d'honneur</b>.</li>
