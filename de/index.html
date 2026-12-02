@@ -57,6 +57,11 @@ details p{font-size:14px;color:var(--muted)}
 .page details{margin-top:8px}
 .page details ul,.card ul,.card ol{margin:8px 0 4px;padding-left:20px}
 .page li{margin:5px 0;font-size:14.5px}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.wk div{hyphens:auto;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px}
+.wk b{display:block;font-family:var(--serif);font-size:14.5px}
+.wk .x2{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12.5px}
+.wk .sat{border-color:var(--gold)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
 .card h3{margin:0 0 6px;font-size:15px}
 .card p{margin:6px 0;font-size:14.5px}
@@ -527,11 +532,45 @@ summary::marker{color:var(--gold)}
       <div style="overflow-x:auto"><table class="tbl" id="ra"></table></div>
       <p class="src">Plan im Spiel abgelesen, Uhrzeiten in MEZ (Winterzeit). Greif = Montagsthema, Schloss = Dienstag, Forschung = Mittwoch, Helden = Donnerstag, Soldaten = Freitag.</p>
     </details>
+    <details>
+      <summary>🎯 Die Zeitfenster, die doppelt zählen</summary>
+      <p><b>Merk dir:</b> von Montag bis Freitag hat das Wettrüsten <b>dasselbe Thema wie das Duell</b> von <b>21 bis 1 Uhr</b> und von <b>1 bis 5 Uhr</b> (MEZ, Winterzeit). Dieselbe Ausgabe bringt dann Punkte in beiden Events.</p>
+      <div class="wk">
+        <div><b>🦅 Montag</b>Ausdauer, Intel-Aufgaben, Bestienkerne, Sammeln<br><span class="x2">×2 · 1⁠–⁠5 Uhr · 21⁠–⁠1 Uhr</span></div>
+        <div><b>🏰 Dienstag</b>Baubeschleuniger, Baugeschenke, UR-Wagen und -Kopfgelder<br><span class="x2">×2 · 1⁠–⁠5 Uhr · 21⁠–⁠1 Uhr</span></div>
+        <div><b>🔬 Mittwoch</b>Forschungsbeschleuniger, Ehrenmedaillen, abgeschlossene Forschungen<br><span class="x2">×2 · 1⁠–⁠5 Uhr · 21⁠–⁠1 Uhr</span></div>
+        <div><b>🦸 Donnerstag</b>Rekrutierungen, Heldenfragmente, Fertigkeitsmedaillen<br><span class="x2">×2 · 1⁠–⁠5 Uhr · 21⁠–⁠1 Uhr</span></div>
+        <div><b>🛡️ Freitag</b>Soldaten, Trainingsbeschleuniger, Ausrüstungsbeförderung<br><span class="x2">×2 · 1⁠–⁠5 Uhr · 21⁠–⁠1 Uhr</span></div>
+        <div class="sat"><b>⚔️ Samstag</b>Kampf: alle Beschleuniger zählen fürs Duell. Folge den R4 und dem R5.</div>
+        <div><b>😴 Sonntag</b>Ruhetag: bereite deine Intel-Aufgaben und dein Sammeln für Montag vor.</div>
+      </div>
+      <p class="src">Eselsbrücke: „Abends und nachts zählt doppelt“. Jedes Zeitfenster steht in der Wettrüsten-Tabelle oben. Maßgeblich ist der Timer im Spiel.</p>
+    </details>
+    <details>
+      <summary>🦸 Helden-Spickzettel: Donnerstag oder Freitag?</summary>
+      <table class="tbl">
+        <tr><th>🦸 Donnerstag<br>(Helden)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Rekrutierung</b>: Rekrutierungstickets (je 1.500 Pkt).</li>
+          <li><b>Sterne</b>: Heldenfragmente (UR 10.000, SSR 3.500, SR 1.000), auch die für diesen Tag aufgehobenen universellen UR-Fragmente.</li>
+          <li><b>Fertigkeiten</b>: Fertigkeitsmedaillen.</li>
+        </ul></td></tr>
+        <tr><th>🛡️ Freitag<br>(Soldaten)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Ausrüstung</b>: Beförderung mit Roheisen (75 Pkt) und Erz (45 Pkt). Diese Materialien bringen nur am Freitag Punkte.</li>
+          <li>Soldaten trainieren und aufwerten.</li>
+        </ul></td></tr>
+      </table>
+      <ul>
+        <li><b>Donnerstag = der Held selbst</b> (wer er ist, seine Sterne, seine Fertigkeiten). <b>Freitag = was er trägt</b> (seine Ausrüstung) und seine Soldaten.</li>
+        <li>An beiden Tagen am besten zwischen 21 und 5 Uhr ausgeben: dann zählt auch das Wettrüsten.</li>
+        <li>Eine Schwert-Beförderung an einem anderen Tag als Freitag verschenkt fast 470.000 Punkte.</li>
+        <li>Im Spiel prüfen: ob Helden-EP am Donnerstag auch Punkte bringen (EP-Truhen bringen sehr wenig).</li>
+      </ul>
+    </details>
     </div>
 
     <div class="card key cta"><h3>🏆 Und die Rangliste?</h3><p>Beteiligung, Stärke und Truhenverteilung der Allianz: <button type="button" class="tab" id="go-rank">zur Rangliste →</button></p></div>
 
-    <p class="src">Quellen: Allianz-Ankündigungen [LoVS] vom 31. Oktober bis 9. November 2026, Ablesungen im Spiel; <a href="https://www.toplordsintel.com/guides/alliance-duel" rel="noopener">Top Lords Intel</a>, <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a>, <a href="https://toplordswiki.com/guides/beginner-tips/" rel="noopener">toplordswiki</a>, <a href="https://tap-guides.com/2026/07/31/top-lords-beginner-guide/" rel="noopener">Tap Guides</a>, <a href="https://top-lords.wiki/alliance/city" rel="noopener">top-lords.wiki</a>, <a href="https://www.toplordsintel.com/guides/cities" rel="noopener">Top Lords Intel (Städte)</a>, <a href="https://www.toplordsintel.com/guides/plunder" rel="noopener">Top Lords Intel (Plünderung und Wagen)</a>, <a href="https://www.ldshop.gg/ru/blog/top-lords/top-lords-gear-crafting-and-upgrading-guide.html" rel="noopener">LDShop (Schmiede)</a>; Tipp-Notizbuch von ThoFy. Zahlen können sich mit Spiel-Updates ändern. Letzte Überarbeitung: 13. November 2026 (Tipps nach Themen geordnet).</p>
+    <p class="src">Quellen: Allianz-Ankündigungen [LoVS] vom 31. Oktober bis 9. November 2026, Ablesungen im Spiel; <a href="https://www.toplordsintel.com/guides/alliance-duel" rel="noopener">Top Lords Intel</a>, <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a>, <a href="https://toplordswiki.com/guides/beginner-tips/" rel="noopener">toplordswiki</a>, <a href="https://tap-guides.com/2026/07/31/top-lords-beginner-guide/" rel="noopener">Tap Guides</a>, <a href="https://top-lords.wiki/alliance/city" rel="noopener">top-lords.wiki</a>, <a href="https://www.toplordsintel.com/guides/cities" rel="noopener">Top Lords Intel (Städte)</a>, <a href="https://www.toplordsintel.com/guides/plunder" rel="noopener">Top Lords Intel (Plünderung und Wagen)</a>, <a href="https://www.ldshop.gg/ru/blog/top-lords/top-lords-gear-crafting-and-upgrading-guide.html" rel="noopener">LDShop (Schmiede)</a>; Tipp-Notizbuch von ThoFy. Zahlen können sich mit Spiel-Updates ändern. Letzte Überarbeitung: 2. Dezember 2026 (doppelt zählende Zeitfenster, Helden-Spickzettel).</p>
   </section>
 
   <section class="page" id="page-mine" hidden>

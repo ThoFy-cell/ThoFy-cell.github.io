@@ -57,6 +57,11 @@ details p{font-size:14px;color:var(--muted)}
 .page details{margin-top:8px}
 .page details ul,.card ul,.card ol{margin:8px 0 4px;padding-left:20px}
 .page li{margin:5px 0;font-size:14.5px}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.wk div{hyphens:auto;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px}
+.wk b{display:block;font-family:var(--serif);font-size:14.5px}
+.wk .x2{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12.5px}
+.wk .sat{border-color:var(--gold)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
 .card h3{margin:0 0 6px;font-size:15px}
 .card p{margin:6px 0;font-size:14.5px}
@@ -527,11 +532,45 @@ summary::marker{color:var(--gold)}
       <div style="overflow-x:auto"><table class="tbl" id="ra"></table></div>
       <p class="src">Schedule read in game, Paris time (winter). Griffin = Monday's theme, Castle = Tuesday, Research = Wednesday, Heroes = Thursday, Soldiers = Friday.</p>
     </details>
+    <details>
+      <summary>🎯 The slots that count double</summary>
+      <p><b>Remember:</b> from Monday to Friday, Race to Ace has <b>the same theme as the duel</b> from <b>9 pm to 1 am</b> and from <b>1 am to 5 am</b> (Paris time, winter). The same spending then scores points in both events.</p>
+      <div class="wk">
+        <div><b>🦅 Monday</b>Stamina, Intel Tasks, Beast Cores, gathering<br><span class="x2">×2 · 1⁠–⁠5 am · 9 pm⁠–⁠1 am</span></div>
+        <div><b>🏰 Tuesday</b>Construction speed-ups, building completion gifts, UR wagons and bounties<br><span class="x2">×2 · 1⁠–⁠5 am · 9 pm⁠–⁠1 am</span></div>
+        <div><b>🔬 Wednesday</b>Research speed-ups, Honor Medals, finished research<br><span class="x2">×2 · 1⁠–⁠5 am · 9 pm⁠–⁠1 am</span></div>
+        <div><b>🦸 Thursday</b>Recruitments, hero shards, Skill Medals<br><span class="x2">×2 · 1⁠–⁠5 am · 9 pm⁠–⁠1 am</span></div>
+        <div><b>🛡️ Friday</b>Soldiers, training speed-ups, gear promotion<br><span class="x2">×2 · 1⁠–⁠5 am · 9 pm⁠–⁠1 am</span></div>
+        <div class="sat"><b>⚔️ Saturday</b>Combat: all speed-ups count for the duel. Follow the R4s and the R5.</div>
+        <div><b>😴 Sunday</b>Rest: prepare your Intel Tasks and gathering for Monday.</div>
+      </div>
+      <p class="src">Memory trick: “evening and night count double”. Each slot is detailed in the Race to Ace table above. The in-game timer is what counts.</p>
+    </details>
+    <details>
+      <summary>🦸 Hero sheet: Thursday or Friday?</summary>
+      <table class="tbl">
+        <tr><th>🦸 Thursday<br>(Heroes)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Recruitment</b>: recruitment tickets (1,500 pts each).</li>
+          <li><b>Stars</b>: hero shards (UR 10,000, SSR 3,500, SR 1,000), including universal UR shards saved for this day.</li>
+          <li><b>Skills</b>: Skill Medals.</li>
+        </ul></td></tr>
+        <tr><th>🛡️ Friday<br>(Soldiers)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Gear</b>: promotion with pig iron (75 pts) and ore (45 pts). These materials only score points on Friday.</li>
+          <li>Training and upgrading soldiers.</li>
+        </ul></td></tr>
+      </table>
+      <ul>
+        <li><b>Thursday = the hero itself</b> (who it is, its stars, its skills). <b>Friday = what it wears</b> (its gear) and its soldiers.</li>
+        <li>On both days, spend preferably between 9 pm and 5 am: Race to Ace counts too.</li>
+        <li>A Sword promotion done on any day other than Friday wastes nearly 470,000 points.</li>
+        <li>To check in game: whether hero EXP also scores points on Thursday (EXP chests score very little).</li>
+      </ul>
+    </details>
     </div>
 
     <div class="card key cta"><h3>🏆 And the ranking?</h3><p>Participation, power and chest sharing in the alliance: <button type="button" class="tab" id="go-rank">see the ranking →</button></p></div>
 
-    <p class="src">Sources: [LoVS] alliance announcements from 31 October to 9 November 2026, readings taken in game; <a href="https://www.toplordsintel.com/guides/alliance-duel" rel="noopener">Top Lords Intel</a>, <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a>, <a href="https://toplordswiki.com/guides/beginner-tips/" rel="noopener">toplordswiki</a>, <a href="https://tap-guides.com/2026/07/31/top-lords-beginner-guide/" rel="noopener">Tap Guides</a>, <a href="https://top-lords.wiki/alliance/city" rel="noopener">top-lords.wiki</a>, <a href="https://www.toplordsintel.com/guides/cities" rel="noopener">Top Lords Intel (cities)</a>, <a href="https://www.toplordsintel.com/guides/plunder" rel="noopener">Top Lords Intel (plunder and wagons)</a>, <a href="https://www.ldshop.gg/ru/blog/top-lords/top-lords-gear-crafting-and-upgrading-guide.html" rel="noopener">LDShop (forge)</a>; ThoFy's tip notebook. Numbers may change with game updates. Last revised: 13 November 2026 (tips grouped by theme).</p>
+    <p class="src">Sources: [LoVS] alliance announcements from 31 October to 9 November 2026, readings taken in game; <a href="https://www.toplordsintel.com/guides/alliance-duel" rel="noopener">Top Lords Intel</a>, <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a>, <a href="https://toplordswiki.com/guides/beginner-tips/" rel="noopener">toplordswiki</a>, <a href="https://tap-guides.com/2026/07/31/top-lords-beginner-guide/" rel="noopener">Tap Guides</a>, <a href="https://top-lords.wiki/alliance/city" rel="noopener">top-lords.wiki</a>, <a href="https://www.toplordsintel.com/guides/cities" rel="noopener">Top Lords Intel (cities)</a>, <a href="https://www.toplordsintel.com/guides/plunder" rel="noopener">Top Lords Intel (plunder and wagons)</a>, <a href="https://www.ldshop.gg/ru/blog/top-lords/top-lords-gear-crafting-and-upgrading-guide.html" rel="noopener">LDShop (forge)</a>; ThoFy's tip notebook. Numbers may change with game updates. Last revised: 2 December 2026 (double-count slots, hero sheet).</p>
   </section>
 
   <section class="page" id="page-mine" hidden>

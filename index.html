@@ -57,6 +57,11 @@ details p{font-size:14px;color:var(--muted)}
 .page details{margin-top:8px}
 .page details ul,.card ul,.card ol{margin:8px 0 4px;padding-left:20px}
 .page li{margin:5px 0;font-size:14.5px}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.wk div{hyphens:auto;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px}
+.wk b{display:block;font-family:var(--serif);font-size:14.5px}
+.wk .x2{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12.5px}
+.wk .sat{border-color:var(--gold)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
 .card h3{margin:0 0 6px;font-size:15px}
 .card p{margin:6px 0;font-size:14.5px}
@@ -527,11 +532,45 @@ summary::marker{color:var(--gold)}
       <div style="overflow-x:auto"><table class="tbl" id="ra"></table></div>
       <p class="src">Planning relevé dans le jeu, heures de Paris (hiver). Griffon = jour du lundi, Château = mardi, Recherche = mercredi, Héros = jeudi, Soldats = vendredi.</p>
     </details>
+    <details>
+      <summary>🎯 Les créneaux qui comptent double</summary>
+      <p><b>À retenir :</b> du lundi au vendredi, la course aux armements a <b>le même thème que le duel</b> de <b>21 h à 1 h</b> et de <b>1 h à 5 h</b> (heure de Paris, hiver). Une même dépense rapporte alors des points dans les deux événements.</p>
+      <div class="wk">
+        <div><b>🦅 Lundi</b>Endurance, tâches d'Intel, noyaux de bête, récolte<br><span class="x2">×2 · 1 h⁠–⁠5 h · 21 h⁠–⁠1 h</span></div>
+        <div><b>🏰 Mardi</b>Accélérateurs de construction, cadeaux de chantier, wagons et primes UR<br><span class="x2">×2 · 1 h⁠–⁠5 h · 21 h⁠–⁠1 h</span></div>
+        <div><b>🔬 Mercredi</b>Accélérateurs de recherche, médailles d'honneur, fins de recherche<br><span class="x2">×2 · 1 h⁠–⁠5 h · 21 h⁠–⁠1 h</span></div>
+        <div><b>🦸 Jeudi</b>Recrutements, fragments de héros, médailles de compétence<br><span class="x2">×2 · 1 h⁠–⁠5 h · 21 h⁠–⁠1 h</span></div>
+        <div><b>🛡️ Vendredi</b>Soldats, accélérateurs d'entraînement, promotion d'équipement<br><span class="x2">×2 · 1 h⁠–⁠5 h · 21 h⁠–⁠1 h</span></div>
+        <div class="sat"><b>⚔️ Samedi</b>Combat : tous les accélérateurs comptent pour le duel. Suis les R4 et le R5.</div>
+        <div><b>😴 Dimanche</b>Repos : prépare tes tâches d'Intel et tes récoltes pour lundi.</div>
+      </div>
+      <p class="src">Moyen mnémotechnique : « le soir et la nuit, c'est double ». Le détail de chaque créneau est dans le tableau de la course aux armements ci-dessus. Le minuteur du jeu fait foi.</p>
+    </details>
+    <details>
+      <summary>🦸 Fiche Héros : jeudi ou vendredi ?</summary>
+      <table class="tbl">
+        <tr><th>🦸 Jeudi<br>(Héros)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Recrutement</b> : tickets de recrutement (1 500 pts chacun).</li>
+          <li><b>Étoiles</b> : fragments de héros (UR 10 000, SSR 3 500, SR 1 000), y compris les fragments universels UR gardés pour ce jour.</li>
+          <li><b>Compétences</b> : médailles de compétence.</li>
+        </ul></td></tr>
+        <tr><th>🛡️ Vendredi<br>(Soldats)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Équipement</b> : promotion avec fonte brute (75 pts) et minerai (45 pts). Ces matériaux ne rapportent des points que le vendredi.</li>
+          <li>Entraînement et amélioration des soldats.</li>
+        </ul></td></tr>
+      </table>
+      <ul>
+        <li><b>Jeudi = le héros lui-même</b> (qui il est, ses étoiles, ses compétences). <b>Vendredi = ce qu'il porte</b> (son équipement) et ses soldats.</li>
+        <li>Les deux jours, dépense de préférence entre 21 h et 5 h : la course aux armements compte aussi.</li>
+        <li>Une promotion d'Épée faite un autre jour que le vendredi, c'est près de 470 000 points perdus.</li>
+        <li>À vérifier dans le jeu : si l'EXP de héros rapporte aussi des points le jeudi (les coffres d'EXP rapportent très peu).</li>
+      </ul>
+    </details>
     </div>
 
     <div class="card key cta"><h3>🏆 Et le classement ?</h3><p>Participation, puissance et partage des coffres de l'alliance : <button type="button" class="tab" id="go-rank">voir le classement →</button></p></div>
 
-    <p class="src">Sources : annonces d'alliance [LoVS] du 31 octobre au 9 novembre 2026, relevés faits dans le jeu ; <a href="https://www.toplordsintel.com/guides/alliance-duel" rel="noopener">Top Lords Intel</a>, <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a>, <a href="https://toplordswiki.com/guides/beginner-tips/" rel="noopener">toplordswiki</a>, <a href="https://tap-guides.com/2026/07/31/top-lords-beginner-guide/" rel="noopener">Tap Guides</a>, <a href="https://top-lords.wiki/alliance/city" rel="noopener">top-lords.wiki</a>, <a href="https://www.toplordsintel.com/guides/cities" rel="noopener">Top Lords Intel (villes)</a>, <a href="https://www.toplordsintel.com/guides/plunder" rel="noopener">Top Lords Intel (pillage et chariots)</a>, <a href="https://www.ldshop.gg/ru/blog/top-lords/top-lords-gear-crafting-and-upgrading-guide.html" rel="noopener">LDShop (forge)</a> ; carnet d'astuces de ThoFy. Les chiffres peuvent changer avec les mises à jour du jeu. Dernière révision : 13 novembre 2026 (astuces regroupées par thème).</p>
+    <p class="src">Sources : annonces d'alliance [LoVS] du 31 octobre au 9 novembre 2026, relevés faits dans le jeu ; <a href="https://www.toplordsintel.com/guides/alliance-duel" rel="noopener">Top Lords Intel</a>, <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a>, <a href="https://toplordswiki.com/guides/beginner-tips/" rel="noopener">toplordswiki</a>, <a href="https://tap-guides.com/2026/07/31/top-lords-beginner-guide/" rel="noopener">Tap Guides</a>, <a href="https://top-lords.wiki/alliance/city" rel="noopener">top-lords.wiki</a>, <a href="https://www.toplordsintel.com/guides/cities" rel="noopener">Top Lords Intel (villes)</a>, <a href="https://www.toplordsintel.com/guides/plunder" rel="noopener">Top Lords Intel (pillage et chariots)</a>, <a href="https://www.ldshop.gg/ru/blog/top-lords/top-lords-gear-crafting-and-upgrading-guide.html" rel="noopener">LDShop (forge)</a> ; carnet d'astuces de ThoFy. Les chiffres peuvent changer avec les mises à jour du jeu. Dernière révision : 2 décembre 2026 (créneaux qui comptent double, fiche Héros).</p>
   </section>
 
   <section class="page" id="page-mine" hidden>
