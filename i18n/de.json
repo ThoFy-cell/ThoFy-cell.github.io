@@ -404,5 +404,20 @@
  "<b>À retenir :</b> sans recherche, seuls les 3 premiers coffres du duel sont accessibles. Les coffres 4 à 9 se débloquent dans l'arbre <b>Duel d'Alliance</b> de la recherche. Monte d'abord chaque case au niveau indiqué sur l'image, de haut en bas, sans dépasser.": "<b>Merke:</b> Ohne Forschung sind nur die ersten 3 Truhen des Duells verfügbar. Die Truhen 4 bis 9 werden im Forschungsbaum <b>Allianzduell</b> freigeschaltet. Bring zuerst jedes Feld auf die Stufe, die auf dem Bild steht, von oben nach unten und nicht weiter.",
  "Les niveaux affichés sur l'image sont le <b>minimum</b> à atteindre.": "Die Stufen auf dem Bild sind das <b>Minimum</b>.",
  "<b>Coffre violet</b> (Récompenses Avancées) : les 3 cases du haut au niveau 6 débloquent les <b>coffres 4 à 6</b> (660 K, 1 M et 2,3 M points).": "<b>Lila Truhe</b> (Erweiterte Belohnungen): Die 3 oberen Felder auf Stufe 6 schalten die <b>Truhen 4 bis 6</b> frei (660 K, 1 M und 2,3 M Punkte).",
- "<b>Coffre doré</b> (Super Récompense) : Maître du Duel au niveau 10, Bâtiments et Tech au niveau 5, Entraînement et Élimination au niveau 6 débloquent les <b>coffres 7 à 9</b> (2,6 M, 3,6 M et 7,2 M points).": "<b>Goldene Truhe</b> (Super-Belohnung): Duellmeister auf Stufe 10, Gebäude und Tech auf Stufe 5, Training und Eliminierung auf Stufe 6 schalten die <b>Truhen 7 bis 9</b> frei (2,6 M, 3,6 M und 7,2 M Punkte)."
+ "<b>Coffre doré</b> (Super Récompense) : Maître du Duel au niveau 10, Bâtiments et Tech au niveau 5, Entraînement et Élimination au niveau 6 débloquent les <b>coffres 7 à 9</b> (2,6 M, 3,6 M et 7,2 M points).": "<b>Goldene Truhe</b> (Super-Belohnung): Duellmeister auf Stufe 10, Gebäude und Tech auf Stufe 5, Training und Eliminierung auf Stufe 6 schalten die <b>Truhen 7 bis 9</b> frei (2,6 M, 3,6 M und 7,2 M Punkte).",
+ "Fiche de héros : quel jour chaque partie rapporte des points au duel": "Heldenblatt: an welchem Tag jeder Teil Duellpunkte bringt",
+ "Fiche de héros": "Heldenblatt",
+ "Étoiles": "Sterne",
+ "Niveau (EXP)": "Stufe (EP)",
+ "Compétences": "Fertigkeiten",
+ "Équipement": "Ausrüstung",
+ "étoiles (fragments)": "Sterne (Fragmente)",
+ "compétences": "Fertigkeiten",
+ "recrutement": "Rekrutierung",
+ "❔ À vérifier": "❔ Zu prüfen",
+ "EXP le jeudi ?": "EP am Donnerstag?",
+ "promotion": "Ausrüstungs-",
+ "d'équipement": "beförderung",
+ "×2 · de 21 h à 5 h": "×2 · 21 bis 5 Uhr",
+ "Recrutement : jeudi aussi. Soldats : vendredi. Samedi : tous les accélérateurs comptent, soins compris. « ×2 » : la course aux armements a le même thème de 21 h à 5 h (heure de Paris, hiver).": "Rekrutierung: ebenfalls Donnerstag. Soldaten: Freitag. Samstag: alle Beschleuniger zählen, Heilung inklusive. „×2“: Das Wettrüsten hat von 21 bis 5 Uhr dasselbe Thema (MEZ, Winterzeit)."
 }

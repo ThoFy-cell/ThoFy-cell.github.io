@@ -404,5 +404,20 @@
  "<b>À retenir :</b> sans recherche, seuls les 3 premiers coffres du duel sont accessibles. Les coffres 4 à 9 se débloquent dans l'arbre <b>Duel d'Alliance</b> de la recherche. Monte d'abord chaque case au niveau indiqué sur l'image, de haut en bas, sans dépasser.": "<b>Key point:</b> without research, only the first 3 duel chests are available. Chests 4 to 9 are unlocked in the <b>Alliance Duel</b> research tree. First bring each node to the level shown on the picture, from top to bottom, and no further.",
  "Les niveaux affichés sur l'image sont le <b>minimum</b> à atteindre.": "The levels shown on the picture are the <b>minimum</b> to reach.",
  "<b>Coffre violet</b> (Récompenses Avancées) : les 3 cases du haut au niveau 6 débloquent les <b>coffres 4 à 6</b> (660 K, 1 M et 2,3 M points).": "<b>Purple chest</b> (Advanced Rewards): the 3 top nodes at level 6 unlock <b>chests 4 to 6</b> (660 K, 1 M and 2.3 M points).",
- "<b>Coffre doré</b> (Super Récompense) : Maître du Duel au niveau 10, Bâtiments et Tech au niveau 5, Entraînement et Élimination au niveau 6 débloquent les <b>coffres 7 à 9</b> (2,6 M, 3,6 M et 7,2 M points).": "<b>Gold chest</b> (Super Reward): Duel Master at level 10, Buildings and Tech at level 5, Training and Elimination at level 6 unlock <b>chests 7 to 9</b> (2.6 M, 3.6 M and 7.2 M points)."
+ "<b>Coffre doré</b> (Super Récompense) : Maître du Duel au niveau 10, Bâtiments et Tech au niveau 5, Entraînement et Élimination au niveau 6 débloquent les <b>coffres 7 à 9</b> (2,6 M, 3,6 M et 7,2 M points).": "<b>Gold chest</b> (Super Reward): Duel Master at level 10, Buildings and Tech at level 5, Training and Elimination at level 6 unlock <b>chests 7 to 9</b> (2.6 M, 3.6 M and 7.2 M points).",
+ "Fiche de héros : quel jour chaque partie rapporte des points au duel": "Hero sheet: which day each part scores duel points",
+ "Fiche de héros": "Hero sheet",
+ "Étoiles": "Stars",
+ "Niveau (EXP)": "Level (EXP)",
+ "Compétences": "Skills",
+ "Équipement": "Gear",
+ "étoiles (fragments)": "stars (shards)",
+ "compétences": "skills",
+ "recrutement": "recruitment",
+ "❔ À vérifier": "❔ To check",
+ "EXP le jeudi ?": "EXP on Thursday?",
+ "promotion": "gear",
+ "d'équipement": "promotion",
+ "×2 · de 21 h à 5 h": "×2 · 9 pm to 5 am",
+ "Recrutement : jeudi aussi. Soldats : vendredi. Samedi : tous les accélérateurs comptent, soins compris. « ×2 » : la course aux armements a le même thème de 21 h à 5 h (heure de Paris, hiver).": "Recruitment: Thursday too. Soldiers: Friday. Saturday: all speed-ups count, healing included. “×2”: Race to Ace has the same theme from 9 pm to 5 am (Paris time, winter)."
 }
