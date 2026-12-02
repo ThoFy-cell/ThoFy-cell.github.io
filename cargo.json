@@ -100,5 +100,23 @@
    "2026-11-29": "Slashinsky"
   },
   "note": "Mercredi 18 : cargo fait par NonoBzh à la place de Rhazorbak, qui ne peut pas le soir. Vendredi 20 : Yurry (à la place de NonoBzh). Samedi 21 : Laetiti. Lundi 23 : fait par la Fripouille (Laetiti était prévue). Dimanche : champion du VS, ou le suivant au classement VS s'il a déjà fait le cargo dans la semaine. Le reste du planning ne change pas. Dimanche 22 : fait par Default Username. Dimanche 29 : Slashinsky validé (champion VS disponible). Après le 30 nov., pas de nouveau planning : les capitaines affichés sont proposés automatiquement."
+ },
+ "heros": {
+  "date": "2026-12-02",
+  "source": "Classement serveur « Puissance Totale des Héros » (top 200), relevé de ThoFy",
+  "seuil": 10.71,
+  "part_estimee": 0.33,
+  "note": "Membres hors top 200 : puissance des héros < seuil. Estimation = part_estimee × puissance totale, plafonnée sous le seuil.",
+  "valeurs": {
+   "ThoFy": 21.22,
+   "Yurry": 14.6,
+   "Ludwig": 13.55,
+   "la Fripouille": 12.69,
+   "Norton02": 12.51,
+   "RhazorBack": 11.39,
+   "Angox": 11.31,
+   "Master of night": 10.83,
+   "John week": 10.74
+  }
  }
 }

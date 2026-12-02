@@ -193,7 +193,7 @@ summary::marker{color:var(--gold)}
     <div class="card">
       <h3>🗓️ Wer ist Kapitän?</h3>
       <table class="tbl">
-        <tr><th>Montag → Freitag</th><td>Die <b>Stärksten</b> der Allianz (Stärke), einer pro Abend.</td></tr>
+        <tr><th>Montag → Freitag</th><td>Die <b>Stärksten</b> der Allianz, einer pro Abend. Es zählt die <b>Heldenstärke</b> (Server-Rangliste „Gesamte Heldenstärke“): Deine Trupps verteidigen das Frachtschiff, zuerst Trupp 1, dann 2 und 3. Außerhalb der Top 200 des Servers: Schätzung aus der Gesamtstärke.</td></tr>
         <tr><th>Samstag</th><td>Der <b>Beitrags-Champion</b> der Allianz: Platz 1 der Rangliste 🤝 Beteiligung auf dieser Seite.</td></tr>
         <tr><th>Sonntag</th><td>Der <b>VS-Champion</b> (Allianzduell) der Woche. Ist er diese Woche schon Kapitän gewesen, übernimmt der Nächste im VS-Ranking.</td></tr>
       </table>
@@ -249,7 +249,7 @@ summary::marker{color:var(--gold)}
       <ul>
         <li><b>Samstag</b>: Klettere in der Wertung 🤝 Beteiligung (Belagerungen, VS-Duell, Hilfe, Spenden, Kills).</li>
         <li><b>Sonntag</b>: Hol die beste Wochenpunktzahl im Allianzduell. Der Reiter 💡 Tipps erklärt, was du an welchem Tag einsetzen sollst.</li>
-        <li><b>Unter der Woche</b>: Die Stärke entscheidet, siehe Rangliste ⚔️ Stärke.</li>
+        <li><b>Unter der Woche</b>: Deine Heldenstärke entscheidet: Stärke Trupp 1, dann 2 und 3.</li>
       </ul>
     </div>
 
@@ -1138,7 +1138,11 @@ el('go-rank').onclick = () => { tab = 'part'; history.replaceState(null, '', '#p
   const lc = x => String(x).toLowerCase(), taken = new Set(semaine.map(d => fait[d]).filter(Boolean).map(lc));
   const byV = rows.filter(r => r.v != null).sort((a, b) => a.v - b.v);
   const vsPool = () => { const deja = new Set(taken); semaine.slice(0, 6).forEach(d => { const p = !fait[d] && d >= today && planOf(d); if (p && (!PL || p !== PL.week_end)) deja.add(lc(p)); }); return byV.filter(r => !deja.has(lc(r.n))); };
-  const byP = [...rows].sort((a, b) => a.pl_puis - b.pl_puis), byC = [...rows].sort((a, b) => a.pl_part - b.pl_part);
+  const HE = CARGO.heros || null, HV = HE ? Object.fromEntries(Object.entries(HE.valeurs).map(([k, x]) => [lc(k), x])) : {};
+  const heroOf = r => !HE ? null : (lc(r.n) in HV ? {h: HV[lc(r.n)], k: 'ok'} : (r.p || 0) * HE.part_estimee < HE.seuil ? {h: (r.p || 0) * HE.part_estimee, k: 'est'} : {h: HE.seuil - 0.01, k: 'out'});
+  rows.forEach(r => r.hero = heroOf(r));
+  const byP = HE ? [...rows].sort((a, b) => b.hero.h - a.hero.h || (b.p || 0) - (a.p || 0)) : [...rows].sort((a, b) => a.pl_puis - b.pl_puis), byC = [...rows].sort((a, b) => a.pl_part - b.pl_part);
+  const powTxt = r => !r.hero ? v(r.p) + ' Mio. Stärke' : r.hero.k === 'ok' ? v(r.hero.h) + ' Mio. Heldenstärke' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' Mio. Heldenstärke (geschätzt)' : 'Helden < ' + v(HE.seuil) + ' Mio. (außerhalb Top 200) · ' + v(r.p) + ' Mio. Stärke';
   const names = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'], t = el('cargo-rot');
   const cell = (tag, txt, bold) => { const x = document.createElement(tag); if (bold) { const b = document.createElement('b'); b.textContent = txt; x.appendChild(b); } else x.textContent = txt; return x; };
   semaine.forEach((d, k) => {
@@ -1151,7 +1155,7 @@ el('go-rank').onclick = () => { tab = 'part'; history.replaceState(null, '', '#p
     else if (planOf(d)) { const p = planOf(d); if (p === PL.week_end) td.append(cell('span', 'Andere Spieler', true), ' · offen für alle Freiwilligen'); else td.append(cell('span', '📅 ' + p, true), ' · laut Plan'); }
     else {
       const pool = (k === 5 ? byC : byP).filter(r => !taken.has(lc(r.n))), r = pool[0];
-      if (r) { taken.add(lc(r.n)); td.append(cell('span', r.n, true), ' (' + r.r + ') · ' + (k === 5 ? 'Beteiligung ' + r.part + ' / 100' : v(r.p) + ' Mio. Stärke') + (pool[1] ? ' · danach: ' + pool[1].n : '')); }
+      if (r) { taken.add(lc(r.n)); td.append(cell('span', r.n, true), ' (' + r.r + ') · ' + (k === 5 ? 'Beteiligung ' + r.part + ' / 100' : powTxt(r)) + (pool[1] ? ' · danach: ' + pool[1].n : '')); }
     }
     tr.appendChild(td); t.appendChild(tr);
   });
