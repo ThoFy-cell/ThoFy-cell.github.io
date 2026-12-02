@@ -494,5 +494,14 @@
  "Jeu.": "Thu",
  "Ven.": "Fri",
  "Sam.": "Sat",
- "Dim.": "Sun"
+ "Dim.": "Sun",
+ "⚖️ Équilibre de puissance, château 15 → 30": "⚖️ Power balance, Castle 15 → 30",
+ "À chaque niveau de château, le jeu « recommande » d'où devrait venir ta puissance. De quoi repérer le pôle où tu es en retard. « Autres » = étoiles, compétences, équipement et Char.": "At each Castle level, the game 'recommends' where your power should come from — handy for spotting the area where you're behind. 'Others' = stars, skills, equipment and Griffon.",
+ "Château": "Castle",
+ "Puissance (M)": "Power (M)",
+ "Bâtiments": "Buildings",
+ "Héros (niv.)": "Heroes (lvl)",
+ "Soldats": "Soldiers",
+ "Autres": "Others",
+ "À retenir : les <b>soldats</b> dominent (≈ 35 % puis 50 %), les <b>bâtiments</b> comptent de moins en moins (12 % puis 5 %, surtout pour débloquer les plafonds), le <b>niveau des héros</b> reste stable (≈ 30 %), et en fin de parcours ce sont les <b>étoiles, compétences et équipement</b> qui font la différence.": "Keep in mind: <b>soldiers</b> dominate (≈ 35% then 50%), <b>buildings</b> matter less and less (12% then 5%, mainly to unlock caps), <b>hero level</b> stays steady (≈ 30%), and late on it's <b>stars, skills and equipment</b> that make the difference."
 }
