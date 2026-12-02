@@ -503,5 +503,12 @@
  "Héros (niv.)": "Helden (Stufe)",
  "Soldats": "Soldaten",
  "Autres": "Andere",
- "À retenir : les <b>soldats</b> dominent (≈ 35 % puis 50 %), les <b>bâtiments</b> comptent de moins en moins (12 % puis 5 %, surtout pour débloquer les plafonds), le <b>niveau des héros</b> reste stable (≈ 30 %), et en fin de parcours ce sont les <b>étoiles, compétences et équipement</b> qui font la différence.": "Zum Merken: <b>Soldaten</b> dominieren (≈ 35 % dann 50 %), <b>Gebäude</b> zählen immer weniger (12 % dann 5 %, vor allem zum Freischalten der Obergrenzen), die <b>Heldenstufe</b> bleibt stabil (≈ 30 %), und am Ende machen <b>Sterne, Fertigkeiten und Ausrüstung</b> den Unterschied."
+ "À retenir : les <b>soldats</b> dominent (≈ 35 % puis 50 %), les <b>bâtiments</b> comptent de moins en moins (12 % puis 5 %, surtout pour débloquer les plafonds), le <b>niveau des héros</b> reste stable (≈ 30 %), et en fin de parcours ce sont les <b>étoiles, compétences et équipement</b> qui font la différence.": "Zum Merken: <b>Soldaten</b> dominieren (≈ 35 % dann 50 %), <b>Gebäude</b> zählen immer weniger (12 % dann 5 %, vor allem zum Freischalten der Obergrenzen), die <b>Heldenstufe</b> bleibt stabil (≈ 30 %), und am Ende machen <b>Sterne, Fertigkeiten und Ausrüstung</b> den Unterschied.",
+ "Les <b>plus costauds</b> de l'alliance, un par soir. On regarde la <b>puissance des héros</b> (classement serveur « Puissance Totale des Héros ») : ce sont tes escouades qui défendent le cargo, la 1 d'abord, puis la 2 et la 3. Hors top 200 du serveur : estimation à partir de la puissance totale.": "Die <b>Stärksten</b> der Allianz, einer pro Abend. Maßgeblich ist die <b>Heldenstärke</b> (Server-Rangliste „Gesamte Heldenstärke“): Deine Trupps verteidigen das Frachtschiff, zuerst Trupp 1, dann 2 und 3. Außerhalb der Server-Top-200: Schätzung anhand der Gesamtstärke.",
+ "<b>En semaine</b> : la puissance de tes héros fait la différence : renforce ton escouade 1, puis la 2 et la 3.": "<b>Unter der Woche</b>: Die Stärke deiner Helden macht den Unterschied: Stärke zuerst Trupp 1, dann 2 und 3.",
+ "🆚 VS et course aux armements": "🆚 VS und Wettrüsten",
+ "Tout ce qui sert au duel d'alliance (VS) et à la course aux armements : le planning de la semaine, quoi utiliser chaque jour, comment préparer ses points. Touche un titre pour l'ouvrir.": "Alles zum Allianzduell (VS) und zum Wettrüsten: der Wochenplan, was du an welchem Tag einsetzt und wie du deine Punkte vorbereitest. Tippe auf einen Titel, um ihn zu öffnen.",
+ "🆚 Et le VS ?": "🆚 Und das VS?",
+ "voir l'onglet VS →": "zum VS-Tab →",
+ "Duel d'alliance, course aux armements, planning de la semaine :": "Allianzduell, Wettrüsten, Wochenplan:"
 }

@@ -193,7 +193,7 @@ summary::marker{color:var(--gold)}
     <div class="card">
       <h3>🗓️ Who is captain?</h3>
       <table class="tbl">
-        <tr><th>Monday → Friday</th><td>The <b>strongest members</b> of the alliance, one per evening. We use <b>hero power</b> (server ranking “Total Hero Power”): your squads defend the cargo ship, squad 1 first, then 2 and 3. Outside the server's top 200: estimate based on total power.</td></tr>
+        <tr><th>Monday → Friday</th><td>The <b>strongest</b> players in the alliance, one per evening. We look at <b>hero power</b> (server ranking “Total Hero Power”): your squads defend the cargo, squad 1 first, then 2 and 3. Outside the server's top 200: estimated from total power.</td></tr>
         <tr><th>Saturday</th><td>The <b>contribution champion</b> of the alliance: first place in the 🤝 Participation ranking on this site.</td></tr>
         <tr><th>Sunday</th><td>The <b>VS champion</b> (Alliance Duel) of the week. If they already did the cargo this week, the next one in the VS ranking takes it.</td></tr>
       </table>
@@ -249,19 +249,218 @@ summary::marker{color:var(--gold)}
       <ul>
         <li><b>Saturday</b>: climb the 🤝 Participation ranking (sieges, VS duel, help, donations, kills).</li>
         <li><b>Sunday</b>: get the best score of the week in the Alliance Duel. The 💡 Tips tab explains what to use each day.</li>
-        <li><b>On weekdays</b>: your hero power makes the difference: build up squad 1, then 2 and 3.</li>
+        <li><b>On weekdays</b>: your heroes' power makes the difference: strengthen squad 1, then 2 and 3.</li>
       </ul>
     </div>
 
     <p class="src">Source: mail "Cargo vote result and R1, 2, 3 information" from the R5, 14 November 2026; <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a> for the passenger queue. The VS champion ranking will be added once the duel is recorded.</p>
   </section>
 
+  <section class="page" id="page-vs" hidden>
+    <h2>🆚 VS and arms race</h2>
+    <p class="lead">Everything for the alliance duel (VS) and the arms race: the week's schedule, what to use each day, how to prepare your points. Tap a title to open it.</p>
+
+    <div class="card warn" id="today"></div>
+
+    <div class="card pl" id="planning">
+      <h3>🗓️ Weekly planner: duel + Race to Ace</h3>
+      <p class="pl-lead">Pick a day. Gold <b>×2</b> slots have the same theme as the duel: the same spending counts in both events.</p>
+      <div class="pl-tabs" role="tablist"><button type="button" class="pl-tab" data-d="1">Mon</button><button type="button" class="pl-tab" data-d="2">Tue</button><button type="button" class="pl-tab" data-d="3">Wed</button><button type="button" class="pl-tab" data-d="4">Thu</button><button type="button" class="pl-tab" data-d="5">Fri</button><button type="button" class="pl-tab" data-d="6">Sat</button><button type="button" class="pl-tab" data-d="0">Sun</button></div>
+<div class="pl-day" data-d="1" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦅</span><div><b>Monday</b><span>Duel: griffin and gathering · 1 victory point</span></div></div>
+<div class="pl-slots"><div class="slot t-g x2" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span><b class="sx">×2</b></div><div class="slot t-c" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-s" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-h" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-g x2" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">🦅</i>Griffin</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">⚡</i>Stamina</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel Tasks</span><span class="chip vs"><i aria-hidden="true">💠</i>Beast Cores</span><span class="chip vs"><i aria-hidden="true">🌾</i>Gathering</span></div><p class="pl-note">💡 Send your gatherers Sunday evening so they finish after 1 am.</p>
+</div>
+<div class="pl-day" data-d="2" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🏰</span><div><b>Tuesday</b><span>Duel: castle · 2 victory points</span></div></div>
+<div class="pl-slots"><div class="slot t-c x2" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span><b class="sx">×2</b></div><div class="slot t-r" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-h" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-s" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-g" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c x2" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">⏩</i>Construction speed-ups</span><span class="chip both"><i aria-hidden="true">🏗️</i>Finished buildings</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">🎁</i>Saved building gifts</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR wagons</span><span class="chip vs"><i aria-hidden="true">📜</i>UR bounties</span><span class="chip vs"><i aria-hidden="true">🎫</i>Worker tickets</span><span class="chip vs"><i aria-hidden="true">🏺</i>SSR/UR decorations</span></div><p class="pl-note">💡 Keep your construction speed-ups for 9 pm – 5 am.</p>
+</div>
+<div class="pl-day" data-d="3" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🔬</span><div><b>Wednesday</b><span>Duel: research · 2 victory points</span></div></div>
+<div class="pl-slots"><div class="slot t-r x2" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span><b class="sx">×2</b></div><div class="slot t-h" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-s" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-g" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r x2" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">⏩</i>Research speed-ups</span><span class="chip both"><i aria-hidden="true">📚</i>Finished research</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">🎖️</i>Honor Medals</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel Tasks</span></div><p class="pl-note">💡 Keep one research completion for Saturday.</p>
+</div>
+<div class="pl-day" data-d="4" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦸</span><div><b>Thursday</b><span>Duel: heroes · 2 victory points</span></div></div>
+<div class="pl-slots"><div class="slot t-h x2" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span><b class="sx">×2</b></div><div class="slot t-s" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-g" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-h x2" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">🎟️</i>Recruitments (duel 1,500 · race 400)</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">🧩</i>Hero shards</span><span class="chip vs"><i aria-hidden="true">📘</i>Skill Medals</span></div><div class="pg"><h4>⏱️ Race only</h4><span class="chip race"><i aria-hidden="true">✨</i>Hero EXP (1 pt / 1,000 EXP)</span></div><p class="pl-note">💡 Your saved universal UR shards go here.</p>
+</div>
+<div class="pl-day" data-d="5" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">⚔️</span><div><b>Friday</b><span>Duel: soldiers · 2 victory points</span></div></div>
+<div class="pl-slots"><div class="slot t-s x2" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span><b class="sx">×2</b></div><div class="slot t-g" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-h" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-s x2" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">🪖</i>Soldier training and promotion</span><span class="chip both"><i aria-hidden="true">⏩</i>Training speed-ups</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">⚒️</i>Pig iron and ore (gear)</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR wagons and bounties</span><span class="chip vs"><i aria-hidden="true">💎</i>Upgrade stones</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel Tasks</span></div><p class="pl-note">💡 Shield up in the evening before Saturday.</p>
+</div>
+<div class="pl-day" data-d="6" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">💀</span><div><b>Saturday</b><span>Duel: combat · 4 victory points</span></div></div>
+<div class="pl-slots"><div class="slot t-c" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-h" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-s" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-g" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div></div>
+<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">⏩</i>Speed-ups in the matching slot</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">💀</i>Kills</span><span class="chip vs"><i aria-hidden="true">✚</i>Healing speed-ups</span><span class="chip vs"><i aria-hidden="true">🌾</i>Gathering</span><span class="chip vs"><i aria-hidden="true">📚</i>Finished research</span></div><p class="pl-note">💡 All speed-ups count in the duel: use them in the Race to Ace slot of the same type to score on both sides.</p>
+</div>
+<div class="pl-day" data-d="0" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">😴</span><div><b>Sunday</b><span>Duel: rest · No duel</span></div></div>
+<div class="pl-slots"><div class="slot t-r" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-h" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-s" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-g" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div></div>
+<div class="pg"><h4>⏱️ Race only</h4><span class="chip race"><i aria-hidden="true">⏱️</i>Race to Ace goes on: spend only your surplus</span></div><p class="pl-note">💡 Prepare Monday: Intel Tasks finished but not claimed, gatherers sent in the evening.</p>
+</div>
+      <p class="pl-leg"><span class="chip both">⚡ Duel + race</span><span class="chip vs">🏅 Duel only</span><span class="chip race">⏱️ Race only</span></p>
+      <p class="src">Paris time (winter), 4-hour slots read in game. For Race to Ace, only the points for recruitment (400) and hero EXP are confirmed by guides; otherwise, the stage screen is what counts.</p>
+    </div>
+    <details open>
+      <summary>📣 Alliance advice</summary>
+      <ul>
+        <li><b>Duel, Monday</b>: griffin, gathering and stamina spending. Read the day's requirements before spending.</li>
+        <li><b>Events</b>: the Events icon, on the right of the screen, opens Race to Ace (new tasks every 4 hours) and a free calendar to prepare what comes next.</li>
+        <li><b>Alliance Cargo Ship</b>: boarding around 8 pm, rotating captains. Everything is in the 🚢 Cargo tab.</li>
+        <li>An encyclopedia of upcoming events is being built on the alliance Discord.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🗓️ Alliance Duel: what to use on which day</summary>
+      <table class="tbl">
+        <tr><th>🦅 Monday</th><td>Stamina (150 pts per point), Intel Tasks (10,000), Beast Cores (2,000), gathering.</td></tr>
+        <tr><th>🏰 Tuesday</th><td>Construction speed-ups (50 pts per minute), UR wagons (100,000), UR bounties (75,000), worker tickets.</td></tr>
+        <tr><th>🔬 Wednesday</th><td>Research speed-ups, Honor Medals, Intel Tasks.</td></tr>
+        <tr><th>🦸 Thursday</th><td>Hero shards (UR 10,000, SSR 3,500, SR 1,000), recruitment tickets (1,500), Skill Medals.</td></tr>
+        <tr><th>🛡️ Friday</th><td>Training and promoting soldiers, training speed-ups, UR wagons and bounties, pig iron, enhancement stones, Intel Tasks. Shield in the evening.</td></tr>
+        <tr><th>⚔️ Saturday</th><td>"Kill" day against the matched alliance. <b>All</b> speed-ups count, healing included, as well as gathering and finished research. This day counts double.</td></tr>
+        <tr><th>😴 Sunday</th><td>Rest: don't spend anything important. Stock your Intel Tasks and send gatherers in the evening for Monday.</td></tr>
+      </table>
+      <ul>
+        <li>The points above are base values: the alliance's "duel" research raises them (a UR wagon becomes 150,000, an Intel Task 19,000).</li>
+        <li><b>Trade and bounty contracts</b> are for refreshing wagons and bounties until you get a UR: keep them for Tuesday and Friday.</li>
+        <li>EXP chests give very little in the duel: open them when you need them.</li>
+        <li><b>Don't leave the alliance during the week</b>: you lose the duel rewards. Wait for the reward mail.</li>
+        <li>Finish your buildings and research <b>during</b> the right day: it is the power gain that counts (10 pts per point of power).</li>
+        <li>Other items to keep: SSR and UR decorations (20,000 and 100,000 pts) for Tuesday, Honor Medals (150 pts) for Wednesday.</li>
+        <li><b>Victory points</b>: 1 on Monday, 2 from Tuesday to Friday, 4 on Saturday. Saturday can turn everything around.</li>
+        <li><b>Personal chest tiers</b>: 40K, 150K, 540K, 660K, 1M, 2.3M, 2.6M, 3.6M and 7.2M points. Aim for at least 2.3M on the important days.</li>
+        <li>To take part: castle 11, and the alliance in the kingdom's top 32 at Sunday's matching.</li>
+        <li>Example: 100 recruitment tickets and 50 UR shards kept for a Thursday are worth 650,000 base points, against almost nothing on another day.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🧠 Duel: preparing your points in advance</summary>
+      <p>The idea behind the alliance's VS schedule: prepare on the quiet days, cash in on the day it counts.</p>
+      <ul>
+        <li><b>Intel Tasks (Monday, Wednesday, Friday)</b>: finish your tasks the day before <b>without claiming the rewards</b>, then claim everything at once on the day. You can set aside about thirty (up to 35 according to the alliance schedule) by starting the morning before. Tuesday, Thursday and Sunday are therefore stocking days.</li>
+        <li><b>Gathering</b>: points are counted when the gathering <b>ends</b>. Send your troops the evening before so they finish just after the next day starts (1 am in Paris).</li>
+        <li><b>Construction (Tuesday)</b>: a finished building only gives its points when you open its completion gift. During the week leave the gifts closed and open them on Tuesday. In the settings, turn on claim confirmation so you don't open them by mistake.</li>
+        <li><b>Research</b>: same logic, make it finish on Wednesday, and keep one research completion for Saturday.</li>
+        <li><b>UR wagons and bounties (Tuesday and Friday)</b>: on the days before, do your missions so that only UR ones are left waiting. Always launch your UR ones <b>before</b> refreshing the list, otherwise you lose them. <b>Starred</b> bounty tasks can be kept: save them for duel day.</li>
+        <li><b>Soldiers (Friday)</b>: during the week, train troops one level below your maximum. On Friday, only do <b>promotions</b> to the next level: points are those of the final level, for far less time and fewer speed-ups.</li>
+        <li>Friday also counts: enhancement stones and pig iron.</li>
+      </ul>
+      <p class="src">Source: the [LoVS] alliance "VS Event" schedule. These methods are the same as in neighbouring games of the genre (Last War, Last Asylum), where they are well documented; check the numbers in game.</p>
+    </details>
+    <details>
+      <summary>🔓 Duel research: unlocking all 9 chests</summary>
+      <p><b>Key point:</b> without research, only the first 3 duel chests are available. Chests 4 to 9 are unlocked in the <b>Alliance Duel</b> research tree. First bring each node to the level shown on the picture, from top to bottom, and no further.</p>
+      <div style="text-align:center"><a href="/img/arbre-duel.webp" target="_blank" rel="noopener"><img src="/img/arbre-duel.webp" width="480" height="1143" loading="lazy" alt="" style="max-width:100%;height:auto;border-radius:12px"></a></div>
+      <ul>
+        <li>The levels shown on the picture are the <b>minimum</b> to reach. Next to each node: the cost of each level in <b>Medals of Honor</b>, with the total in bold.</li>
+        <li><b>Purple chest</b> (Advanced Rewards): the 3 top nodes at level 6 unlock <b>chests 4 to 6</b> (660 K, 1 M and 2.3 M points). Cost: <b>3,700 Medals of Honor</b>.</li>
+        <li><b>Gold chest</b> (Super Reward): Duel Master at level 10, Buildings and Tech at level 5, Training and Elimination at level 6 unlock <b>chests 7 to 9</b> (2.6 M, 3.6 M and 7.2 M points). Cost: <b>27,200 more Medals of Honor</b>, so <b>30,900</b> for all 9 chests.</li>
+        <li>Once all 9 chests are unlocked, keep going with <b>Duel Master</b> (up to level 20): each level adds 5% to all points, while the other nodes only help on one day.</li>
+        <li>Each level also needs an <b>Academy</b> level (13 to 17 for the levels we checked): upgrade it at the same time.</li>
+        <li>To go further at the bottom of the tree: Training level 7 needs Buildings level 7, and Elimination level 7 needs Tech level 7.</li>
+        <li>Unlocking a chest is not enough: you also have to reach its points threshold on duel day.</li>
+      </ul>
+      <p class="src">Checked in game by ThoFy (2 December 2026); Medal of Honor costs from Top Lords Intel, checked against ThoFy's screenshots. Levels and costs may change with game updates.</p>
+    </details>
+    <details>
+      <summary>⏱️ Race to Ace</summary>
+      <ul>
+        <li>The theme changes <b>every 4 hours</b>: 1 am, 5 am, 9 am, 1 pm, 5 pm and 9 pm, Paris time (winter).</li>
+        <li>Wait for the slot that matches what you have in stock. When it falls on the same day as the duel theme, one action is rewarded twice: those slots are highlighted in the table.</li>
+        <li>Aim for the last chest of the slot, then stop: the surplus is better used elsewhere.</li>
+        <li>From VIP 8, you can swap one slot for another once a day.</li>
+      </ul>
+      <div style="overflow-x:auto"><table class="tbl" id="ra"></table></div>
+      <p class="src">Schedule read in game, Paris time (winter). Griffin = Monday's theme, Castle = Tuesday, Research = Wednesday, Heroes = Thursday, Soldiers = Friday.</p>
+    </details>
+    <details>
+      <summary>🦸 Hero sheet: Thursday or Friday?</summary>
+      <figure class="hfig">
+      <svg viewBox="0 0 340 430" role="img" aria-labelledby="hfig-t">
+        <title id="hfig-t">Hero sheet: which day each part scores duel points</title>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+          <symbol id="st" viewBox="-10 -10 20 20"><path d="M0-9L2.6-3.2L9-2.8L4.1 1.4L5.6 7.8L0 4.4L-5.6 7.8L-4.1 1.4L-9-2.8L-2.6-3.2z"/></symbol>
+        </defs>
+        <rect x="8" y="8" width="200" height="414" rx="16" class="h-card"/>
+        <text x="108" y="34" text-anchor="middle" class="h-title">Hero sheet</text>
+        <g class="h-star"><use href="#st" x="38" y="46" width="22" height="22"/><use href="#st" x="64" y="46" width="22" height="22"/><use href="#st" x="90" y="46" width="22" height="22"/><use href="#st" x="116" y="46" width="22" height="22"/><use href="#st" x="142" y="46" width="22" height="22"/></g>
+        <text x="108" y="86" text-anchor="middle" class="h-lbl">Stars</text>
+        <circle cx="108" cy="140" r="40" class="h-port"/>
+        <path d="M86 122h44v18c0 14-10 24-22 28c-12-4-22-14-22-28z" class="h-shield"/>
+        <rect x="28" y="198" width="160" height="12" rx="6" class="h-bar"/><rect x="28" y="198" width="112" height="12" rx="6" class="h-fill"/>
+        <text x="108" y="228" text-anchor="middle" class="h-lbl">Level (EXP)</text>
+        <circle cx="58" cy="262" r="16" class="h-sk"/><circle cx="108" cy="262" r="16" class="h-sk"/><circle cx="158" cy="262" r="16" class="h-sk"/>
+        <text x="58" y="268" text-anchor="middle" class="h-ic">⚔</text><text x="108" y="268" text-anchor="middle" class="h-ic">✚</text><text x="158" y="268" text-anchor="middle" class="h-ic">✦</text>
+        <text x="108" y="296" text-anchor="middle" class="h-lbl">Skills</text>
+        <rect x="22" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="66" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="110" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="154" y="314" width="38" height="38" rx="8" class="h-eq"/>
+        <text x="41" y="340" text-anchor="middle" class="h-ic">🗡</text><text x="85" y="340" text-anchor="middle" class="h-ic">🛡</text><text x="129" y="340" text-anchor="middle" class="h-ic">🥾</text><text x="173" y="340" text-anchor="middle" class="h-ic">🧤</text>
+        <text x="108" y="374" text-anchor="middle" class="h-lbl">Gear</text>
+        <rect x="220" y="30" width="114" height="104" rx="12" class="h-thu"/>
+        <text x="277" y="54" text-anchor="middle" class="h-day">🦸 Thursday</text>
+        <text x="277" y="74" text-anchor="middle" class="h-sm">stars (shards)</text>
+        <text x="277" y="90" text-anchor="middle" class="h-sm">skills</text>
+        <text x="277" y="106" text-anchor="middle" class="h-sm">recruitment</text>
+        <text x="277" y="124" text-anchor="middle" class="h-x2">×2 · 9 pm to 5 am</text>
+        <rect x="220" y="182" width="114" height="62" rx="12" class="h-unk"/>
+        <text x="277" y="206" text-anchor="middle" class="h-day2">❔ To check</text>
+        <text x="277" y="226" text-anchor="middle" class="h-sm">EXP on Thursday?</text>
+        <rect x="220" y="300" width="114" height="92" rx="12" class="h-fri"/>
+        <text x="277" y="324" text-anchor="middle" class="h-day">🛡️ Friday</text>
+        <text x="277" y="344" text-anchor="middle" class="h-sm">gear</text>
+        <text x="277" y="360" text-anchor="middle" class="h-sm">promotion</text>
+        <text x="277" y="380" text-anchor="middle" class="h-x2">×2 · 9 pm to 5 am</text>
+        <path d="M168 57C190 57 200 60 216 64" class="h-arr a-thu" marker-end="url(#ah)"/>
+        <path d="M176 262C200 250 196 120 216 100" class="h-arr a-thu" marker-end="url(#ah)"/>
+        <path d="M190 204C200 206 204 210 216 212" class="h-arr a-unk" marker-end="url(#ah)"/>
+        <path d="M194 333C204 336 208 340 216 342" class="h-arr a-fri" marker-end="url(#ah)"/>
+      </svg>
+      </figure>
+      <p class="src">Recruitment: Thursday too. Soldiers: Friday. Saturday: all speed-ups count, healing included. “×2”: Race to Ace has the same theme from 9 pm to 5 am (Paris time, winter).</p>
+      <table class="tbl">
+        <tr><th>🦸 Thursday<br>(Heroes)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Recruitment</b>: recruitment tickets (1,500 pts each).</li>
+          <li><b>Stars</b>: hero shards (UR 10,000, SSR 3,500, SR 1,000), including universal UR shards saved for this day.</li>
+          <li><b>Skills</b>: Skill Medals.</li>
+        </ul></td></tr>
+        <tr><th>🛡️ Friday<br>(Soldiers)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Gear</b>: promotion with pig iron (75 pts) and ore (45 pts). These materials only score points on Friday.</li>
+          <li>Training and upgrading soldiers.</li>
+        </ul></td></tr>
+      </table>
+      <ul>
+        <li><b>Thursday = the hero itself</b> (who it is, its stars, its skills). <b>Friday = what it wears</b> (its gear) and its soldiers.</li>
+        <li>On both days, spend preferably between 9 pm and 5 am: Race to Ace counts too.</li>
+        <li>A Sword promotion done on any day other than Friday wastes nearly 470,000 points.</li>
+        <li>To check in game: whether hero EXP also scores points on Thursday (EXP chests score very little).</li>
+      </ul>
+    </details>
+
+    <div class="grp" id="g-vs-guerre">
+    <details>
+      <summary>🛡️ Friday evening: shield required</summary>
+        <ul>
+          <li>Saturday is "Kill" day: without a shield, your troops give points to the enemy. Put up your shield <b>on Friday evening, before 1 am</b> (Paris time).</li>
+          <li>Set aside enough alliance points during the week to buy one in the alliance shop.</li>
+          <li>You can also shelter your troops elsewhere: reinforcing a shielded player or an alliance city. Careful: if your castle is zeroed, your troops come home.</li>
+          <li>Recall your gatherers: on that day, gathering troops are easy targets.</li>
+          <li>Attacking or scouting drops your shield: only attack when it is planned with the R4s and the R5.</li>
+        </ul>
+    </details>
+    </div>
+
+    <div class="card key cta"><h3>🏆 And the ranking?</h3><p>Participation, power and chest sharing in the alliance: <button type="button" class="tab" id="go-rank2">see the ranking →</button></p></div>
+  </section>
+
   <section class="page" id="page-astuces" hidden>
     <h2>💡 Top Lords tips</h2>
     <p class="lead">The advice that comes up most often in the alliance and in the guides, sorted by theme: tap a theme to jump to it, then a title to open it. The alliance ranking is in the next tabs.</p>
 
-    <div class="card warn" id="today"></div>
-    <div class="gnav"><button type="button" class="tab" data-g="g-ressources">🌾 Resources</button><button type="button" class="tab" data-g="g-progression">📈 Progress</button><button type="button" class="tab" data-g="g-attaque">⚔️ Attack</button><button type="button" class="tab" data-g="g-guerre">🛡️ War</button><button type="button" class="tab" data-g="g-evenements">🎉 Events</button></div>
+    <div class="gnav"><button type="button" class="tab" data-g="g-ressources">🌾 Resources</button><button type="button" class="tab" data-g="g-progression">📈 Progress</button><button type="button" class="tab" data-g="g-attaque">⚔️ Attack</button><button type="button" class="tab" data-g="g-guerre">🛡️ War</button></div>
 
     <div class="card key">
       <h3>⭐ The 5 habits</h3>
@@ -522,199 +721,10 @@ summary::marker{color:var(--gold)}
         <li>Keep healing and training speed-ups for siege days.</li>
       </ul>
     </details>
-    <details>
-      <summary>🛡️ Friday evening: shield required</summary>
-        <ul>
-          <li>Saturday is "Kill" day: without a shield, your troops give points to the enemy. Put up your shield <b>on Friday evening, before 1 am</b> (Paris time).</li>
-          <li>Set aside enough alliance points during the week to buy one in the alliance shop.</li>
-          <li>You can also shelter your troops elsewhere: reinforcing a shielded player or an alliance city. Careful: if your castle is zeroed, your troops come home.</li>
-          <li>Recall your gatherers: on that day, gathering troops are easy targets.</li>
-          <li>Attacking or scouting drops your shield: only attack when it is planned with the R4s and the R5.</li>
-        </ul>
-    </details>
     </div>
 
-    <div class="grp" id="g-evenements">
-    <h3 class="grp-h">🎉 Events</h3>
-    <p class="lead">Alliance Duel, Race to Ace and calendar.</p>
-    <div class="card pl" id="planning">
-      <h3>🗓️ Weekly planner: duel + Race to Ace</h3>
-      <p class="pl-lead">Pick a day. Gold <b>×2</b> slots have the same theme as the duel: the same spending counts in both events.</p>
-      <div class="pl-tabs" role="tablist"><button type="button" class="pl-tab" data-d="1">Mon</button><button type="button" class="pl-tab" data-d="2">Tue</button><button type="button" class="pl-tab" data-d="3">Wed</button><button type="button" class="pl-tab" data-d="4">Thu</button><button type="button" class="pl-tab" data-d="5">Fri</button><button type="button" class="pl-tab" data-d="6">Sat</button><button type="button" class="pl-tab" data-d="0">Sun</button></div>
-<div class="pl-day" data-d="1" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦅</span><div><b>Monday</b><span>Duel: griffin and gathering · 1 victory point</span></div></div>
-<div class="pl-slots"><div class="slot t-g x2" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span><b class="sx">×2</b></div><div class="slot t-c" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-s" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-h" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-g x2" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span><b class="sx">×2</b></div></div>
-<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">🦅</i>Griffin</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">⚡</i>Stamina</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel Tasks</span><span class="chip vs"><i aria-hidden="true">💠</i>Beast Cores</span><span class="chip vs"><i aria-hidden="true">🌾</i>Gathering</span></div><p class="pl-note">💡 Send your gatherers Sunday evening so they finish after 1 am.</p>
-</div>
-<div class="pl-day" data-d="2" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">🏰</span><div><b>Tuesday</b><span>Duel: castle · 2 victory points</span></div></div>
-<div class="pl-slots"><div class="slot t-c x2" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span><b class="sx">×2</b></div><div class="slot t-r" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-h" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-s" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-g" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c x2" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span><b class="sx">×2</b></div></div>
-<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">⏩</i>Construction speed-ups</span><span class="chip both"><i aria-hidden="true">🏗️</i>Finished buildings</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">🎁</i>Saved building gifts</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR wagons</span><span class="chip vs"><i aria-hidden="true">📜</i>UR bounties</span><span class="chip vs"><i aria-hidden="true">🎫</i>Worker tickets</span><span class="chip vs"><i aria-hidden="true">🏺</i>SSR/UR decorations</span></div><p class="pl-note">💡 Keep your construction speed-ups for 9 pm – 5 am.</p>
-</div>
-<div class="pl-day" data-d="3" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">🔬</span><div><b>Wednesday</b><span>Duel: research · 2 victory points</span></div></div>
-<div class="pl-slots"><div class="slot t-r x2" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span><b class="sx">×2</b></div><div class="slot t-h" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-s" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-g" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r x2" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span><b class="sx">×2</b></div></div>
-<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">⏩</i>Research speed-ups</span><span class="chip both"><i aria-hidden="true">📚</i>Finished research</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">🎖️</i>Honor Medals</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel Tasks</span></div><p class="pl-note">💡 Keep one research completion for Saturday.</p>
-</div>
-<div class="pl-day" data-d="4" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦸</span><div><b>Thursday</b><span>Duel: heroes · 2 victory points</span></div></div>
-<div class="pl-slots"><div class="slot t-h x2" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span><b class="sx">×2</b></div><div class="slot t-s" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-g" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-h x2" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span><b class="sx">×2</b></div></div>
-<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">🎟️</i>Recruitments (duel 1,500 · race 400)</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">🧩</i>Hero shards</span><span class="chip vs"><i aria-hidden="true">📘</i>Skill Medals</span></div><div class="pg"><h4>⏱️ Race only</h4><span class="chip race"><i aria-hidden="true">✨</i>Hero EXP (1 pt / 1,000 EXP)</span></div><p class="pl-note">💡 Your saved universal UR shards go here.</p>
-</div>
-<div class="pl-day" data-d="5" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">⚔️</span><div><b>Friday</b><span>Duel: soldiers · 2 victory points</span></div></div>
-<div class="pl-slots"><div class="slot t-s x2" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span><b class="sx">×2</b></div><div class="slot t-g" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-h" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-s x2" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span><b class="sx">×2</b></div></div>
-<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">🪖</i>Soldier training and promotion</span><span class="chip both"><i aria-hidden="true">⏩</i>Training speed-ups</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">⚒️</i>Pig iron and ore (gear)</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR wagons and bounties</span><span class="chip vs"><i aria-hidden="true">💎</i>Upgrade stones</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel Tasks</span></div><p class="pl-note">💡 Shield up in the evening before Saturday.</p>
-</div>
-<div class="pl-day" data-d="6" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">💀</span><div><b>Saturday</b><span>Duel: combat · 4 victory points</span></div></div>
-<div class="pl-slots"><div class="slot t-c" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-h" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-s" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-g" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div></div>
-<div class="pg"><h4>⚡ Duel + race</h4><span class="chip both"><i aria-hidden="true">⏩</i>Speed-ups in the matching slot</span></div><div class="pg"><h4>🏅 Duel only</h4><span class="chip vs"><i aria-hidden="true">💀</i>Kills</span><span class="chip vs"><i aria-hidden="true">✚</i>Healing speed-ups</span><span class="chip vs"><i aria-hidden="true">🌾</i>Gathering</span><span class="chip vs"><i aria-hidden="true">📚</i>Finished research</span></div><p class="pl-note">💡 All speed-ups count in the duel: use them in the Race to Ace slot of the same type to score on both sides.</p>
-</div>
-<div class="pl-day" data-d="0" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">😴</span><div><b>Sunday</b><span>Duel: rest · No duel</span></div></div>
-<div class="pl-slots"><div class="slot t-r" data-s="0"><span class="sh">1 am</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div><div class="slot t-h" data-s="1"><span class="sh">5 am</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Heroes</span></div><div class="slot t-s" data-s="2"><span class="sh">9 am</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldiers</span></div><div class="slot t-g" data-s="3"><span class="sh">1 pm</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffin</span></div><div class="slot t-c" data-s="4"><span class="sh">5 pm</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Castle</span></div><div class="slot t-r" data-s="5"><span class="sh">9 pm</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Research</span></div></div>
-<div class="pg"><h4>⏱️ Race only</h4><span class="chip race"><i aria-hidden="true">⏱️</i>Race to Ace goes on: spend only your surplus</span></div><p class="pl-note">💡 Prepare Monday: Intel Tasks finished but not claimed, gatherers sent in the evening.</p>
-</div>
-      <p class="pl-leg"><span class="chip both">⚡ Duel + race</span><span class="chip vs">🏅 Duel only</span><span class="chip race">⏱️ Race only</span></p>
-      <p class="src">Paris time (winter), 4-hour slots read in game. For Race to Ace, only the points for recruitment (400) and hero EXP are confirmed by guides; otherwise, the stage screen is what counts.</p>
-    </div>
-    <details open>
-      <summary>📣 Alliance advice</summary>
-      <ul>
-        <li><b>Duel, Monday</b>: griffin, gathering and stamina spending. Read the day's requirements before spending.</li>
-        <li><b>Events</b>: the Events icon, on the right of the screen, opens Race to Ace (new tasks every 4 hours) and a free calendar to prepare what comes next.</li>
-        <li><b>Alliance Cargo Ship</b>: boarding around 8 pm, rotating captains. Everything is in the 🚢 Cargo tab.</li>
-        <li>An encyclopedia of upcoming events is being built on the alliance Discord.</li>
-      </ul>
-    </details>
-    <details>
-      <summary>🗓️ Alliance Duel: what to use on which day</summary>
-      <table class="tbl">
-        <tr><th>🦅 Monday</th><td>Stamina (150 pts per point), Intel Tasks (10,000), Beast Cores (2,000), gathering.</td></tr>
-        <tr><th>🏰 Tuesday</th><td>Construction speed-ups (50 pts per minute), UR wagons (100,000), UR bounties (75,000), worker tickets.</td></tr>
-        <tr><th>🔬 Wednesday</th><td>Research speed-ups, Honor Medals, Intel Tasks.</td></tr>
-        <tr><th>🦸 Thursday</th><td>Hero shards (UR 10,000, SSR 3,500, SR 1,000), recruitment tickets (1,500), Skill Medals.</td></tr>
-        <tr><th>🛡️ Friday</th><td>Training and promoting soldiers, training speed-ups, UR wagons and bounties, pig iron, enhancement stones, Intel Tasks. Shield in the evening.</td></tr>
-        <tr><th>⚔️ Saturday</th><td>"Kill" day against the matched alliance. <b>All</b> speed-ups count, healing included, as well as gathering and finished research. This day counts double.</td></tr>
-        <tr><th>😴 Sunday</th><td>Rest: don't spend anything important. Stock your Intel Tasks and send gatherers in the evening for Monday.</td></tr>
-      </table>
-      <ul>
-        <li>The points above are base values: the alliance's "duel" research raises them (a UR wagon becomes 150,000, an Intel Task 19,000).</li>
-        <li><b>Trade and bounty contracts</b> are for refreshing wagons and bounties until you get a UR: keep them for Tuesday and Friday.</li>
-        <li>EXP chests give very little in the duel: open them when you need them.</li>
-        <li><b>Don't leave the alliance during the week</b>: you lose the duel rewards. Wait for the reward mail.</li>
-        <li>Finish your buildings and research <b>during</b> the right day: it is the power gain that counts (10 pts per point of power).</li>
-        <li>Other items to keep: SSR and UR decorations (20,000 and 100,000 pts) for Tuesday, Honor Medals (150 pts) for Wednesday.</li>
-        <li><b>Victory points</b>: 1 on Monday, 2 from Tuesday to Friday, 4 on Saturday. Saturday can turn everything around.</li>
-        <li><b>Personal chest tiers</b>: 40K, 150K, 540K, 660K, 1M, 2.3M, 2.6M, 3.6M and 7.2M points. Aim for at least 2.3M on the important days.</li>
-        <li>To take part: castle 11, and the alliance in the kingdom's top 32 at Sunday's matching.</li>
-        <li>Example: 100 recruitment tickets and 50 UR shards kept for a Thursday are worth 650,000 base points, against almost nothing on another day.</li>
-      </ul>
-    </details>
-    <details>
-      <summary>🧠 Duel: preparing your points in advance</summary>
-      <p>The idea behind the alliance's VS schedule: prepare on the quiet days, cash in on the day it counts.</p>
-      <ul>
-        <li><b>Intel Tasks (Monday, Wednesday, Friday)</b>: finish your tasks the day before <b>without claiming the rewards</b>, then claim everything at once on the day. You can set aside about thirty (up to 35 according to the alliance schedule) by starting the morning before. Tuesday, Thursday and Sunday are therefore stocking days.</li>
-        <li><b>Gathering</b>: points are counted when the gathering <b>ends</b>. Send your troops the evening before so they finish just after the next day starts (1 am in Paris).</li>
-        <li><b>Construction (Tuesday)</b>: a finished building only gives its points when you open its completion gift. During the week leave the gifts closed and open them on Tuesday. In the settings, turn on claim confirmation so you don't open them by mistake.</li>
-        <li><b>Research</b>: same logic, make it finish on Wednesday, and keep one research completion for Saturday.</li>
-        <li><b>UR wagons and bounties (Tuesday and Friday)</b>: on the days before, do your missions so that only UR ones are left waiting. Always launch your UR ones <b>before</b> refreshing the list, otherwise you lose them. <b>Starred</b> bounty tasks can be kept: save them for duel day.</li>
-        <li><b>Soldiers (Friday)</b>: during the week, train troops one level below your maximum. On Friday, only do <b>promotions</b> to the next level: points are those of the final level, for far less time and fewer speed-ups.</li>
-        <li>Friday also counts: enhancement stones and pig iron.</li>
-      </ul>
-      <p class="src">Source: the [LoVS] alliance "VS Event" schedule. These methods are the same as in neighbouring games of the genre (Last War, Last Asylum), where they are well documented; check the numbers in game.</p>
-    </details>
-    <details>
-      <summary>🔓 Duel research: unlocking all 9 chests</summary>
-      <p><b>Key point:</b> without research, only the first 3 duel chests are available. Chests 4 to 9 are unlocked in the <b>Alliance Duel</b> research tree. First bring each node to the level shown on the picture, from top to bottom, and no further.</p>
-      <div style="text-align:center"><a href="/img/arbre-duel.webp" target="_blank" rel="noopener"><img src="/img/arbre-duel.webp" width="480" height="1143" loading="lazy" alt="" style="max-width:100%;height:auto;border-radius:12px"></a></div>
-      <ul>
-        <li>The levels shown on the picture are the <b>minimum</b> to reach. Next to each node: the cost of each level in <b>Medals of Honor</b>, with the total in bold.</li>
-        <li><b>Purple chest</b> (Advanced Rewards): the 3 top nodes at level 6 unlock <b>chests 4 to 6</b> (660 K, 1 M and 2.3 M points). Cost: <b>3,700 Medals of Honor</b>.</li>
-        <li><b>Gold chest</b> (Super Reward): Duel Master at level 10, Buildings and Tech at level 5, Training and Elimination at level 6 unlock <b>chests 7 to 9</b> (2.6 M, 3.6 M and 7.2 M points). Cost: <b>27,200 more Medals of Honor</b>, so <b>30,900</b> for all 9 chests.</li>
-        <li>Once all 9 chests are unlocked, keep going with <b>Duel Master</b> (up to level 20): each level adds 5% to all points, while the other nodes only help on one day.</li>
-        <li>Each level also needs an <b>Academy</b> level (13 to 17 for the levels we checked): upgrade it at the same time.</li>
-        <li>To go further at the bottom of the tree: Training level 7 needs Buildings level 7, and Elimination level 7 needs Tech level 7.</li>
-        <li>Unlocking a chest is not enough: you also have to reach its points threshold on duel day.</li>
-      </ul>
-      <p class="src">Checked in game by ThoFy (2 December 2026); Medal of Honor costs from Top Lords Intel, checked against ThoFy's screenshots. Levels and costs may change with game updates.</p>
-    </details>
-    <details>
-      <summary>⏱️ Race to Ace</summary>
-      <ul>
-        <li>The theme changes <b>every 4 hours</b>: 1 am, 5 am, 9 am, 1 pm, 5 pm and 9 pm, Paris time (winter).</li>
-        <li>Wait for the slot that matches what you have in stock. When it falls on the same day as the duel theme, one action is rewarded twice: those slots are highlighted in the table.</li>
-        <li>Aim for the last chest of the slot, then stop: the surplus is better used elsewhere.</li>
-        <li>From VIP 8, you can swap one slot for another once a day.</li>
-      </ul>
-      <div style="overflow-x:auto"><table class="tbl" id="ra"></table></div>
-      <p class="src">Schedule read in game, Paris time (winter). Griffin = Monday's theme, Castle = Tuesday, Research = Wednesday, Heroes = Thursday, Soldiers = Friday.</p>
-    </details>
-    <details>
-      <summary>🦸 Hero sheet: Thursday or Friday?</summary>
-      <figure class="hfig">
-      <svg viewBox="0 0 340 430" role="img" aria-labelledby="hfig-t">
-        <title id="hfig-t">Hero sheet: which day each part scores duel points</title>
-        <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
-          <symbol id="st" viewBox="-10 -10 20 20"><path d="M0-9L2.6-3.2L9-2.8L4.1 1.4L5.6 7.8L0 4.4L-5.6 7.8L-4.1 1.4L-9-2.8L-2.6-3.2z"/></symbol>
-        </defs>
-        <rect x="8" y="8" width="200" height="414" rx="16" class="h-card"/>
-        <text x="108" y="34" text-anchor="middle" class="h-title">Hero sheet</text>
-        <g class="h-star"><use href="#st" x="38" y="46" width="22" height="22"/><use href="#st" x="64" y="46" width="22" height="22"/><use href="#st" x="90" y="46" width="22" height="22"/><use href="#st" x="116" y="46" width="22" height="22"/><use href="#st" x="142" y="46" width="22" height="22"/></g>
-        <text x="108" y="86" text-anchor="middle" class="h-lbl">Stars</text>
-        <circle cx="108" cy="140" r="40" class="h-port"/>
-        <path d="M86 122h44v18c0 14-10 24-22 28c-12-4-22-14-22-28z" class="h-shield"/>
-        <rect x="28" y="198" width="160" height="12" rx="6" class="h-bar"/><rect x="28" y="198" width="112" height="12" rx="6" class="h-fill"/>
-        <text x="108" y="228" text-anchor="middle" class="h-lbl">Level (EXP)</text>
-        <circle cx="58" cy="262" r="16" class="h-sk"/><circle cx="108" cy="262" r="16" class="h-sk"/><circle cx="158" cy="262" r="16" class="h-sk"/>
-        <text x="58" y="268" text-anchor="middle" class="h-ic">⚔</text><text x="108" y="268" text-anchor="middle" class="h-ic">✚</text><text x="158" y="268" text-anchor="middle" class="h-ic">✦</text>
-        <text x="108" y="296" text-anchor="middle" class="h-lbl">Skills</text>
-        <rect x="22" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="66" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="110" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="154" y="314" width="38" height="38" rx="8" class="h-eq"/>
-        <text x="41" y="340" text-anchor="middle" class="h-ic">🗡</text><text x="85" y="340" text-anchor="middle" class="h-ic">🛡</text><text x="129" y="340" text-anchor="middle" class="h-ic">🥾</text><text x="173" y="340" text-anchor="middle" class="h-ic">🧤</text>
-        <text x="108" y="374" text-anchor="middle" class="h-lbl">Gear</text>
-        <rect x="220" y="30" width="114" height="104" rx="12" class="h-thu"/>
-        <text x="277" y="54" text-anchor="middle" class="h-day">🦸 Thursday</text>
-        <text x="277" y="74" text-anchor="middle" class="h-sm">stars (shards)</text>
-        <text x="277" y="90" text-anchor="middle" class="h-sm">skills</text>
-        <text x="277" y="106" text-anchor="middle" class="h-sm">recruitment</text>
-        <text x="277" y="124" text-anchor="middle" class="h-x2">×2 · 9 pm to 5 am</text>
-        <rect x="220" y="182" width="114" height="62" rx="12" class="h-unk"/>
-        <text x="277" y="206" text-anchor="middle" class="h-day2">❔ To check</text>
-        <text x="277" y="226" text-anchor="middle" class="h-sm">EXP on Thursday?</text>
-        <rect x="220" y="300" width="114" height="92" rx="12" class="h-fri"/>
-        <text x="277" y="324" text-anchor="middle" class="h-day">🛡️ Friday</text>
-        <text x="277" y="344" text-anchor="middle" class="h-sm">gear</text>
-        <text x="277" y="360" text-anchor="middle" class="h-sm">promotion</text>
-        <text x="277" y="380" text-anchor="middle" class="h-x2">×2 · 9 pm to 5 am</text>
-        <path d="M168 57C190 57 200 60 216 64" class="h-arr a-thu" marker-end="url(#ah)"/>
-        <path d="M176 262C200 250 196 120 216 100" class="h-arr a-thu" marker-end="url(#ah)"/>
-        <path d="M190 204C200 206 204 210 216 212" class="h-arr a-unk" marker-end="url(#ah)"/>
-        <path d="M194 333C204 336 208 340 216 342" class="h-arr a-fri" marker-end="url(#ah)"/>
-      </svg>
-      </figure>
-      <p class="src">Recruitment: Thursday too. Soldiers: Friday. Saturday: all speed-ups count, healing included. “×2”: Race to Ace has the same theme from 9 pm to 5 am (Paris time, winter).</p>
-      <table class="tbl">
-        <tr><th>🦸 Thursday<br>(Heroes)</th><td><ul style="margin:0;padding-left:18px">
-          <li><b>Recruitment</b>: recruitment tickets (1,500 pts each).</li>
-          <li><b>Stars</b>: hero shards (UR 10,000, SSR 3,500, SR 1,000), including universal UR shards saved for this day.</li>
-          <li><b>Skills</b>: Skill Medals.</li>
-        </ul></td></tr>
-        <tr><th>🛡️ Friday<br>(Soldiers)</th><td><ul style="margin:0;padding-left:18px">
-          <li><b>Gear</b>: promotion with pig iron (75 pts) and ore (45 pts). These materials only score points on Friday.</li>
-          <li>Training and upgrading soldiers.</li>
-        </ul></td></tr>
-      </table>
-      <ul>
-        <li><b>Thursday = the hero itself</b> (who it is, its stars, its skills). <b>Friday = what it wears</b> (its gear) and its soldiers.</li>
-        <li>On both days, spend preferably between 9 pm and 5 am: Race to Ace counts too.</li>
-        <li>A Sword promotion done on any day other than Friday wastes nearly 470,000 points.</li>
-        <li>To check in game: whether hero EXP also scores points on Thursday (EXP chests score very little).</li>
-      </ul>
-    </details>
-    </div>
+
+    <div class="card key cta"><h3>🆚 And the VS?</h3><p>Alliance duel, arms race, weekly schedule: <button type="button" class="tab" id="go-vs">see the VS tab →</button></p></div>
 
     <div class="card key cta"><h3>🏆 And the ranking?</h3><p>Participation, power and chest sharing in the alliance: <button type="button" class="tab" id="go-rank">see the ranking →</button></p></div>
 
@@ -1011,6 +1021,7 @@ const slots = rows.flatMap(r => [0, 1, 2].map(k => ({r, k, prio: r.part + (bonus
 slots.forEach((s, i) => (s.r.seuils ||= [])[s.k] = i + 1);
 const v = x => x == null ? '–' : (Number.isInteger(x) ? x : x.toLocaleString('en-GB'));
 const T = {
+  vs: {icon: '🆚', label: 'VS · Arms race', page: 'page-vs'},
   astuces: {icon: '💡', label: 'Tips', page: 'page-astuces'},
   cargo: {icon: '🚢', label: 'Cargo', page: 'page-cargo'},
   mine: {icon: '⛏️', label: 'Gold Mine', page: 'page-mine'},
@@ -1114,7 +1125,8 @@ const RAW = ['RHSGCR', 'GCRSHG', 'CRHSGC', 'RHSGCR', 'HSGCRH', 'SGCRHS', 'CRHSGC
   for (let sl = 0; sl < 6; sl++) tr([{t: ['1 am', '5 am', '9 am', '1 pm', '5 pm', '9 pm'][sl], th: 1}, ...order.map(d => { const c = RA[RAW[d][sl]]; return {t: c[0], bg: c[1] === d ? 'var(--accent-soft)' : '', b: d === dow && sl === slot}; })], 'td');
 }
 document.querySelectorAll('.gnav [data-g]').forEach(b => b.onclick = () => el(b.dataset.g).scrollIntoView({behavior: 'smooth'}));
-el('go-rank').onclick = () => { tab = 'part'; history.replaceState(null, '', '#part'); draw(); scrollTo(0, 0); };
+el('go-vs').onclick = () => { tab = 'vs'; history.replaceState(null, '', '#vs'); draw(); scrollTo(0, 0); };
+el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.replaceState(null, '', '#part'); draw(); scrollTo(0, 0); };
 {
   const H = (CARGO.historique || []).slice().sort((a, b) => a.date < b.date ? -1 : 1);
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1142,7 +1154,7 @@ el('go-rank').onclick = () => { tab = 'part'; history.replaceState(null, '', '#p
   const heroOf = r => !HE ? null : (lc(r.n) in HV ? {h: HV[lc(r.n)], k: 'ok'} : (r.p || 0) * HE.part_estimee < HE.seuil ? {h: (r.p || 0) * HE.part_estimee, k: 'est'} : {h: HE.seuil - 0.01, k: 'out'});
   rows.forEach(r => r.hero = heroOf(r));
   const byP = HE ? [...rows].sort((a, b) => b.hero.h - a.hero.h || (b.p || 0) - (a.p || 0)) : [...rows].sort((a, b) => a.pl_puis - b.pl_puis), byC = [...rows].sort((a, b) => a.pl_part - b.pl_part);
-  const powTxt = r => !r.hero ? v(r.p) + 'M power' : r.hero.k === 'ok' ? v(r.hero.h) + 'M hero power' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + 'M hero power (estimate)' : 'heroes < ' + v(HE.seuil) + 'M (outside top 200) · ' + v(r.p) + 'M power';
+  const powTxt = r => !r.hero ? v(r.p) + 'M power' : r.hero.k === 'ok' ? v(r.hero.h) + ' M de héros' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' M de héros (estimé)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + 'M power';
   const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], t = el('cargo-rot');
   const cell = (tag, txt, bold) => { const x = document.createElement(tag); if (bold) { const b = document.createElement('b'); b.textContent = txt; x.appendChild(b); } else x.textContent = txt; return x; };
   semaine.forEach((d, k) => {

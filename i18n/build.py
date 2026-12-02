@@ -40,6 +40,7 @@ JS = [  # (fragment exact du script français, anglais, allemand)
  ("'Champion du VS'", "'VS champion'", "'VS-Champion'"),
  ("x.toLocaleString('fr-FR')", "x.toLocaleString('en-GB')", "x.toLocaleString('de-DE')"),
  ("toLocaleDateString('fr-FR'", "toLocaleDateString('en-GB'", "toLocaleDateString('de-DE'"),
+ ("label: 'VS · Armement'", "label: 'VS · Arms race'", "label: 'VS · Wettrüsten'"),
  ("label: 'Astuces'", "label: 'Tips'", "label: 'Tipps'"),
  ("label: 'Cargo'", "label: 'Cargo'", "label: 'Frachtschiff'"),
  ("label: \"Mine d'or\"", "label: 'Gold Mine'", "label: 'Goldmine'"),

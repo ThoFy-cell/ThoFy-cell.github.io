@@ -193,7 +193,7 @@ summary::marker{color:var(--gold)}
     <div class="card">
       <h3>🗓️ Wer ist Kapitän?</h3>
       <table class="tbl">
-        <tr><th>Montag → Freitag</th><td>Die <b>Stärksten</b> der Allianz, einer pro Abend. Es zählt die <b>Heldenstärke</b> (Server-Rangliste „Gesamte Heldenstärke“): Deine Trupps verteidigen das Frachtschiff, zuerst Trupp 1, dann 2 und 3. Außerhalb der Top 200 des Servers: Schätzung aus der Gesamtstärke.</td></tr>
+        <tr><th>Montag → Freitag</th><td>Die <b>Stärksten</b> der Allianz, einer pro Abend. Maßgeblich ist die <b>Heldenstärke</b> (Server-Rangliste „Gesamte Heldenstärke“): Deine Trupps verteidigen das Frachtschiff, zuerst Trupp 1, dann 2 und 3. Außerhalb der Server-Top-200: Schätzung anhand der Gesamtstärke.</td></tr>
         <tr><th>Samstag</th><td>Der <b>Beitrags-Champion</b> der Allianz: Platz 1 der Rangliste 🤝 Beteiligung auf dieser Seite.</td></tr>
         <tr><th>Sonntag</th><td>Der <b>VS-Champion</b> (Allianzduell) der Woche. Ist er diese Woche schon Kapitän gewesen, übernimmt der Nächste im VS-Ranking.</td></tr>
       </table>
@@ -249,19 +249,218 @@ summary::marker{color:var(--gold)}
       <ul>
         <li><b>Samstag</b>: Klettere in der Wertung 🤝 Beteiligung (Belagerungen, VS-Duell, Hilfe, Spenden, Kills).</li>
         <li><b>Sonntag</b>: Hol die beste Wochenpunktzahl im Allianzduell. Der Reiter 💡 Tipps erklärt, was du an welchem Tag einsetzen sollst.</li>
-        <li><b>Unter der Woche</b>: Deine Heldenstärke entscheidet: Stärke Trupp 1, dann 2 und 3.</li>
+        <li><b>Unter der Woche</b>: Die Stärke deiner Helden macht den Unterschied: Stärke zuerst Trupp 1, dann 2 und 3.</li>
       </ul>
     </div>
 
     <p class="src">Quelle: Post „Ergebnis Abstimmung Frachtschiff und Infos R1, 2, 3“ des R5, 14. November 2026; <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a> für die Warteschlange der Passagiere. Die Rangliste des VS-Champions kommt hinzu, sobald das Duell erfasst wird.</p>
   </section>
 
+  <section class="page" id="page-vs" hidden>
+    <h2>🆚 VS und Wettrüsten</h2>
+    <p class="lead">Alles zum Allianzduell (VS) und zum Wettrüsten: der Wochenplan, was du an welchem Tag einsetzt und wie du deine Punkte vorbereitest. Tippe auf einen Titel, um ihn zu öffnen.</p>
+
+    <div class="card warn" id="today"></div>
+
+    <div class="card pl" id="planning">
+      <h3>🗓️ Wochenplan: Duell + Wettrüsten</h3>
+      <p class="pl-lead">Wähle einen Tag. Goldene <b>×2</b>-Zeitfenster haben dasselbe Thema wie das Duell: dieselbe Ausgabe zählt in beiden Events.</p>
+      <div class="pl-tabs" role="tablist"><button type="button" class="pl-tab" data-d="1">Mo</button><button type="button" class="pl-tab" data-d="2">Di</button><button type="button" class="pl-tab" data-d="3">Mi</button><button type="button" class="pl-tab" data-d="4">Do</button><button type="button" class="pl-tab" data-d="5">Fr</button><button type="button" class="pl-tab" data-d="6">Sa</button><button type="button" class="pl-tab" data-d="0">So</button></div>
+<div class="pl-day" data-d="1" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦅</span><div><b>Montag</b><span>Duell: Greif und Sammeln · 1 Siegpunkt</span></div></div>
+<div class="pl-slots"><div class="slot t-g x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span><b class="sx">×2</b></div><div class="slot t-c" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-s" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-h" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-g x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">🦅</i>Greif</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">⚡</i>Ausdauer</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel-Aufgaben</span><span class="chip vs"><i aria-hidden="true">💠</i>Bestienkerne</span><span class="chip vs"><i aria-hidden="true">🌾</i>Sammeln</span></div><p class="pl-note">💡 Schick deine Sammler Sonntagabend los, damit sie nach 1 Uhr fertig sind.</p>
+</div>
+<div class="pl-day" data-d="2" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🏰</span><div><b>Dienstag</b><span>Duell: Schloss · 2 Siegpunkte</span></div></div>
+<div class="pl-slots"><div class="slot t-c x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span><b class="sx">×2</b></div><div class="slot t-r" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">⏩</i>Baubeschleuniger</span><span class="chip both"><i aria-hidden="true">🏗️</i>Fertige Gebäude</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">🎁</i>Aufgehobene Baugeschenke</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR-Wagen</span><span class="chip vs"><i aria-hidden="true">📜</i>UR-Kopfgelder</span><span class="chip vs"><i aria-hidden="true">🎫</i>Arbeitertickets</span><span class="chip vs"><i aria-hidden="true">🏺</i>SSR/UR-Dekorationen</span></div><p class="pl-note">💡 Heb deine Baubeschleuniger für 21 – 5 Uhr auf.</p>
+</div>
+<div class="pl-day" data-d="3" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🔬</span><div><b>Mittwoch</b><span>Duell: Forschung · 2 Siegpunkte</span></div></div>
+<div class="pl-slots"><div class="slot t-r x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span><b class="sx">×2</b></div><div class="slot t-h" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">⏩</i>Forschungsbeschleuniger</span><span class="chip both"><i aria-hidden="true">📚</i>Fertige Forschungen</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">🎖️</i>Ehrenmedaillen</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel-Aufgaben</span></div><p class="pl-note">💡 Heb einen Forschungsabschluss für Samstag auf.</p>
+</div>
+<div class="pl-day" data-d="4" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦸</span><div><b>Donnerstag</b><span>Duell: Helden · 2 Siegpunkte</span></div></div>
+<div class="pl-slots"><div class="slot t-h x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span><b class="sx">×2</b></div><div class="slot t-s" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">🎟️</i>Rekrutierungen (Duell 1.500 · Wettrüsten 400)</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">🧩</i>Heldenfragmente</span><span class="chip vs"><i aria-hidden="true">📘</i>Fertigkeitsmedaillen</span></div><div class="pg"><h4>⏱️ Nur Wettrüsten</h4><span class="chip race"><i aria-hidden="true">✨</i>Helden-EP (1 Pkt / 1.000 EP)</span></div><p class="pl-note">💡 Deine aufgehobenen universellen UR-Fragmente gehören hierher.</p>
+</div>
+<div class="pl-day" data-d="5" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">⚔️</span><div><b>Freitag</b><span>Duell: Soldaten · 2 Siegpunkte</span></div></div>
+<div class="pl-slots"><div class="slot t-s x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span><b class="sx">×2</b></div><div class="slot t-g" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">🪖</i>Soldaten trainieren und befördern</span><span class="chip both"><i aria-hidden="true">⏩</i>Trainingsbeschleuniger</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">⚒️</i>Roheisen und Erz (Ausrüstung)</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR-Wagen und -Kopfgelder</span><span class="chip vs"><i aria-hidden="true">💎</i>Aufwertungssteine</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel-Aufgaben</span></div><p class="pl-note">💡 Abends vor Samstag Schild aktivieren.</p>
+</div>
+<div class="pl-day" data-d="6" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">💀</span><div><b>Samstag</b><span>Duell: Kampf · 4 Siegpunkte</span></div></div>
+<div class="pl-slots"><div class="slot t-c" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">⏩</i>Beschleuniger im passenden Zeitfenster</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">💀</i>Kills</span><span class="chip vs"><i aria-hidden="true">✚</i>Heilbeschleuniger</span><span class="chip vs"><i aria-hidden="true">🌾</i>Sammeln</span><span class="chip vs"><i aria-hidden="true">📚</i>Fertige Forschungen</span></div><p class="pl-note">💡 Alle Beschleuniger zählen im Duell: nutze sie im Wettrüsten-Fenster derselben Art, um doppelt zu punkten.</p>
+</div>
+<div class="pl-day" data-d="0" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">😴</span><div><b>Sonntag</b><span>Duell: Ruhetag · Kein Duell</span></div></div>
+<div class="pl-slots"><div class="slot t-r" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div></div>
+<div class="pg"><h4>⏱️ Nur Wettrüsten</h4><span class="chip race"><i aria-hidden="true">⏱️</i>Das Wettrüsten läuft weiter: gib nur Überschuss aus</span></div><p class="pl-note">💡 Bereite Montag vor: Intel-Aufgaben erledigt, aber nicht abgeholt, Sammler abends losgeschickt.</p>
+</div>
+      <p class="pl-leg"><span class="chip both">⚡ Duell + Wettrüsten</span><span class="chip vs">🏅 Nur Duell</span><span class="chip race">⏱️ Nur Wettrüsten</span></p>
+      <p class="src">MEZ (Winterzeit), 4-Stunden-Fenster im Spiel abgelesen. Beim Wettrüsten sind nur die Punkte für Rekrutierung (400) und Helden-EP durch Guides bestätigt; sonst zählt der Etappenbildschirm.</p>
+    </div>
+    <details open>
+      <summary>📣 Tipps der Allianz</summary>
+      <ul>
+        <li><b>Duell, Montag</b>: Greif, Sammeln und Ausdauer ausgeben. Lies die Voraussetzungen des Tages, bevor du ausgibst.</li>
+        <li><b>Events</b>: Das Event-Symbol rechts im Bildschirm führt zum Wettrüsten (alle 4 Stunden neue Aufgaben) und zu einem Gratis-Kalender, um das Kommende vorzubereiten.</li>
+        <li><b>Allianz-Frachtschiff</b>: Einsteigen gegen 20 Uhr, Kapitäne im Wechsel. Alles steht im Reiter 🚢 Frachtschiff.</li>
+        <li>Eine Enzyklopädie der kommenden Events entsteht auf dem Discord der Allianz.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🗓️ Allianzduell: was an welchem Tag einsetzen</summary>
+      <table class="tbl">
+        <tr><th>🦅 Montag</th><td>Ausdauer (150 Pkt. pro Punkt), Intel-Aufgaben (10.000), Bestienkerne (2.000), Sammeln.</td></tr>
+        <tr><th>🏰 Dienstag</th><td>Baubeschleuniger (50 Pkt. pro Minute), UR-Wagen (100.000), UR-Kopfgelder (75.000), Arbeitertickets.</td></tr>
+        <tr><th>🔬 Mittwoch</th><td>Forschungsbeschleuniger, Ehrenmedaillen, Intel-Aufgaben.</td></tr>
+        <tr><th>🦸 Donnerstag</th><td>Heldenfragmente (UR 10.000, SSR 3.500, SR 1.000), Rekrutierungstickets (1.500), Fertigkeitsmedaillen.</td></tr>
+        <tr><th>🛡️ Freitag</th><td>Soldaten trainieren und befördern, Trainingsbeschleuniger, UR-Wagen und -Kopfgelder, Roheisen, Verbesserungssteine, Intel-Aufgaben. Abends Schild.</td></tr>
+        <tr><th>⚔️ Samstag</th><td>„Kill“-Tag gegen die gegnerische Allianz. <b>Alle</b> Beschleuniger zählen, auch Heilung, ebenso Sammeln und abgeschlossene Forschungen. Der Tag zählt doppelt.</td></tr>
+        <tr><th>😴 Sonntag</th><td>Ruhetag: Gib nichts Wichtiges aus. Sammle Intel-Aufgaben an und schick abends die Sammler für Montag los.</td></tr>
+      </table>
+      <ul>
+        <li>Die Punkte oben sind Grundwerte: Die „Duell“-Forschung der Allianz erhöht sie (ein UR-Wagen bringt dann 150.000, eine Intel-Aufgabe 19.000).</li>
+        <li><b>Handels- und Kopfgeldverträge</b> dienen dazu, Wagen und Kopfgelder zu aktualisieren, bis UR kommt: Heb sie für Dienstag und Freitag auf.</li>
+        <li>EXP-Truhen bringen im Duell sehr wenig: Öffne sie, wenn du sie brauchst.</li>
+        <li><b>Verlass die Allianz nicht unter der Woche</b>: Du verlierst die Duell-Belohnungen. Warte auf die Belohnungspost.</li>
+        <li>Schließe Gebäude und Forschungen <b>am</b> richtigen Tag ab: Es zählt der Stärkegewinn (10 Pkt. pro Stärkepunkt).</li>
+        <li>Weitere Gegenstände zum Aufheben: SSR- und UR-Dekorationen (20.000 und 100.000 Pkt.) für Dienstag, Ehrenmedaillen (150 Pkt.) für Mittwoch.</li>
+        <li><b>Siegpunkte</b>: 1 am Montag, 2 von Dienstag bis Freitag, 4 am Samstag. Der Samstag kann alles drehen.</li>
+        <li><b>Stufen der persönlichen Truhen</b>: 40 K, 150 K, 540 K, 660 K, 1 M, 2,3 M, 2,6 M, 3,6 M und 7,2 M Punkte. Ziel an wichtigen Tagen: mindestens 2,3 M.</li>
+        <li>Teilnahme: Schloss 11 und die Allianz in den Top 32 des Königreichs bei der Paarung am Sonntag.</li>
+        <li>Beispiel: 100 Rekrutierungstickets und 50 UR-Fragmente, für einen Donnerstag aufgehoben, sind 650.000 Grundpunkte wert, an einem anderen Tag fast nichts.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🧠 Duell: Punkte im Voraus vorbereiten</summary>
+      <p>Das Prinzip des VS-Plans der Allianz: An ruhigen Tagen vorbereiten, am entscheidenden Tag einlösen.</p>
+      <ul>
+        <li><b>Intel-Aufgaben (Montag, Mittwoch, Freitag)</b>: Erledige deine Aufgaben am Vortag, <b>ohne die Belohnungen abzuholen</b>, und hol am Stichtag alles auf einmal ab. Man kann rund dreißig ansammeln (laut Allianzplan bis zu 35), wenn man am Morgen des Vortags beginnt. Dienstag, Donnerstag und Sonntag sind also Sammeltage.</li>
+        <li><b>Sammeln</b>: Die Punkte zählen, wenn das Sammeln <b>endet</b>. Schick deine Truppen am Vorabend los, damit sie kurz nach Beginn des nächsten Tages fertig sind (1 Uhr nachts MEZ).</li>
+        <li><b>Bau (Dienstag)</b>: Ein fertiges Gebäude gibt seine Punkte erst, wenn du sein Abschlussgeschenk öffnest. Lass die Geschenke unter der Woche zu und öffne sie am Dienstag. Schalte in den Einstellungen das Abholen mit Bestätigung ein, damit du sie nicht versehentlich öffnest.</li>
+        <li><b>Forschung</b>: gleiches Prinzip, lass sie am Mittwoch enden und heb einen Forschungsabschluss für Samstag auf.</li>
+        <li><b>UR-Wagen und -Kopfgelder (Dienstag und Freitag)</b>: Erledige an den Tagen davor deine Missionen so, dass nur noch UR wartet. Starte deine UR immer, <b>bevor</b> du die Liste aktualisierst, sonst verlierst du sie. Kopfgeldaufgaben mit <b>Stern</b> bleiben erhalten: Heb sie für den Duelltag auf.</li>
+        <li><b>Soldaten (Freitag)</b>: Trainiere unter der Woche Truppen eine Stufe unter deinem Maximum. Mach am Freitag nur <b>Beförderungen</b> auf die höhere Stufe: Es zählen die Punkte der Zielstufe, bei viel weniger Zeit und Beschleunigern.</li>
+        <li>Am Freitag zählen auch: Verbesserungssteine und Roheisen.</li>
+      </ul>
+      <p class="src">Quelle: Plan „VS-Event“ der Allianz [LoVS]. Diese Methoden sind dieselben wie in verwandten Spielen des Genres (Last War, Last Asylum), wo sie gut dokumentiert sind; prüfe die Zahlen im Spiel.</p>
+    </details>
+    <details>
+      <summary>🔓 Duell-Forschung: alle 9 Truhen freischalten</summary>
+      <p><b>Merke:</b> Ohne Forschung sind nur die ersten 3 Truhen des Duells verfügbar. Die Truhen 4 bis 9 werden im Forschungsbaum <b>Allianzduell</b> freigeschaltet. Bring zuerst jedes Feld auf die Stufe, die auf dem Bild steht, von oben nach unten und nicht weiter.</p>
+      <div style="text-align:center"><a href="/img/arbre-duel.webp" target="_blank" rel="noopener"><img src="/img/arbre-duel.webp" width="480" height="1143" loading="lazy" alt="" style="max-width:100%;height:auto;border-radius:12px"></a></div>
+      <ul>
+        <li>Die Stufen auf dem Bild sind das <b>Minimum</b>. Neben jedem Feld: der Preis jeder Stufe in <b>Ehrenmedaillen</b>, fett die Gesamtsumme.</li>
+        <li><b>Lila Truhe</b> (Erweiterte Belohnungen): Die 3 oberen Felder auf Stufe 6 schalten die <b>Truhen 4 bis 6</b> frei (660 K, 1 M und 2,3 M Punkte). Kosten: <b>3 700 Ehrenmedaillen</b>.</li>
+        <li><b>Goldene Truhe</b> (Super-Belohnung): Duellmeister auf Stufe 10, Gebäude und Tech auf Stufe 5, Training und Eliminierung auf Stufe 6 schalten die <b>Truhen 7 bis 9</b> frei (2,6 M, 3,6 M und 7,2 M Punkte). Kosten: <b>27 200 Ehrenmedaillen</b> zusätzlich, also <b>30 900</b> für alle 9 Truhen.</li>
+        <li>Sobald alle 9 Truhen frei sind, mach mit <b>Duellmeister</b> weiter (bis Stufe 20): Jede Stufe bringt 5 % auf alle Punkte, die anderen Felder helfen nur an einem Tag.</li>
+        <li>Jede Stufe braucht außerdem eine <b>Akademie</b>-Stufe (13 bis 17 bei den geprüften Stufen): bau sie gleichzeitig aus.</li>
+        <li>Weiter unten im Baum: Training Stufe 7 braucht Gebäude Stufe 7, und Eliminierung Stufe 7 braucht Tech Stufe 7.</li>
+        <li>Eine Truhe freizuschalten reicht nicht: Du musst am Duelltag auch ihre Punkteschwelle erreichen.</li>
+      </ul>
+      <p class="src">Im Spiel geprüft von ThoFy (2. Dezember 2026); Ehrenmedaillen-Kosten nach Top Lords Intel, mit ThoFys Screenshots abgeglichen. Stufen und Kosten können sich mit Updates ändern.</p>
+    </details>
+    <details>
+      <summary>⏱️ Wettrüsten (Race to Ace)</summary>
+      <ul>
+        <li>Das Thema wechselt <b>alle 4 Stunden</b>: 1, 5, 9, 13, 17 und 21 Uhr MEZ (Winterzeit).</li>
+        <li>Warte auf das Zeitfenster, das zu deinem Vorrat passt. Fällt es auf denselben Tag wie das Duellthema, wird eine Aktion doppelt belohnt: Diese Zeitfenster sind in der Tabelle hervorgehoben.</li>
+        <li>Ziel auf die letzte Truhe des Zeitfensters und hör dann auf: Der Überschuss ist anderswo besser eingesetzt.</li>
+        <li>Ab VIP 8 kannst du einmal pro Tag ein Zeitfenster gegen ein anderes tauschen.</li>
+      </ul>
+      <div style="overflow-x:auto"><table class="tbl" id="ra"></table></div>
+      <p class="src">Plan im Spiel abgelesen, Uhrzeiten in MEZ (Winterzeit). Greif = Montagsthema, Schloss = Dienstag, Forschung = Mittwoch, Helden = Donnerstag, Soldaten = Freitag.</p>
+    </details>
+    <details>
+      <summary>🦸 Helden-Spickzettel: Donnerstag oder Freitag?</summary>
+      <figure class="hfig">
+      <svg viewBox="0 0 340 430" role="img" aria-labelledby="hfig-t">
+        <title id="hfig-t">Heldenblatt: an welchem Tag jeder Teil Duellpunkte bringt</title>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+          <symbol id="st" viewBox="-10 -10 20 20"><path d="M0-9L2.6-3.2L9-2.8L4.1 1.4L5.6 7.8L0 4.4L-5.6 7.8L-4.1 1.4L-9-2.8L-2.6-3.2z"/></symbol>
+        </defs>
+        <rect x="8" y="8" width="200" height="414" rx="16" class="h-card"/>
+        <text x="108" y="34" text-anchor="middle" class="h-title">Heldenblatt</text>
+        <g class="h-star"><use href="#st" x="38" y="46" width="22" height="22"/><use href="#st" x="64" y="46" width="22" height="22"/><use href="#st" x="90" y="46" width="22" height="22"/><use href="#st" x="116" y="46" width="22" height="22"/><use href="#st" x="142" y="46" width="22" height="22"/></g>
+        <text x="108" y="86" text-anchor="middle" class="h-lbl">Sterne</text>
+        <circle cx="108" cy="140" r="40" class="h-port"/>
+        <path d="M86 122h44v18c0 14-10 24-22 28c-12-4-22-14-22-28z" class="h-shield"/>
+        <rect x="28" y="198" width="160" height="12" rx="6" class="h-bar"/><rect x="28" y="198" width="112" height="12" rx="6" class="h-fill"/>
+        <text x="108" y="228" text-anchor="middle" class="h-lbl">Stufe (EP)</text>
+        <circle cx="58" cy="262" r="16" class="h-sk"/><circle cx="108" cy="262" r="16" class="h-sk"/><circle cx="158" cy="262" r="16" class="h-sk"/>
+        <text x="58" y="268" text-anchor="middle" class="h-ic">⚔</text><text x="108" y="268" text-anchor="middle" class="h-ic">✚</text><text x="158" y="268" text-anchor="middle" class="h-ic">✦</text>
+        <text x="108" y="296" text-anchor="middle" class="h-lbl">Fertigkeiten</text>
+        <rect x="22" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="66" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="110" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="154" y="314" width="38" height="38" rx="8" class="h-eq"/>
+        <text x="41" y="340" text-anchor="middle" class="h-ic">🗡</text><text x="85" y="340" text-anchor="middle" class="h-ic">🛡</text><text x="129" y="340" text-anchor="middle" class="h-ic">🥾</text><text x="173" y="340" text-anchor="middle" class="h-ic">🧤</text>
+        <text x="108" y="374" text-anchor="middle" class="h-lbl">Ausrüstung</text>
+        <rect x="220" y="30" width="114" height="104" rx="12" class="h-thu"/>
+        <text x="277" y="54" text-anchor="middle" class="h-day">🦸 Donnerstag</text>
+        <text x="277" y="74" text-anchor="middle" class="h-sm">Sterne (Fragmente)</text>
+        <text x="277" y="90" text-anchor="middle" class="h-sm">Fertigkeiten</text>
+        <text x="277" y="106" text-anchor="middle" class="h-sm">Rekrutierung</text>
+        <text x="277" y="124" text-anchor="middle" class="h-x2">×2 · 21 bis 5 Uhr</text>
+        <rect x="220" y="182" width="114" height="62" rx="12" class="h-unk"/>
+        <text x="277" y="206" text-anchor="middle" class="h-day2">❔ Zu prüfen</text>
+        <text x="277" y="226" text-anchor="middle" class="h-sm">EP am Donnerstag?</text>
+        <rect x="220" y="300" width="114" height="92" rx="12" class="h-fri"/>
+        <text x="277" y="324" text-anchor="middle" class="h-day">🛡️ Freitag</text>
+        <text x="277" y="344" text-anchor="middle" class="h-sm">Ausrüstungs-</text>
+        <text x="277" y="360" text-anchor="middle" class="h-sm">beförderung</text>
+        <text x="277" y="380" text-anchor="middle" class="h-x2">×2 · 21 bis 5 Uhr</text>
+        <path d="M168 57C190 57 200 60 216 64" class="h-arr a-thu" marker-end="url(#ah)"/>
+        <path d="M176 262C200 250 196 120 216 100" class="h-arr a-thu" marker-end="url(#ah)"/>
+        <path d="M190 204C200 206 204 210 216 212" class="h-arr a-unk" marker-end="url(#ah)"/>
+        <path d="M194 333C204 336 208 340 216 342" class="h-arr a-fri" marker-end="url(#ah)"/>
+      </svg>
+      </figure>
+      <p class="src">Rekrutierung: ebenfalls Donnerstag. Soldaten: Freitag. Samstag: alle Beschleuniger zählen, Heilung inklusive. „×2“: Das Wettrüsten hat von 21 bis 5 Uhr dasselbe Thema (MEZ, Winterzeit).</p>
+      <table class="tbl">
+        <tr><th>🦸 Donnerstag<br>(Helden)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Rekrutierung</b>: Rekrutierungstickets (je 1.500 Pkt).</li>
+          <li><b>Sterne</b>: Heldenfragmente (UR 10.000, SSR 3.500, SR 1.000), auch die für diesen Tag aufgehobenen universellen UR-Fragmente.</li>
+          <li><b>Fertigkeiten</b>: Fertigkeitsmedaillen.</li>
+        </ul></td></tr>
+        <tr><th>🛡️ Freitag<br>(Soldaten)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Ausrüstung</b>: Beförderung mit Roheisen (75 Pkt) und Erz (45 Pkt). Diese Materialien bringen nur am Freitag Punkte.</li>
+          <li>Soldaten trainieren und aufwerten.</li>
+        </ul></td></tr>
+      </table>
+      <ul>
+        <li><b>Donnerstag = der Held selbst</b> (wer er ist, seine Sterne, seine Fertigkeiten). <b>Freitag = was er trägt</b> (seine Ausrüstung) und seine Soldaten.</li>
+        <li>An beiden Tagen am besten zwischen 21 und 5 Uhr ausgeben: dann zählt auch das Wettrüsten.</li>
+        <li>Eine Schwert-Beförderung an einem anderen Tag als Freitag verschenkt fast 470.000 Punkte.</li>
+        <li>Im Spiel prüfen: ob Helden-EP am Donnerstag auch Punkte bringen (EP-Truhen bringen sehr wenig).</li>
+      </ul>
+    </details>
+
+    <div class="grp" id="g-vs-guerre">
+    <details>
+      <summary>🛡️ Freitagabend: Schild ist Pflicht</summary>
+        <ul>
+          <li>Samstag ist „Kill“-Tag: Ohne Schild geben deine Truppen dem Gegner Punkte. Setz deinen Schild <b>am Freitagabend, vor 1 Uhr nachts</b>.</li>
+          <li>Leg unter der Woche genug Allianzpunkte zurück, um einen im Allianz-Shop zu kaufen.</li>
+          <li>Du kannst deine Truppen auch woanders unterbringen: als Verstärkung bei einem Spieler mit Schild oder in einer Stadt der Allianz. Achtung: Wird dein Schloss zerstört, kehren deine Truppen zu dir zurück.</li>
+          <li>Ruf deine Sammler zurück: An diesem Tag sind Sammeltruppen leichte Ziele.</li>
+          <li>Angreifen oder Spähen lässt deinen Schild fallen: Greif nur an, wenn es mit den R4 und dem R5 abgesprochen ist.</li>
+        </ul>
+    </details>
+    </div>
+
+    <div class="card key cta"><h3>🏆 Und die Rangliste?</h3><p>Beteiligung, Stärke und Truhenverteilung der Allianz: <button type="button" class="tab" id="go-rank2">zur Rangliste →</button></p></div>
+  </section>
+
   <section class="page" id="page-astuces" hidden>
     <h2>💡 Top Lords Tipps</h2>
     <p class="lead">Die Ratschläge, die in der Allianz und in den Guides am häufigsten vorkommen, nach Themen geordnet: Tippe auf ein Thema, um dorthin zu springen, dann auf einen Titel, um ihn zu öffnen. Die Rangliste der Allianz findest du in den nächsten Reitern.</p>
 
-    <div class="card warn" id="today"></div>
-    <div class="gnav"><button type="button" class="tab" data-g="g-ressources">🌾 Ressourcen</button><button type="button" class="tab" data-g="g-progression">📈 Fortschritt</button><button type="button" class="tab" data-g="g-attaque">⚔️ Angriff</button><button type="button" class="tab" data-g="g-guerre">🛡️ Krieg</button><button type="button" class="tab" data-g="g-evenements">🎉 Events</button></div>
+    <div class="gnav"><button type="button" class="tab" data-g="g-ressources">🌾 Ressourcen</button><button type="button" class="tab" data-g="g-progression">📈 Fortschritt</button><button type="button" class="tab" data-g="g-attaque">⚔️ Angriff</button><button type="button" class="tab" data-g="g-guerre">🛡️ Krieg</button></div>
 
     <div class="card key">
       <h3>⭐ Die 5 Grundregeln</h3>
@@ -522,199 +721,10 @@ summary::marker{color:var(--gold)}
         <li>Heb Heil- und Trainingsbeschleuniger für Belagerungstage auf.</li>
       </ul>
     </details>
-    <details>
-      <summary>🛡️ Freitagabend: Schild ist Pflicht</summary>
-        <ul>
-          <li>Samstag ist „Kill“-Tag: Ohne Schild geben deine Truppen dem Gegner Punkte. Setz deinen Schild <b>am Freitagabend, vor 1 Uhr nachts</b>.</li>
-          <li>Leg unter der Woche genug Allianzpunkte zurück, um einen im Allianz-Shop zu kaufen.</li>
-          <li>Du kannst deine Truppen auch woanders unterbringen: als Verstärkung bei einem Spieler mit Schild oder in einer Stadt der Allianz. Achtung: Wird dein Schloss zerstört, kehren deine Truppen zu dir zurück.</li>
-          <li>Ruf deine Sammler zurück: An diesem Tag sind Sammeltruppen leichte Ziele.</li>
-          <li>Angreifen oder Spähen lässt deinen Schild fallen: Greif nur an, wenn es mit den R4 und dem R5 abgesprochen ist.</li>
-        </ul>
-    </details>
     </div>
 
-    <div class="grp" id="g-evenements">
-    <h3 class="grp-h">🎉 Events</h3>
-    <p class="lead">Allianzduell, Wettrüsten und Kalender.</p>
-    <div class="card pl" id="planning">
-      <h3>🗓️ Wochenplan: Duell + Wettrüsten</h3>
-      <p class="pl-lead">Wähle einen Tag. Goldene <b>×2</b>-Zeitfenster haben dasselbe Thema wie das Duell: dieselbe Ausgabe zählt in beiden Events.</p>
-      <div class="pl-tabs" role="tablist"><button type="button" class="pl-tab" data-d="1">Mo</button><button type="button" class="pl-tab" data-d="2">Di</button><button type="button" class="pl-tab" data-d="3">Mi</button><button type="button" class="pl-tab" data-d="4">Do</button><button type="button" class="pl-tab" data-d="5">Fr</button><button type="button" class="pl-tab" data-d="6">Sa</button><button type="button" class="pl-tab" data-d="0">So</button></div>
-<div class="pl-day" data-d="1" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦅</span><div><b>Montag</b><span>Duell: Greif und Sammeln · 1 Siegpunkt</span></div></div>
-<div class="pl-slots"><div class="slot t-g x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span><b class="sx">×2</b></div><div class="slot t-c" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-s" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-h" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-g x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span><b class="sx">×2</b></div></div>
-<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">🦅</i>Greif</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">⚡</i>Ausdauer</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel-Aufgaben</span><span class="chip vs"><i aria-hidden="true">💠</i>Bestienkerne</span><span class="chip vs"><i aria-hidden="true">🌾</i>Sammeln</span></div><p class="pl-note">💡 Schick deine Sammler Sonntagabend los, damit sie nach 1 Uhr fertig sind.</p>
-</div>
-<div class="pl-day" data-d="2" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">🏰</span><div><b>Dienstag</b><span>Duell: Schloss · 2 Siegpunkte</span></div></div>
-<div class="pl-slots"><div class="slot t-c x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span><b class="sx">×2</b></div><div class="slot t-r" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span><b class="sx">×2</b></div></div>
-<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">⏩</i>Baubeschleuniger</span><span class="chip both"><i aria-hidden="true">🏗️</i>Fertige Gebäude</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">🎁</i>Aufgehobene Baugeschenke</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR-Wagen</span><span class="chip vs"><i aria-hidden="true">📜</i>UR-Kopfgelder</span><span class="chip vs"><i aria-hidden="true">🎫</i>Arbeitertickets</span><span class="chip vs"><i aria-hidden="true">🏺</i>SSR/UR-Dekorationen</span></div><p class="pl-note">💡 Heb deine Baubeschleuniger für 21 – 5 Uhr auf.</p>
-</div>
-<div class="pl-day" data-d="3" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">🔬</span><div><b>Mittwoch</b><span>Duell: Forschung · 2 Siegpunkte</span></div></div>
-<div class="pl-slots"><div class="slot t-r x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span><b class="sx">×2</b></div><div class="slot t-h" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span><b class="sx">×2</b></div></div>
-<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">⏩</i>Forschungsbeschleuniger</span><span class="chip both"><i aria-hidden="true">📚</i>Fertige Forschungen</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">🎖️</i>Ehrenmedaillen</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel-Aufgaben</span></div><p class="pl-note">💡 Heb einen Forschungsabschluss für Samstag auf.</p>
-</div>
-<div class="pl-day" data-d="4" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦸</span><div><b>Donnerstag</b><span>Duell: Helden · 2 Siegpunkte</span></div></div>
-<div class="pl-slots"><div class="slot t-h x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span><b class="sx">×2</b></div><div class="slot t-s" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span><b class="sx">×2</b></div></div>
-<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">🎟️</i>Rekrutierungen (Duell 1.500 · Wettrüsten 400)</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">🧩</i>Heldenfragmente</span><span class="chip vs"><i aria-hidden="true">📘</i>Fertigkeitsmedaillen</span></div><div class="pg"><h4>⏱️ Nur Wettrüsten</h4><span class="chip race"><i aria-hidden="true">✨</i>Helden-EP (1 Pkt / 1.000 EP)</span></div><p class="pl-note">💡 Deine aufgehobenen universellen UR-Fragmente gehören hierher.</p>
-</div>
-<div class="pl-day" data-d="5" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">⚔️</span><div><b>Freitag</b><span>Duell: Soldaten · 2 Siegpunkte</span></div></div>
-<div class="pl-slots"><div class="slot t-s x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span><b class="sx">×2</b></div><div class="slot t-g" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span><b class="sx">×2</b></div></div>
-<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">🪖</i>Soldaten trainieren und befördern</span><span class="chip both"><i aria-hidden="true">⏩</i>Trainingsbeschleuniger</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">⚒️</i>Roheisen und Erz (Ausrüstung)</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR-Wagen und -Kopfgelder</span><span class="chip vs"><i aria-hidden="true">💎</i>Aufwertungssteine</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel-Aufgaben</span></div><p class="pl-note">💡 Abends vor Samstag Schild aktivieren.</p>
-</div>
-<div class="pl-day" data-d="6" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">💀</span><div><b>Samstag</b><span>Duell: Kampf · 4 Siegpunkte</span></div></div>
-<div class="pl-slots"><div class="slot t-c" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div></div>
-<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">⏩</i>Beschleuniger im passenden Zeitfenster</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">💀</i>Kills</span><span class="chip vs"><i aria-hidden="true">✚</i>Heilbeschleuniger</span><span class="chip vs"><i aria-hidden="true">🌾</i>Sammeln</span><span class="chip vs"><i aria-hidden="true">📚</i>Fertige Forschungen</span></div><p class="pl-note">💡 Alle Beschleuniger zählen im Duell: nutze sie im Wettrüsten-Fenster derselben Art, um doppelt zu punkten.</p>
-</div>
-<div class="pl-day" data-d="0" hidden>
-<div class="pl-head"><span class="pl-emo" aria-hidden="true">😴</span><div><b>Sonntag</b><span>Duell: Ruhetag · Kein Duell</span></div></div>
-<div class="pl-slots"><div class="slot t-r" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div></div>
-<div class="pg"><h4>⏱️ Nur Wettrüsten</h4><span class="chip race"><i aria-hidden="true">⏱️</i>Das Wettrüsten läuft weiter: gib nur Überschuss aus</span></div><p class="pl-note">💡 Bereite Montag vor: Intel-Aufgaben erledigt, aber nicht abgeholt, Sammler abends losgeschickt.</p>
-</div>
-      <p class="pl-leg"><span class="chip both">⚡ Duell + Wettrüsten</span><span class="chip vs">🏅 Nur Duell</span><span class="chip race">⏱️ Nur Wettrüsten</span></p>
-      <p class="src">MEZ (Winterzeit), 4-Stunden-Fenster im Spiel abgelesen. Beim Wettrüsten sind nur die Punkte für Rekrutierung (400) und Helden-EP durch Guides bestätigt; sonst zählt der Etappenbildschirm.</p>
-    </div>
-    <details open>
-      <summary>📣 Tipps der Allianz</summary>
-      <ul>
-        <li><b>Duell, Montag</b>: Greif, Sammeln und Ausdauer ausgeben. Lies die Voraussetzungen des Tages, bevor du ausgibst.</li>
-        <li><b>Events</b>: Das Event-Symbol rechts im Bildschirm führt zum Wettrüsten (alle 4 Stunden neue Aufgaben) und zu einem Gratis-Kalender, um das Kommende vorzubereiten.</li>
-        <li><b>Allianz-Frachtschiff</b>: Einsteigen gegen 20 Uhr, Kapitäne im Wechsel. Alles steht im Reiter 🚢 Frachtschiff.</li>
-        <li>Eine Enzyklopädie der kommenden Events entsteht auf dem Discord der Allianz.</li>
-      </ul>
-    </details>
-    <details>
-      <summary>🗓️ Allianzduell: was an welchem Tag einsetzen</summary>
-      <table class="tbl">
-        <tr><th>🦅 Montag</th><td>Ausdauer (150 Pkt. pro Punkt), Intel-Aufgaben (10.000), Bestienkerne (2.000), Sammeln.</td></tr>
-        <tr><th>🏰 Dienstag</th><td>Baubeschleuniger (50 Pkt. pro Minute), UR-Wagen (100.000), UR-Kopfgelder (75.000), Arbeitertickets.</td></tr>
-        <tr><th>🔬 Mittwoch</th><td>Forschungsbeschleuniger, Ehrenmedaillen, Intel-Aufgaben.</td></tr>
-        <tr><th>🦸 Donnerstag</th><td>Heldenfragmente (UR 10.000, SSR 3.500, SR 1.000), Rekrutierungstickets (1.500), Fertigkeitsmedaillen.</td></tr>
-        <tr><th>🛡️ Freitag</th><td>Soldaten trainieren und befördern, Trainingsbeschleuniger, UR-Wagen und -Kopfgelder, Roheisen, Verbesserungssteine, Intel-Aufgaben. Abends Schild.</td></tr>
-        <tr><th>⚔️ Samstag</th><td>„Kill“-Tag gegen die gegnerische Allianz. <b>Alle</b> Beschleuniger zählen, auch Heilung, ebenso Sammeln und abgeschlossene Forschungen. Der Tag zählt doppelt.</td></tr>
-        <tr><th>😴 Sonntag</th><td>Ruhetag: Gib nichts Wichtiges aus. Sammle Intel-Aufgaben an und schick abends die Sammler für Montag los.</td></tr>
-      </table>
-      <ul>
-        <li>Die Punkte oben sind Grundwerte: Die „Duell“-Forschung der Allianz erhöht sie (ein UR-Wagen bringt dann 150.000, eine Intel-Aufgabe 19.000).</li>
-        <li><b>Handels- und Kopfgeldverträge</b> dienen dazu, Wagen und Kopfgelder zu aktualisieren, bis UR kommt: Heb sie für Dienstag und Freitag auf.</li>
-        <li>EXP-Truhen bringen im Duell sehr wenig: Öffne sie, wenn du sie brauchst.</li>
-        <li><b>Verlass die Allianz nicht unter der Woche</b>: Du verlierst die Duell-Belohnungen. Warte auf die Belohnungspost.</li>
-        <li>Schließe Gebäude und Forschungen <b>am</b> richtigen Tag ab: Es zählt der Stärkegewinn (10 Pkt. pro Stärkepunkt).</li>
-        <li>Weitere Gegenstände zum Aufheben: SSR- und UR-Dekorationen (20.000 und 100.000 Pkt.) für Dienstag, Ehrenmedaillen (150 Pkt.) für Mittwoch.</li>
-        <li><b>Siegpunkte</b>: 1 am Montag, 2 von Dienstag bis Freitag, 4 am Samstag. Der Samstag kann alles drehen.</li>
-        <li><b>Stufen der persönlichen Truhen</b>: 40 K, 150 K, 540 K, 660 K, 1 M, 2,3 M, 2,6 M, 3,6 M und 7,2 M Punkte. Ziel an wichtigen Tagen: mindestens 2,3 M.</li>
-        <li>Teilnahme: Schloss 11 und die Allianz in den Top 32 des Königreichs bei der Paarung am Sonntag.</li>
-        <li>Beispiel: 100 Rekrutierungstickets und 50 UR-Fragmente, für einen Donnerstag aufgehoben, sind 650.000 Grundpunkte wert, an einem anderen Tag fast nichts.</li>
-      </ul>
-    </details>
-    <details>
-      <summary>🧠 Duell: Punkte im Voraus vorbereiten</summary>
-      <p>Das Prinzip des VS-Plans der Allianz: An ruhigen Tagen vorbereiten, am entscheidenden Tag einlösen.</p>
-      <ul>
-        <li><b>Intel-Aufgaben (Montag, Mittwoch, Freitag)</b>: Erledige deine Aufgaben am Vortag, <b>ohne die Belohnungen abzuholen</b>, und hol am Stichtag alles auf einmal ab. Man kann rund dreißig ansammeln (laut Allianzplan bis zu 35), wenn man am Morgen des Vortags beginnt. Dienstag, Donnerstag und Sonntag sind also Sammeltage.</li>
-        <li><b>Sammeln</b>: Die Punkte zählen, wenn das Sammeln <b>endet</b>. Schick deine Truppen am Vorabend los, damit sie kurz nach Beginn des nächsten Tages fertig sind (1 Uhr nachts MEZ).</li>
-        <li><b>Bau (Dienstag)</b>: Ein fertiges Gebäude gibt seine Punkte erst, wenn du sein Abschlussgeschenk öffnest. Lass die Geschenke unter der Woche zu und öffne sie am Dienstag. Schalte in den Einstellungen das Abholen mit Bestätigung ein, damit du sie nicht versehentlich öffnest.</li>
-        <li><b>Forschung</b>: gleiches Prinzip, lass sie am Mittwoch enden und heb einen Forschungsabschluss für Samstag auf.</li>
-        <li><b>UR-Wagen und -Kopfgelder (Dienstag und Freitag)</b>: Erledige an den Tagen davor deine Missionen so, dass nur noch UR wartet. Starte deine UR immer, <b>bevor</b> du die Liste aktualisierst, sonst verlierst du sie. Kopfgeldaufgaben mit <b>Stern</b> bleiben erhalten: Heb sie für den Duelltag auf.</li>
-        <li><b>Soldaten (Freitag)</b>: Trainiere unter der Woche Truppen eine Stufe unter deinem Maximum. Mach am Freitag nur <b>Beförderungen</b> auf die höhere Stufe: Es zählen die Punkte der Zielstufe, bei viel weniger Zeit und Beschleunigern.</li>
-        <li>Am Freitag zählen auch: Verbesserungssteine und Roheisen.</li>
-      </ul>
-      <p class="src">Quelle: Plan „VS-Event“ der Allianz [LoVS]. Diese Methoden sind dieselben wie in verwandten Spielen des Genres (Last War, Last Asylum), wo sie gut dokumentiert sind; prüfe die Zahlen im Spiel.</p>
-    </details>
-    <details>
-      <summary>🔓 Duell-Forschung: alle 9 Truhen freischalten</summary>
-      <p><b>Merke:</b> Ohne Forschung sind nur die ersten 3 Truhen des Duells verfügbar. Die Truhen 4 bis 9 werden im Forschungsbaum <b>Allianzduell</b> freigeschaltet. Bring zuerst jedes Feld auf die Stufe, die auf dem Bild steht, von oben nach unten und nicht weiter.</p>
-      <div style="text-align:center"><a href="/img/arbre-duel.webp" target="_blank" rel="noopener"><img src="/img/arbre-duel.webp" width="480" height="1143" loading="lazy" alt="" style="max-width:100%;height:auto;border-radius:12px"></a></div>
-      <ul>
-        <li>Die Stufen auf dem Bild sind das <b>Minimum</b>. Neben jedem Feld: der Preis jeder Stufe in <b>Ehrenmedaillen</b>, fett die Gesamtsumme.</li>
-        <li><b>Lila Truhe</b> (Erweiterte Belohnungen): Die 3 oberen Felder auf Stufe 6 schalten die <b>Truhen 4 bis 6</b> frei (660 K, 1 M und 2,3 M Punkte). Kosten: <b>3 700 Ehrenmedaillen</b>.</li>
-        <li><b>Goldene Truhe</b> (Super-Belohnung): Duellmeister auf Stufe 10, Gebäude und Tech auf Stufe 5, Training und Eliminierung auf Stufe 6 schalten die <b>Truhen 7 bis 9</b> frei (2,6 M, 3,6 M und 7,2 M Punkte). Kosten: <b>27 200 Ehrenmedaillen</b> zusätzlich, also <b>30 900</b> für alle 9 Truhen.</li>
-        <li>Sobald alle 9 Truhen frei sind, mach mit <b>Duellmeister</b> weiter (bis Stufe 20): Jede Stufe bringt 5 % auf alle Punkte, die anderen Felder helfen nur an einem Tag.</li>
-        <li>Jede Stufe braucht außerdem eine <b>Akademie</b>-Stufe (13 bis 17 bei den geprüften Stufen): bau sie gleichzeitig aus.</li>
-        <li>Weiter unten im Baum: Training Stufe 7 braucht Gebäude Stufe 7, und Eliminierung Stufe 7 braucht Tech Stufe 7.</li>
-        <li>Eine Truhe freizuschalten reicht nicht: Du musst am Duelltag auch ihre Punkteschwelle erreichen.</li>
-      </ul>
-      <p class="src">Im Spiel geprüft von ThoFy (2. Dezember 2026); Ehrenmedaillen-Kosten nach Top Lords Intel, mit ThoFys Screenshots abgeglichen. Stufen und Kosten können sich mit Updates ändern.</p>
-    </details>
-    <details>
-      <summary>⏱️ Wettrüsten (Race to Ace)</summary>
-      <ul>
-        <li>Das Thema wechselt <b>alle 4 Stunden</b>: 1, 5, 9, 13, 17 und 21 Uhr MEZ (Winterzeit).</li>
-        <li>Warte auf das Zeitfenster, das zu deinem Vorrat passt. Fällt es auf denselben Tag wie das Duellthema, wird eine Aktion doppelt belohnt: Diese Zeitfenster sind in der Tabelle hervorgehoben.</li>
-        <li>Ziel auf die letzte Truhe des Zeitfensters und hör dann auf: Der Überschuss ist anderswo besser eingesetzt.</li>
-        <li>Ab VIP 8 kannst du einmal pro Tag ein Zeitfenster gegen ein anderes tauschen.</li>
-      </ul>
-      <div style="overflow-x:auto"><table class="tbl" id="ra"></table></div>
-      <p class="src">Plan im Spiel abgelesen, Uhrzeiten in MEZ (Winterzeit). Greif = Montagsthema, Schloss = Dienstag, Forschung = Mittwoch, Helden = Donnerstag, Soldaten = Freitag.</p>
-    </details>
-    <details>
-      <summary>🦸 Helden-Spickzettel: Donnerstag oder Freitag?</summary>
-      <figure class="hfig">
-      <svg viewBox="0 0 340 430" role="img" aria-labelledby="hfig-t">
-        <title id="hfig-t">Heldenblatt: an welchem Tag jeder Teil Duellpunkte bringt</title>
-        <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
-          <symbol id="st" viewBox="-10 -10 20 20"><path d="M0-9L2.6-3.2L9-2.8L4.1 1.4L5.6 7.8L0 4.4L-5.6 7.8L-4.1 1.4L-9-2.8L-2.6-3.2z"/></symbol>
-        </defs>
-        <rect x="8" y="8" width="200" height="414" rx="16" class="h-card"/>
-        <text x="108" y="34" text-anchor="middle" class="h-title">Heldenblatt</text>
-        <g class="h-star"><use href="#st" x="38" y="46" width="22" height="22"/><use href="#st" x="64" y="46" width="22" height="22"/><use href="#st" x="90" y="46" width="22" height="22"/><use href="#st" x="116" y="46" width="22" height="22"/><use href="#st" x="142" y="46" width="22" height="22"/></g>
-        <text x="108" y="86" text-anchor="middle" class="h-lbl">Sterne</text>
-        <circle cx="108" cy="140" r="40" class="h-port"/>
-        <path d="M86 122h44v18c0 14-10 24-22 28c-12-4-22-14-22-28z" class="h-shield"/>
-        <rect x="28" y="198" width="160" height="12" rx="6" class="h-bar"/><rect x="28" y="198" width="112" height="12" rx="6" class="h-fill"/>
-        <text x="108" y="228" text-anchor="middle" class="h-lbl">Stufe (EP)</text>
-        <circle cx="58" cy="262" r="16" class="h-sk"/><circle cx="108" cy="262" r="16" class="h-sk"/><circle cx="158" cy="262" r="16" class="h-sk"/>
-        <text x="58" y="268" text-anchor="middle" class="h-ic">⚔</text><text x="108" y="268" text-anchor="middle" class="h-ic">✚</text><text x="158" y="268" text-anchor="middle" class="h-ic">✦</text>
-        <text x="108" y="296" text-anchor="middle" class="h-lbl">Fertigkeiten</text>
-        <rect x="22" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="66" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="110" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="154" y="314" width="38" height="38" rx="8" class="h-eq"/>
-        <text x="41" y="340" text-anchor="middle" class="h-ic">🗡</text><text x="85" y="340" text-anchor="middle" class="h-ic">🛡</text><text x="129" y="340" text-anchor="middle" class="h-ic">🥾</text><text x="173" y="340" text-anchor="middle" class="h-ic">🧤</text>
-        <text x="108" y="374" text-anchor="middle" class="h-lbl">Ausrüstung</text>
-        <rect x="220" y="30" width="114" height="104" rx="12" class="h-thu"/>
-        <text x="277" y="54" text-anchor="middle" class="h-day">🦸 Donnerstag</text>
-        <text x="277" y="74" text-anchor="middle" class="h-sm">Sterne (Fragmente)</text>
-        <text x="277" y="90" text-anchor="middle" class="h-sm">Fertigkeiten</text>
-        <text x="277" y="106" text-anchor="middle" class="h-sm">Rekrutierung</text>
-        <text x="277" y="124" text-anchor="middle" class="h-x2">×2 · 21 bis 5 Uhr</text>
-        <rect x="220" y="182" width="114" height="62" rx="12" class="h-unk"/>
-        <text x="277" y="206" text-anchor="middle" class="h-day2">❔ Zu prüfen</text>
-        <text x="277" y="226" text-anchor="middle" class="h-sm">EP am Donnerstag?</text>
-        <rect x="220" y="300" width="114" height="92" rx="12" class="h-fri"/>
-        <text x="277" y="324" text-anchor="middle" class="h-day">🛡️ Freitag</text>
-        <text x="277" y="344" text-anchor="middle" class="h-sm">Ausrüstungs-</text>
-        <text x="277" y="360" text-anchor="middle" class="h-sm">beförderung</text>
-        <text x="277" y="380" text-anchor="middle" class="h-x2">×2 · 21 bis 5 Uhr</text>
-        <path d="M168 57C190 57 200 60 216 64" class="h-arr a-thu" marker-end="url(#ah)"/>
-        <path d="M176 262C200 250 196 120 216 100" class="h-arr a-thu" marker-end="url(#ah)"/>
-        <path d="M190 204C200 206 204 210 216 212" class="h-arr a-unk" marker-end="url(#ah)"/>
-        <path d="M194 333C204 336 208 340 216 342" class="h-arr a-fri" marker-end="url(#ah)"/>
-      </svg>
-      </figure>
-      <p class="src">Rekrutierung: ebenfalls Donnerstag. Soldaten: Freitag. Samstag: alle Beschleuniger zählen, Heilung inklusive. „×2“: Das Wettrüsten hat von 21 bis 5 Uhr dasselbe Thema (MEZ, Winterzeit).</p>
-      <table class="tbl">
-        <tr><th>🦸 Donnerstag<br>(Helden)</th><td><ul style="margin:0;padding-left:18px">
-          <li><b>Rekrutierung</b>: Rekrutierungstickets (je 1.500 Pkt).</li>
-          <li><b>Sterne</b>: Heldenfragmente (UR 10.000, SSR 3.500, SR 1.000), auch die für diesen Tag aufgehobenen universellen UR-Fragmente.</li>
-          <li><b>Fertigkeiten</b>: Fertigkeitsmedaillen.</li>
-        </ul></td></tr>
-        <tr><th>🛡️ Freitag<br>(Soldaten)</th><td><ul style="margin:0;padding-left:18px">
-          <li><b>Ausrüstung</b>: Beförderung mit Roheisen (75 Pkt) und Erz (45 Pkt). Diese Materialien bringen nur am Freitag Punkte.</li>
-          <li>Soldaten trainieren und aufwerten.</li>
-        </ul></td></tr>
-      </table>
-      <ul>
-        <li><b>Donnerstag = der Held selbst</b> (wer er ist, seine Sterne, seine Fertigkeiten). <b>Freitag = was er trägt</b> (seine Ausrüstung) und seine Soldaten.</li>
-        <li>An beiden Tagen am besten zwischen 21 und 5 Uhr ausgeben: dann zählt auch das Wettrüsten.</li>
-        <li>Eine Schwert-Beförderung an einem anderen Tag als Freitag verschenkt fast 470.000 Punkte.</li>
-        <li>Im Spiel prüfen: ob Helden-EP am Donnerstag auch Punkte bringen (EP-Truhen bringen sehr wenig).</li>
-      </ul>
-    </details>
-    </div>
+
+    <div class="card key cta"><h3>🆚 Und das VS?</h3><p>Allianzduell, Wettrüsten, Wochenplan: <button type="button" class="tab" id="go-vs">zum VS-Tab →</button></p></div>
 
     <div class="card key cta"><h3>🏆 Und die Rangliste?</h3><p>Beteiligung, Stärke und Truhenverteilung der Allianz: <button type="button" class="tab" id="go-rank">zur Rangliste →</button></p></div>
 
@@ -1011,6 +1021,7 @@ const slots = rows.flatMap(r => [0, 1, 2].map(k => ({r, k, prio: r.part + (bonus
 slots.forEach((s, i) => (s.r.seuils ||= [])[s.k] = i + 1);
 const v = x => x == null ? '–' : (Number.isInteger(x) ? x : x.toLocaleString('de-DE'));
 const T = {
+  vs: {icon: '🆚', label: 'VS · Wettrüsten', page: 'page-vs'},
   astuces: {icon: '💡', label: 'Tipps', page: 'page-astuces'},
   cargo: {icon: '🚢', label: 'Frachtschiff', page: 'page-cargo'},
   mine: {icon: '⛏️', label: 'Goldmine', page: 'page-mine'},
@@ -1114,7 +1125,8 @@ const RAW = ['RHSGCR', 'GCRSHG', 'CRHSGC', 'RHSGCR', 'HSGCRH', 'SGCRHS', 'CRHSGC
   for (let sl = 0; sl < 6; sl++) tr([{t: (sl * 4 + 1) + ' Uhr', th: 1}, ...order.map(d => { const c = RA[RAW[d][sl]]; return {t: c[0], bg: c[1] === d ? 'var(--accent-soft)' : '', b: d === dow && sl === slot}; })], 'td');
 }
 document.querySelectorAll('.gnav [data-g]').forEach(b => b.onclick = () => el(b.dataset.g).scrollIntoView({behavior: 'smooth'}));
-el('go-rank').onclick = () => { tab = 'part'; history.replaceState(null, '', '#part'); draw(); scrollTo(0, 0); };
+el('go-vs').onclick = () => { tab = 'vs'; history.replaceState(null, '', '#vs'); draw(); scrollTo(0, 0); };
+el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.replaceState(null, '', '#part'); draw(); scrollTo(0, 0); };
 {
   const H = (CARGO.historique || []).slice().sort((a, b) => a.date < b.date ? -1 : 1);
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1142,7 +1154,7 @@ el('go-rank').onclick = () => { tab = 'part'; history.replaceState(null, '', '#p
   const heroOf = r => !HE ? null : (lc(r.n) in HV ? {h: HV[lc(r.n)], k: 'ok'} : (r.p || 0) * HE.part_estimee < HE.seuil ? {h: (r.p || 0) * HE.part_estimee, k: 'est'} : {h: HE.seuil - 0.01, k: 'out'});
   rows.forEach(r => r.hero = heroOf(r));
   const byP = HE ? [...rows].sort((a, b) => b.hero.h - a.hero.h || (b.p || 0) - (a.p || 0)) : [...rows].sort((a, b) => a.pl_puis - b.pl_puis), byC = [...rows].sort((a, b) => a.pl_part - b.pl_part);
-  const powTxt = r => !r.hero ? v(r.p) + ' Mio. Stärke' : r.hero.k === 'ok' ? v(r.hero.h) + ' Mio. Heldenstärke' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' Mio. Heldenstärke (geschätzt)' : 'Helden < ' + v(HE.seuil) + ' Mio. (außerhalb Top 200) · ' + v(r.p) + ' Mio. Stärke';
+  const powTxt = r => !r.hero ? v(r.p) + ' Mio. Stärke' : r.hero.k === 'ok' ? v(r.hero.h) + ' M de héros' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' M de héros (estimé)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + ' Mio. Stärke';
   const names = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'], t = el('cargo-rot');
   const cell = (tag, txt, bold) => { const x = document.createElement(tag); if (bold) { const b = document.createElement('b'); b.textContent = txt; x.appendChild(b); } else x.textContent = txt; return x; };
   semaine.forEach((d, k) => {
