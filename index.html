@@ -83,6 +83,35 @@ details p{font-size:14px;color:var(--muted)}
 .h-x2{font:700 11.5px system-ui,sans-serif;fill:var(--accent)}
 .h-arr{fill:none;stroke-width:2.2}
 .a-thu{stroke:var(--accent)}.a-fri{stroke:var(--gold)}.a-unk{stroke:var(--muted);stroke-dasharray:4 3}
+.pl{text-align:left;font-weight:400}.pl p{font-weight:400}
+.pl h3{font-family:var(--serif);text-align:left}
+.pl-lead{font-size:14px}
+.pl-tabs{display:flex;gap:4px;margin:8px 0;overflow-x:auto}
+.pl-tab{flex:1 0 auto;min-width:42px;padding:7px 6px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:700 13px system-ui,sans-serif;cursor:pointer}
+.pl-tab[aria-selected="true"]{background:var(--accent);border-color:var(--gold);color:#fff}
+.pl-tab.today::after{content:"•";color:var(--gold-2);margin-left:2px}
+.pl-head{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.pl-head .pl-emo{font-size:34px;line-height:1;color:inherit}
+.pl-head b{display:block;font:700 18px var(--serif)}
+.pl-head div span{display:block;font-size:13px;color:var(--muted)}
+.pl-slots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 2px 5px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:center;min-width:0}
+.slot .sh{font:700 11.5px system-ui,sans-serif;color:var(--muted)}
+.slot .se{font-size:22px;line-height:1.25}
+.slot .sn{font-size:9.5px;white-space:nowrap;letter-spacing:-.2px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:clip}
+.slot.x2{border:2px solid var(--gold);background:linear-gradient(var(--panel),var(--accent-soft));box-shadow:0 0 0 2px color-mix(in srgb,var(--gold-2) 35%,transparent)}
+.slot .sx{position:absolute;top:-8px;right:-4px;background:var(--gold);color:#fff;font:800 10.5px system-ui,sans-serif;padding:1px 5px;border-radius:8px}
+.slot.now{outline:3px solid var(--ok);outline-offset:1px}
+.slot.now::before{content:"▼";position:absolute;top:-14px;color:var(--ok);font-size:11px}
+.pg{margin-top:10px}
+.pg h4{text-align:left;margin:0 0 4px;font:700 13px system-ui,sans-serif}
+.chip{display:inline-flex;align-items:center;gap:4px;margin:0 4px 4px 0;padding:4px 9px;border-radius:999px;font-size:13px;border:1px solid var(--line);background:var(--panel)}
+.chip i{font-style:normal}
+.chip.both{border-color:var(--gold);background:color-mix(in srgb,var(--gold-2) 22%,var(--panel));font-weight:700}
+.chip.vs{border-color:var(--accent);background:var(--accent-soft)}
+.chip.race{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
+.pl-note{font-size:13.5px;margin:8px 0 0;padding:6px 9px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0}
+.pl-leg{margin-top:10px}.pl-leg .chip{font-size:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
 .card h3{margin:0 0 6px;font-size:15px}
 .card p{margin:6px 0;font-size:14.5px}
@@ -495,6 +524,48 @@ summary::marker{color:var(--gold)}
     <div class="grp" id="g-evenements">
     <h3 class="grp-h">🎉 Événements</h3>
     <p class="lead">Duel d'alliance, course aux armements et calendrier.</p>
+    <div class="card pl" id="planning">
+      <h3>🗓️ Planning de la semaine : duel + course aux armements</h3>
+      <p class="pl-lead">Choisis un jour. Les créneaux dorés <b>×2</b> ont le même thème que le duel : une même dépense compte dans les deux événements.</p>
+      <div class="pl-tabs" role="tablist"><button type="button" class="pl-tab" data-d="1">Lun.</button><button type="button" class="pl-tab" data-d="2">Mar.</button><button type="button" class="pl-tab" data-d="3">Mer.</button><button type="button" class="pl-tab" data-d="4">Jeu.</button><button type="button" class="pl-tab" data-d="5">Ven.</button><button type="button" class="pl-tab" data-d="6">Sam.</button><button type="button" class="pl-tab" data-d="0">Dim.</button></div>
+<div class="pl-day" data-d="1" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦅</span><div><b>Lundi</b><span>Duel : griffon et récolte · 1 point de victoire</span></div></div>
+<div class="pl-slots"><div class="slot t-g x2" data-s="0"><span class="sh">1 h</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffon</span><b class="sx">×2</b></div><div class="slot t-c" data-s="1"><span class="sh">5 h</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Château</span></div><div class="slot t-r" data-s="2"><span class="sh">9 h</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Recherche</span></div><div class="slot t-s" data-s="3"><span class="sh">13 h</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldats</span></div><div class="slot t-h" data-s="4"><span class="sh">17 h</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Héros</span></div><div class="slot t-g x2" data-s="5"><span class="sh">21 h</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffon</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duel + course</h4><span class="chip both"><i aria-hidden="true">🦅</i>Griffon</span></div><div class="pg"><h4>🏅 Duel seulement</h4><span class="chip vs"><i aria-hidden="true">⚡</i>Endurance</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Tâches d'Intel</span><span class="chip vs"><i aria-hidden="true">💠</i>Noyaux de bête</span><span class="chip vs"><i aria-hidden="true">🌾</i>Récolte</span></div><p class="pl-note">💡 Lance tes récoltes dimanche soir pour qu'elles finissent après 1 h.</p>
+</div>
+<div class="pl-day" data-d="2" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🏰</span><div><b>Mardi</b><span>Duel : château · 2 points de victoire</span></div></div>
+<div class="pl-slots"><div class="slot t-c x2" data-s="0"><span class="sh">1 h</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Château</span><b class="sx">×2</b></div><div class="slot t-r" data-s="1"><span class="sh">5 h</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Recherche</span></div><div class="slot t-h" data-s="2"><span class="sh">9 h</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Héros</span></div><div class="slot t-s" data-s="3"><span class="sh">13 h</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldats</span></div><div class="slot t-g" data-s="4"><span class="sh">17 h</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffon</span></div><div class="slot t-c x2" data-s="5"><span class="sh">21 h</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Château</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duel + course</h4><span class="chip both"><i aria-hidden="true">⏩</i>Accélérateurs de construction</span><span class="chip both"><i aria-hidden="true">🏗️</i>Fins de chantier</span></div><div class="pg"><h4>🏅 Duel seulement</h4><span class="chip vs"><i aria-hidden="true">🎁</i>Cadeaux de chantier gardés</span><span class="chip vs"><i aria-hidden="true">🛒</i>Wagons UR</span><span class="chip vs"><i aria-hidden="true">📜</i>Primes UR</span><span class="chip vs"><i aria-hidden="true">🎫</i>Tickets d'ouvriers</span><span class="chip vs"><i aria-hidden="true">🏺</i>Décorations SSR/UR</span></div><p class="pl-note">💡 Garde tes accélérateurs de construction pour 21 h – 5 h.</p>
+</div>
+<div class="pl-day" data-d="3" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🔬</span><div><b>Mercredi</b><span>Duel : recherche · 2 points de victoire</span></div></div>
+<div class="pl-slots"><div class="slot t-r x2" data-s="0"><span class="sh">1 h</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Recherche</span><b class="sx">×2</b></div><div class="slot t-h" data-s="1"><span class="sh">5 h</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Héros</span></div><div class="slot t-s" data-s="2"><span class="sh">9 h</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldats</span></div><div class="slot t-g" data-s="3"><span class="sh">13 h</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffon</span></div><div class="slot t-c" data-s="4"><span class="sh">17 h</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Château</span></div><div class="slot t-r x2" data-s="5"><span class="sh">21 h</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Recherche</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duel + course</h4><span class="chip both"><i aria-hidden="true">⏩</i>Accélérateurs de recherche</span><span class="chip both"><i aria-hidden="true">📚</i>Fins de recherche</span></div><div class="pg"><h4>🏅 Duel seulement</h4><span class="chip vs"><i aria-hidden="true">🎖️</i>Médailles d'honneur</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Tâches d'Intel</span></div><p class="pl-note">💡 Garde une fin de recherche pour samedi.</p>
+</div>
+<div class="pl-day" data-d="4" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦸</span><div><b>Jeudi</b><span>Duel : héros · 2 points de victoire</span></div></div>
+<div class="pl-slots"><div class="slot t-h x2" data-s="0"><span class="sh">1 h</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Héros</span><b class="sx">×2</b></div><div class="slot t-s" data-s="1"><span class="sh">5 h</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldats</span></div><div class="slot t-g" data-s="2"><span class="sh">9 h</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffon</span></div><div class="slot t-c" data-s="3"><span class="sh">13 h</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Château</span></div><div class="slot t-r" data-s="4"><span class="sh">17 h</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Recherche</span></div><div class="slot t-h x2" data-s="5"><span class="sh">21 h</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Héros</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duel + course</h4><span class="chip both"><i aria-hidden="true">🎟️</i>Recrutements (duel 1 500 · course 400)</span></div><div class="pg"><h4>🏅 Duel seulement</h4><span class="chip vs"><i aria-hidden="true">🧩</i>Fragments de héros</span><span class="chip vs"><i aria-hidden="true">📘</i>Médailles de compétence</span></div><div class="pg"><h4>⏱️ Course seulement</h4><span class="chip race"><i aria-hidden="true">✨</i>EXP de héros (1 pt / 1 000 EXP)</span></div><p class="pl-note">💡 Les fragments universels UR gardés vont ici.</p>
+</div>
+<div class="pl-day" data-d="5" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">⚔️</span><div><b>Vendredi</b><span>Duel : soldats · 2 points de victoire</span></div></div>
+<div class="pl-slots"><div class="slot t-s x2" data-s="0"><span class="sh">1 h</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldats</span><b class="sx">×2</b></div><div class="slot t-g" data-s="1"><span class="sh">5 h</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffon</span></div><div class="slot t-c" data-s="2"><span class="sh">9 h</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Château</span></div><div class="slot t-r" data-s="3"><span class="sh">13 h</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Recherche</span></div><div class="slot t-h" data-s="4"><span class="sh">17 h</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Héros</span></div><div class="slot t-s x2" data-s="5"><span class="sh">21 h</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldats</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duel + course</h4><span class="chip both"><i aria-hidden="true">🪖</i>Entraînement et promotion de soldats</span><span class="chip both"><i aria-hidden="true">⏩</i>Accélérateurs d'entraînement</span></div><div class="pg"><h4>🏅 Duel seulement</h4><span class="chip vs"><i aria-hidden="true">⚒️</i>Fonte brute et minerai (équipement)</span><span class="chip vs"><i aria-hidden="true">🛒</i>Wagons et primes UR</span><span class="chip vs"><i aria-hidden="true">💎</i>Pierres d'amélioration</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Tâches d'Intel</span></div><p class="pl-note">💡 Bouclier le soir avant le samedi.</p>
+</div>
+<div class="pl-day" data-d="6" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">💀</span><div><b>Samedi</b><span>Duel : combat · 4 points de victoire</span></div></div>
+<div class="pl-slots"><div class="slot t-c" data-s="0"><span class="sh">1 h</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Château</span></div><div class="slot t-r" data-s="1"><span class="sh">5 h</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Recherche</span></div><div class="slot t-h" data-s="2"><span class="sh">9 h</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Héros</span></div><div class="slot t-s" data-s="3"><span class="sh">13 h</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldats</span></div><div class="slot t-g" data-s="4"><span class="sh">17 h</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffon</span></div><div class="slot t-c" data-s="5"><span class="sh">21 h</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Château</span></div></div>
+<div class="pg"><h4>⚡ Duel + course</h4><span class="chip both"><i aria-hidden="true">⏩</i>Accélérateurs dans le créneau qui correspond</span></div><div class="pg"><h4>🏅 Duel seulement</h4><span class="chip vs"><i aria-hidden="true">💀</i>Éliminations</span><span class="chip vs"><i aria-hidden="true">✚</i>Accélérateurs de soin</span><span class="chip vs"><i aria-hidden="true">🌾</i>Récoltes</span><span class="chip vs"><i aria-hidden="true">📚</i>Fins de recherche</span></div><p class="pl-note">💡 Tous les accélérateurs comptent au duel : utilise-les dans le créneau de la course du même type pour gagner des deux côtés.</p>
+</div>
+<div class="pl-day" data-d="0" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">😴</span><div><b>Dimanche</b><span>Duel : repos · Pas de duel</span></div></div>
+<div class="pl-slots"><div class="slot t-r" data-s="0"><span class="sh">1 h</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Recherche</span></div><div class="slot t-h" data-s="1"><span class="sh">5 h</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Héros</span></div><div class="slot t-s" data-s="2"><span class="sh">9 h</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldats</span></div><div class="slot t-g" data-s="3"><span class="sh">13 h</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Griffon</span></div><div class="slot t-c" data-s="4"><span class="sh">17 h</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Château</span></div><div class="slot t-r" data-s="5"><span class="sh">21 h</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Recherche</span></div></div>
+<div class="pg"><h4>⏱️ Course seulement</h4><span class="chip race"><i aria-hidden="true">⏱️</i>La course continue : ne dépense que le superflu</span></div><p class="pl-note">💡 Prépare lundi : tâches d'Intel finies sans récupérer, récoltes lancées le soir.</p>
+</div>
+      <p class="pl-leg"><span class="chip both">⚡ Duel + course</span><span class="chip vs">🏅 Duel seulement</span><span class="chip race">⏱️ Course seulement</span></p>
+      <p class="src">Heures de Paris (hiver), créneaux de 4 h relevés dans le jeu. Côté course, seuls les points du recrutement (400) et de l'EXP de héros sont confirmés par les guides ; pour le reste, l'écran de l'étape fait foi.</p>
+    </div>
     <details open>
       <summary>📣 Conseils de l'alliance</summary>
       <ul>
@@ -567,20 +638,6 @@ summary::marker{color:var(--gold)}
       </ul>
       <div style="overflow-x:auto"><table class="tbl" id="ra"></table></div>
       <p class="src">Planning relevé dans le jeu, heures de Paris (hiver). Griffon = jour du lundi, Château = mardi, Recherche = mercredi, Héros = jeudi, Soldats = vendredi.</p>
-    </details>
-    <details>
-      <summary>🎯 Les créneaux qui comptent double</summary>
-      <p><b>À retenir :</b> du lundi au vendredi, la course aux armements a <b>le même thème que le duel</b> de <b>21 h à 1 h</b> et de <b>1 h à 5 h</b> (heure de Paris, hiver). Une même dépense rapporte alors des points dans les deux événements.</p>
-      <div class="wk">
-        <div><b>🦅 Lundi</b>Endurance, tâches d'Intel, noyaux de bête, récolte<br><span class="x2">×2 · 1 h⁠–⁠5 h · 21 h⁠–⁠1 h</span></div>
-        <div><b>🏰 Mardi</b>Accélérateurs de construction, cadeaux de chantier, wagons et primes UR<br><span class="x2">×2 · 1 h⁠–⁠5 h · 21 h⁠–⁠1 h</span></div>
-        <div><b>🔬 Mercredi</b>Accélérateurs de recherche, médailles d'honneur, fins de recherche<br><span class="x2">×2 · 1 h⁠–⁠5 h · 21 h⁠–⁠1 h</span></div>
-        <div><b>🦸 Jeudi</b>Recrutements, fragments de héros, médailles de compétence<br><span class="x2">×2 · 1 h⁠–⁠5 h · 21 h⁠–⁠1 h</span></div>
-        <div><b>🛡️ Vendredi</b>Soldats, accélérateurs d'entraînement, promotion d'équipement<br><span class="x2">×2 · 1 h⁠–⁠5 h · 21 h⁠–⁠1 h</span></div>
-        <div class="sat"><b>⚔️ Samedi</b>Combat : tous les accélérateurs comptent pour le duel. Suis les R4 et le R5.</div>
-        <div><b>😴 Dimanche</b>Repos : prépare tes tâches d'Intel et tes récoltes pour lundi.</div>
-      </div>
-      <p class="src">Moyen mnémotechnique : « le soir et la nuit, c'est double ». Le détail de chaque créneau est dans le tableau de la course aux armements ci-dessus. Le minuteur du jeu fait foi.</p>
     </details>
     <details>
       <summary>🦸 Fiche Héros : jeudi ou vendredi ?</summary>
@@ -1110,6 +1167,16 @@ draw();
 }
 Promise.all([fetch('data.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()), fetch('cargo.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({historique: []}))]).then(([d, c]) => main(d, c))
   .catch(() => { document.getElementById('sub').textContent = 'Impossible de charger le classement, réessaie dans un instant.'; });
+{ // planning duel + course
+  const pl = document.getElementById('planning');
+  if (pl) {
+    const now = new Date(), dw = now.getUTCDay(), sl = Math.floor(now.getUTCHours() / 4);
+    const show = d => { pl.querySelectorAll('.pl-day').forEach(x => x.hidden = x.dataset.d != d); pl.querySelectorAll('.pl-tab').forEach(b => b.setAttribute('aria-selected', b.dataset.d == d)); };
+    pl.querySelectorAll('.pl-tab').forEach(b => { if (b.dataset.d == dw) b.classList.add('today'); b.addEventListener('click', () => show(b.dataset.d)); });
+    const cur = pl.querySelector('.pl-day[data-d="' + dw + '"] .slot[data-s="' + sl + '"]'); if (cur) cur.classList.add('now');
+    show(dw);
+  }
+}
 </script>
 </body>
 </html>

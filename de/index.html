@@ -83,6 +83,35 @@ details p{font-size:14px;color:var(--muted)}
 .h-x2{font:700 11.5px system-ui,sans-serif;fill:var(--accent)}
 .h-arr{fill:none;stroke-width:2.2}
 .a-thu{stroke:var(--accent)}.a-fri{stroke:var(--gold)}.a-unk{stroke:var(--muted);stroke-dasharray:4 3}
+.pl{text-align:left;font-weight:400}.pl p{font-weight:400}
+.pl h3{font-family:var(--serif);text-align:left}
+.pl-lead{font-size:14px}
+.pl-tabs{display:flex;gap:4px;margin:8px 0;overflow-x:auto}
+.pl-tab{flex:1 0 auto;min-width:42px;padding:7px 6px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:700 13px system-ui,sans-serif;cursor:pointer}
+.pl-tab[aria-selected="true"]{background:var(--accent);border-color:var(--gold);color:#fff}
+.pl-tab.today::after{content:"•";color:var(--gold-2);margin-left:2px}
+.pl-head{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.pl-head .pl-emo{font-size:34px;line-height:1;color:inherit}
+.pl-head b{display:block;font:700 18px var(--serif)}
+.pl-head div span{display:block;font-size:13px;color:var(--muted)}
+.pl-slots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 2px 5px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:center;min-width:0}
+.slot .sh{font:700 11.5px system-ui,sans-serif;color:var(--muted)}
+.slot .se{font-size:22px;line-height:1.25}
+.slot .sn{font-size:9.5px;white-space:nowrap;letter-spacing:-.2px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:clip}
+.slot.x2{border:2px solid var(--gold);background:linear-gradient(var(--panel),var(--accent-soft));box-shadow:0 0 0 2px color-mix(in srgb,var(--gold-2) 35%,transparent)}
+.slot .sx{position:absolute;top:-8px;right:-4px;background:var(--gold);color:#fff;font:800 10.5px system-ui,sans-serif;padding:1px 5px;border-radius:8px}
+.slot.now{outline:3px solid var(--ok);outline-offset:1px}
+.slot.now::before{content:"▼";position:absolute;top:-14px;color:var(--ok);font-size:11px}
+.pg{margin-top:10px}
+.pg h4{text-align:left;margin:0 0 4px;font:700 13px system-ui,sans-serif}
+.chip{display:inline-flex;align-items:center;gap:4px;margin:0 4px 4px 0;padding:4px 9px;border-radius:999px;font-size:13px;border:1px solid var(--line);background:var(--panel)}
+.chip i{font-style:normal}
+.chip.both{border-color:var(--gold);background:color-mix(in srgb,var(--gold-2) 22%,var(--panel));font-weight:700}
+.chip.vs{border-color:var(--accent);background:var(--accent-soft)}
+.chip.race{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
+.pl-note{font-size:13.5px;margin:8px 0 0;padding:6px 9px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0}
+.pl-leg{margin-top:10px}.pl-leg .chip{font-size:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
 .card h3{margin:0 0 6px;font-size:15px}
 .card p{margin:6px 0;font-size:14.5px}
@@ -495,6 +524,48 @@ summary::marker{color:var(--gold)}
     <div class="grp" id="g-evenements">
     <h3 class="grp-h">🎉 Events</h3>
     <p class="lead">Allianzduell, Wettrüsten und Kalender.</p>
+    <div class="card pl" id="planning">
+      <h3>🗓️ Wochenplan: Duell + Wettrüsten</h3>
+      <p class="pl-lead">Wähle einen Tag. Goldene <b>×2</b>-Zeitfenster haben dasselbe Thema wie das Duell: dieselbe Ausgabe zählt in beiden Events.</p>
+      <div class="pl-tabs" role="tablist"><button type="button" class="pl-tab" data-d="1">Mo</button><button type="button" class="pl-tab" data-d="2">Di</button><button type="button" class="pl-tab" data-d="3">Mi</button><button type="button" class="pl-tab" data-d="4">Do</button><button type="button" class="pl-tab" data-d="5">Fr</button><button type="button" class="pl-tab" data-d="6">Sa</button><button type="button" class="pl-tab" data-d="0">So</button></div>
+<div class="pl-day" data-d="1" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦅</span><div><b>Montag</b><span>Duell: Greif und Sammeln · 1 Siegpunkt</span></div></div>
+<div class="pl-slots"><div class="slot t-g x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span><b class="sx">×2</b></div><div class="slot t-c" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-s" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-h" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-g x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">🦅</i>Greif</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">⚡</i>Ausdauer</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel-Aufgaben</span><span class="chip vs"><i aria-hidden="true">💠</i>Bestienkerne</span><span class="chip vs"><i aria-hidden="true">🌾</i>Sammeln</span></div><p class="pl-note">💡 Schick deine Sammler Sonntagabend los, damit sie nach 1 Uhr fertig sind.</p>
+</div>
+<div class="pl-day" data-d="2" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🏰</span><div><b>Dienstag</b><span>Duell: Schloss · 2 Siegpunkte</span></div></div>
+<div class="pl-slots"><div class="slot t-c x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span><b class="sx">×2</b></div><div class="slot t-r" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">⏩</i>Baubeschleuniger</span><span class="chip both"><i aria-hidden="true">🏗️</i>Fertige Gebäude</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">🎁</i>Aufgehobene Baugeschenke</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR-Wagen</span><span class="chip vs"><i aria-hidden="true">📜</i>UR-Kopfgelder</span><span class="chip vs"><i aria-hidden="true">🎫</i>Arbeitertickets</span><span class="chip vs"><i aria-hidden="true">🏺</i>SSR/UR-Dekorationen</span></div><p class="pl-note">💡 Heb deine Baubeschleuniger für 21 – 5 Uhr auf.</p>
+</div>
+<div class="pl-day" data-d="3" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🔬</span><div><b>Mittwoch</b><span>Duell: Forschung · 2 Siegpunkte</span></div></div>
+<div class="pl-slots"><div class="slot t-r x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span><b class="sx">×2</b></div><div class="slot t-h" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">⏩</i>Forschungsbeschleuniger</span><span class="chip both"><i aria-hidden="true">📚</i>Fertige Forschungen</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">🎖️</i>Ehrenmedaillen</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel-Aufgaben</span></div><p class="pl-note">💡 Heb einen Forschungsabschluss für Samstag auf.</p>
+</div>
+<div class="pl-day" data-d="4" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦸</span><div><b>Donnerstag</b><span>Duell: Helden · 2 Siegpunkte</span></div></div>
+<div class="pl-slots"><div class="slot t-h x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span><b class="sx">×2</b></div><div class="slot t-s" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">🎟️</i>Rekrutierungen (Duell 1.500 · Wettrüsten 400)</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">🧩</i>Heldenfragmente</span><span class="chip vs"><i aria-hidden="true">📘</i>Fertigkeitsmedaillen</span></div><div class="pg"><h4>⏱️ Nur Wettrüsten</h4><span class="chip race"><i aria-hidden="true">✨</i>Helden-EP (1 Pkt / 1.000 EP)</span></div><p class="pl-note">💡 Deine aufgehobenen universellen UR-Fragmente gehören hierher.</p>
+</div>
+<div class="pl-day" data-d="5" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">⚔️</span><div><b>Freitag</b><span>Duell: Soldaten · 2 Siegpunkte</span></div></div>
+<div class="pl-slots"><div class="slot t-s x2" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span><b class="sx">×2</b></div><div class="slot t-g" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s x2" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">🪖</i>Soldaten trainieren und befördern</span><span class="chip both"><i aria-hidden="true">⏩</i>Trainingsbeschleuniger</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">⚒️</i>Roheisen und Erz (Ausrüstung)</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR-Wagen und -Kopfgelder</span><span class="chip vs"><i aria-hidden="true">💎</i>Aufwertungssteine</span><span class="chip vs"><i aria-hidden="true">🕵️</i>Intel-Aufgaben</span></div><p class="pl-note">💡 Abends vor Samstag Schild aktivieren.</p>
+</div>
+<div class="pl-day" data-d="6" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">💀</span><div><b>Samstag</b><span>Duell: Kampf · 4 Siegpunkte</span></div></div>
+<div class="pl-slots"><div class="slot t-c" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div></div>
+<div class="pg"><h4>⚡ Duell + Wettrüsten</h4><span class="chip both"><i aria-hidden="true">⏩</i>Beschleuniger im passenden Zeitfenster</span></div><div class="pg"><h4>🏅 Nur Duell</h4><span class="chip vs"><i aria-hidden="true">💀</i>Kills</span><span class="chip vs"><i aria-hidden="true">✚</i>Heilbeschleuniger</span><span class="chip vs"><i aria-hidden="true">🌾</i>Sammeln</span><span class="chip vs"><i aria-hidden="true">📚</i>Fertige Forschungen</span></div><p class="pl-note">💡 Alle Beschleuniger zählen im Duell: nutze sie im Wettrüsten-Fenster derselben Art, um doppelt zu punkten.</p>
+</div>
+<div class="pl-day" data-d="0" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">😴</span><div><b>Sonntag</b><span>Duell: Ruhetag · Kein Duell</span></div></div>
+<div class="pl-slots"><div class="slot t-r" data-s="0"><span class="sh">1 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div><div class="slot t-h" data-s="1"><span class="sh">5 Uhr</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Helden</span></div><div class="slot t-s" data-s="2"><span class="sh">9 Uhr</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Soldaten</span></div><div class="slot t-g" data-s="3"><span class="sh">13 Uhr</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Greif</span></div><div class="slot t-c" data-s="4"><span class="sh">17 Uhr</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Schloss</span></div><div class="slot t-r" data-s="5"><span class="sh">21 Uhr</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Forschung</span></div></div>
+<div class="pg"><h4>⏱️ Nur Wettrüsten</h4><span class="chip race"><i aria-hidden="true">⏱️</i>Das Wettrüsten läuft weiter: gib nur Überschuss aus</span></div><p class="pl-note">💡 Bereite Montag vor: Intel-Aufgaben erledigt, aber nicht abgeholt, Sammler abends losgeschickt.</p>
+</div>
+      <p class="pl-leg"><span class="chip both">⚡ Duell + Wettrüsten</span><span class="chip vs">🏅 Nur Duell</span><span class="chip race">⏱️ Nur Wettrüsten</span></p>
+      <p class="src">MEZ (Winterzeit), 4-Stunden-Fenster im Spiel abgelesen. Beim Wettrüsten sind nur die Punkte für Rekrutierung (400) und Helden-EP durch Guides bestätigt; sonst zählt der Etappenbildschirm.</p>
+    </div>
     <details open>
       <summary>📣 Tipps der Allianz</summary>
       <ul>
@@ -567,20 +638,6 @@ summary::marker{color:var(--gold)}
       </ul>
       <div style="overflow-x:auto"><table class="tbl" id="ra"></table></div>
       <p class="src">Plan im Spiel abgelesen, Uhrzeiten in MEZ (Winterzeit). Greif = Montagsthema, Schloss = Dienstag, Forschung = Mittwoch, Helden = Donnerstag, Soldaten = Freitag.</p>
-    </details>
-    <details>
-      <summary>🎯 Die Zeitfenster, die doppelt zählen</summary>
-      <p><b>Merk dir:</b> von Montag bis Freitag hat das Wettrüsten <b>dasselbe Thema wie das Duell</b> von <b>21 bis 1 Uhr</b> und von <b>1 bis 5 Uhr</b> (MEZ, Winterzeit). Dieselbe Ausgabe bringt dann Punkte in beiden Events.</p>
-      <div class="wk">
-        <div><b>🦅 Montag</b>Ausdauer, Intel-Aufgaben, Bestienkerne, Sammeln<br><span class="x2">×2 · 1⁠–⁠5 Uhr · 21⁠–⁠1 Uhr</span></div>
-        <div><b>🏰 Dienstag</b>Baubeschleuniger, Baugeschenke, UR-Wagen und -Kopfgelder<br><span class="x2">×2 · 1⁠–⁠5 Uhr · 21⁠–⁠1 Uhr</span></div>
-        <div><b>🔬 Mittwoch</b>Forschungsbeschleuniger, Ehrenmedaillen, abgeschlossene Forschungen<br><span class="x2">×2 · 1⁠–⁠5 Uhr · 21⁠–⁠1 Uhr</span></div>
-        <div><b>🦸 Donnerstag</b>Rekrutierungen, Heldenfragmente, Fertigkeitsmedaillen<br><span class="x2">×2 · 1⁠–⁠5 Uhr · 21⁠–⁠1 Uhr</span></div>
-        <div><b>🛡️ Freitag</b>Soldaten, Trainingsbeschleuniger, Ausrüstungsbeförderung<br><span class="x2">×2 · 1⁠–⁠5 Uhr · 21⁠–⁠1 Uhr</span></div>
-        <div class="sat"><b>⚔️ Samstag</b>Kampf: alle Beschleuniger zählen fürs Duell. Folge den R4 und dem R5.</div>
-        <div><b>😴 Sonntag</b>Ruhetag: bereite deine Intel-Aufgaben und dein Sammeln für Montag vor.</div>
-      </div>
-      <p class="src">Eselsbrücke: „Abends und nachts zählt doppelt“. Jedes Zeitfenster steht in der Wettrüsten-Tabelle oben. Maßgeblich ist der Timer im Spiel.</p>
     </details>
     <details>
       <summary>🦸 Helden-Spickzettel: Donnerstag oder Freitag?</summary>
@@ -1112,6 +1169,16 @@ draw();
 }
 Promise.all([fetch('../data.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()), fetch('../cargo.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({historique: []}))]).then(([d, c]) => main(d, c))
   .catch(() => { document.getElementById('sub').textContent = 'Die Rangliste konnte nicht geladen werden, versuch es gleich noch einmal.'; });
+{ // planning duel + course
+  const pl = document.getElementById('planning');
+  if (pl) {
+    const now = new Date(), dw = now.getUTCDay(), sl = Math.floor(now.getUTCHours() / 4);
+    const show = d => { pl.querySelectorAll('.pl-day').forEach(x => x.hidden = x.dataset.d != d); pl.querySelectorAll('.pl-tab').forEach(b => b.setAttribute('aria-selected', b.dataset.d == d)); };
+    pl.querySelectorAll('.pl-tab').forEach(b => { if (b.dataset.d == dw) b.classList.add('today'); b.addEventListener('click', () => show(b.dataset.d)); });
+    const cur = pl.querySelector('.pl-day[data-d="' + dw + '"] .slot[data-s="' + sl + '"]'); if (cur) cur.classList.add('now');
+    show(dw);
+  }
+}
 </script>
 </body>
 </html>
