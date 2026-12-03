@@ -537,5 +537,19 @@
  "💡 Bon à savoir": "💡 Good to know",
  "La recherche Soldat n'aide que là où tes <b>troupes combattent</b> (attaques, défense, ralliements, events de combat). Dans les modes à armes égales comme la Percée de Feu, tes améliorations ne comptent pas : c'est du pur skill.": "Soldier research only helps where your <b>troops fight</b> (attacks, defense, rallies, combat events). In equal-footing modes like Fire Breakthrough, your upgrades don't count: it's pure skill.",
  "Le <b>Char / Griffon</b> est un gros poste de puissance de combat : pense à le monter régulièrement.": "The <b>War Machine / Griffon</b> is a big chunk of combat power: remember to level it regularly.",
- "Base : données extraites des tables du jeu et table de répartition recommandée (rec_power), classeur Top Lords Intel. Version bêta, à affiner.": "Basis: data extracted from the game tables and the recommended-split table (rec_power), Top Lords Intel workbook. Beta version, still to refine."
+ "Base : données extraites des tables du jeu et table de répartition recommandée (rec_power), classeur Top Lords Intel. Version bêta, à affiner.": "Basis: data extracted from the game tables and the recommended-split table (rec_power), Top Lords Intel workbook. Beta version, still to refine.",
+ "<span#0>Formation avancée</span><span#1><i#2></i></span><span#3>8,3 M</span>": "<span#0>Advanced Formation</span><span#1><i#2></i></span><span#3>8,3 M</span>",
+ "<span#0>Garde royale</span><span#1><i#2></i></span><span#3>4,4 M</span>": "<span#0>Royal Guard</span><span#1><i#2></i></span><span#3>4,4 M</span>",
+ "<span#0>Héros</span><span#1><i#2></i></span><span#3>4,3 M</span>": "<span#0>Heroes</span><span#1><i#2></i></span><span#3>4,3 M</span>",
+ "<span#0>Escouades</span><span#1><i#2></i></span><span#3>3,0 M</span>": "<span#0>Squads</span><span#1><i#2></i></span><span#3>3,0 M</span>",
+ "<span#0>Soldats</span><span#1><i#2></i></span><span#3>0,70 M</span>": "<span#0>Soldiers</span><span#1><i#2></i></span><span#3>0,70 M</span>",
+ "<span#0>Duel d'alliance</span><span#1><i#2></i></span><span#3>0,27 M</span>": "<span#0>Alliance Duel</span><span#1><i#2></i></span><span#3>0,27 M</span>",
+ "<span#0>Économie</span><span#1><i#2></i></span><span#3>0,26 M</span>": "<span#0>Economy</span><span#1><i#2></i></span><span#3>0,26 M</span>",
+ "<span#0>Chariots commerciaux</span><span#1><i#2></i></span><span#3>0,16 M</span>": "<span#0>Trade Carts</span><span#1><i#2></i></span><span#3>0,16 M</span>",
+ "<span><i#0></i>Bâtiments</span><span><i#1></i>Héros (niv.)</span><span><i#2></i>Soldats</span><span><i#3></i>Autres</span>": "<span><i#0></i>Buildings</span><span><i#1></i>Heroes (lvl)</span><span><i#2></i>Soldiers</span><span><i#3></i>Others</span>",
+ "Barre rayée = échelle dépassée (Formation avancée est presque le double de l'arbre suivant).": "Striped bar = off the scale (Advanced Formation is almost double the next tree).",
+ "La répartition recommandée par le jeu à chaque niveau de château : d'où devrait venir ta puissance. « Autres » = étoiles, compétences, équipement et Char.": "The split the game recommends at each Castle level: where your power should come from. 'Others' = stars, skills, equipment and the War Machine.",
+ "Puissance totale de chaque arbre de recherche (une fois poussé au maximum). C'est de loin ton plus gros gisement, bien plus que l'ensemble des bâtiments.": "Total power of each research tree (once maxed). By far your biggest reserve, much more than all buildings combined.",
+ "Répartition visuelle (château 15 · 20 · 25 · 30)": "Visual split (Castle 15 · 20 · 25 · 30)",
+ "🔬 Recherche : la plus grosse réserve de puissance": "🔬 Research: your biggest power reserve"
 }

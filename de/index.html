@@ -120,6 +120,23 @@ details p{font-size:14px;color:var(--muted)}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
 .tbl th,.tbl td{text-align:left;padding:6px 6px;border-top:1px solid var(--line);vertical-align:top}
 .tbl th{white-space:nowrap}
+.tbl td.num,.tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.page details .subh{font-size:12.5px;color:var(--muted);margin:10px 0 2px;font-weight:600}
+.obar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}
+.obar .lab{flex:0 0 120px}
+.obar .trk{flex:1;height:14px;background:var(--line);border-radius:4px;overflow:hidden}
+.obar .trk>i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.obar .trk>i.cap{background:repeating-linear-gradient(135deg,var(--accent),var(--accent) 7px,var(--gold-2) 7px,var(--gold-2) 11px)}
+.obar .val{flex:0 0 52px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.srow{display:flex;align-items:center;gap:8px;margin:3px 0}
+.srow .lv{flex:0 0 30px;color:var(--muted);font-size:12.5px;text-align:right}
+.srow .sbar{flex:1;display:flex;height:15px;border-radius:4px;overflow:hidden}
+.srow .sbar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:6px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+.tblwrap .tbl{margin-top:0;font-size:12px}
+.tblwrap .tbl th,.tblwrap .tbl td{padding:4px 6px}
 .src{font-size:13px;color:var(--muted)}
 details.calc{margin:0 0 12px}
 .tr{font-size:12px;color:var(--muted);margin-top:1px}
@@ -744,6 +761,36 @@ summary::marker{color:var(--gold)}
       <p>Also Priorität: Militär (Soldaten + Forschung) und Helden. Gebäude dienen vor allem dazu, Obergrenzen freizuschalten. Die Aufschlüsselung pro Schloss-Stufe steht im Tab Tipps, Thema Fortschritt.</p>
     </details>
     <details>
+      <summary>⚖️ Machtbalance, Schloss 15 → 30</summary>
+      <p>Die vom Spiel empfohlene Verteilung auf jeder Schloss-Stufe: woher deine Macht kommen sollte. „Andere“ = Sterne, Fertigkeiten, Ausrüstung und Streitwagen.</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>Schloss</th><th class="num">Macht (Mio.)</th><th class="num">Gebäude</th><th class="num">Helden (Stufe)</th><th class="num">Soldaten</th><th class="num">Andere</th></tr>
+        <tr><td>15</td><td class="num">4,0</td><td class="num">12,5 %</td><td class="num">32,4 %</td><td class="num">34,9 %</td><td class="num">17,0 %</td></tr>
+        <tr><td>16</td><td class="num">5,0</td><td class="num">11,8 %</td><td class="num">30,1 %</td><td class="num">40,4 %</td><td class="num">14,6 %</td></tr>
+        <tr><td>17</td><td class="num">6,3</td><td class="num">11,1 %</td><td class="num">29,0 %</td><td class="num">43,0 %</td><td class="num">13,7 %</td></tr>
+        <tr><td>18</td><td class="num">7,9</td><td class="num">10,5 %</td><td class="num">28,4 %</td><td class="num">46,2 %</td><td class="num">12,0 %</td></tr>
+        <tr><td>19</td><td class="num">8,8</td><td class="num">10,6 %</td><td class="num">29,9 %</td><td class="num">44,9 %</td><td class="num">11,8 %</td></tr>
+        <tr><td>20</td><td class="num">11,4</td><td class="num">9,6 %</td><td class="num">27,5 %</td><td class="num">50,6 %</td><td class="num">9,8 %</td></tr>
+        <tr><td>21</td><td class="num">16,5</td><td class="num">7,7 %</td><td class="num">23,3 %</td><td class="num">53,5 %</td><td class="num">13,1 %</td></tr>
+        <tr><td>22</td><td class="num">19,4</td><td class="num">7,4 %</td><td class="num">25,6 %</td><td class="num">52,0 %</td><td class="num">12,8 %</td></tr>
+        <tr><td>23</td><td class="num">21,6</td><td class="num">7,3 %</td><td class="num">28,0 %</td><td class="num">49,4 %</td><td class="num">13,0 %</td></tr>
+        <tr><td>24</td><td class="num">26,0</td><td class="num">6,9 %</td><td class="num">28,8 %</td><td class="num">49,4 %</td><td class="num">12,8 %</td></tr>
+        <tr><td>25</td><td class="num">38,3</td><td class="num">5,1 %</td><td class="num">28,5 %</td><td class="num">49,0 %</td><td class="num">15,3 %</td></tr>
+        <tr><td>26</td><td class="num">40,5</td><td class="num">8,4 %</td><td class="num">31,2 %</td><td class="num">44,8 %</td><td class="num">13,5 %</td></tr>
+        <tr><td>27</td><td class="num">45,8</td><td class="num">6,3 %</td><td class="num">29,6 %</td><td class="num">48,2 %</td><td class="num">13,9 %</td></tr>
+        <tr><td>28</td><td class="num">62,8</td><td class="num">4,6 %</td><td class="num">27,6 %</td><td class="num">38,2 %</td><td class="num">27,3 %</td></tr>
+        <tr><td>29</td><td class="num">62,5</td><td class="num">5,0 %</td><td class="num">29,0 %</td><td class="num">41,6 %</td><td class="num">22,3 %</td></tr>
+        <tr><td>30</td><td class="num">94,6</td><td class="num">5,2 %</td><td class="num">26,4 %</td><td class="num">31,7 %</td><td class="num">33,9 %</td></tr>
+      </table></div>
+      <p class="subh">Visuelle Verteilung (Schloss 15 · 20 · 25 · 30)</p>
+      <div class="srow"><span class="lv">15</span><span class="sbar"><i style="width:12.5%;background:var(--gold-2)"></i><i style="width:32.4%;background:var(--accent)"></i><i style="width:34.9%;background:var(--bronze)"></i><i style="width:17.0%;background:var(--silver)"></i></span></div>
+      <div class="srow"><span class="lv">20</span><span class="sbar"><i style="width:9.6%;background:var(--gold-2)"></i><i style="width:27.5%;background:var(--accent)"></i><i style="width:50.6%;background:var(--bronze)"></i><i style="width:9.8%;background:var(--silver)"></i></span></div>
+      <div class="srow"><span class="lv">25</span><span class="sbar"><i style="width:5.1%;background:var(--gold-2)"></i><i style="width:28.5%;background:var(--accent)"></i><i style="width:49.0%;background:var(--bronze)"></i><i style="width:15.3%;background:var(--silver)"></i></span></div>
+      <div class="srow"><span class="lv">30</span><span class="sbar"><i style="width:5.2%;background:var(--gold-2)"></i><i style="width:26.4%;background:var(--accent)"></i><i style="width:31.7%;background:var(--bronze)"></i><i style="width:33.9%;background:var(--silver)"></i></span></div>
+      <div class="leg"><span><i style="background:var(--gold-2)"></i>Gebäude</span><span><i style="background:var(--accent)"></i>Helden (Stufe)</span><span><i style="background:var(--bronze)"></i>Soldaten</span><span><i style="background:var(--silver)"></i>Andere</span></div>
+      <p>Zum Merken: <b>Soldaten</b> dominieren (≈ 35 % dann 50 %), <b>Gebäude</b> zählen immer weniger (12 % dann 5 %, vor allem zum Freischalten der Obergrenzen), die <b>Heldenstufe</b> bleibt stabil (≈ 30 %), und am Ende machen <b>Sterne, Fertigkeiten und Ausrüstung</b> den Unterschied.</p>
+    </details>
+    <details>
       <summary>🔬 Forschung: in welcher Reihenfolge</summary>
       <p>Forschung ist dein größter Macht-Hebel, aber nicht alles ist gleich viel wert:</p>
       <ul>
@@ -753,6 +800,19 @@ summary::marker{color:var(--gold)}
         <li><b>Trupps</b> (verstärken deine eingesetzten Heldenteams) und <b>Helden</b>: große Machtreserven, als Nächstes angehen.</li>
       </ul>
       <p>Halte immer deine beiden Forschungsschlangen beschäftigt.</p>
+    </details>
+    <details>
+      <summary>🔬 Forschung: deine größte Machtreserve</summary>
+      <p>Gesamtmacht jedes Forschungsbaums (voll ausgebaut). Mit Abstand deine größte Reserve, viel mehr als alle Gebäude zusammen.</p>
+      <div class="obar"><span class="lab">Erweiterte Formation</span><span class="trk"><i class="w100 cap" style="width:100%"></i></span><span class="val">8,3 M</span></div>
+      <div class="obar"><span class="lab">Königsgarde</span><span class="trk"><i class="w100" style="width:100%"></i></span><span class="val">4,4 M</span></div>
+      <div class="obar"><span class="lab">Helden</span><span class="trk"><i class="w100" style="width:100%"></i></span><span class="val">4,3 M</span></div>
+      <div class="obar"><span class="lab">Trupps</span><span class="trk"><i class="w70" style="width:70%"></i></span><span class="val">3,0 M</span></div>
+      <div class="obar"><span class="lab">Soldaten</span><span class="trk"><i class="w16" style="width:16%"></i></span><span class="val">0,70 M</span></div>
+      <div class="obar"><span class="lab">Allianzduell</span><span class="trk"><i class="w6" style="width:6%"></i></span><span class="val">0,27 M</span></div>
+      <div class="obar"><span class="lab">Wirtschaft</span><span class="trk"><i class="w6" style="width:6%"></i></span><span class="val">0,26 M</span></div>
+      <div class="obar"><span class="lab">Handelskarren</span><span class="trk"><i class="w4" style="width:4%"></i></span><span class="val">0,16 M</span></div>
+      <p class="subh">Gestreifter Balken = über der Skala (Erweiterte Formation ist fast doppelt so groß wie der nächste Baum).</p>
     </details>
     <details>
       <summary>🏰 Gebäude: zuerst das Schloss</summary>

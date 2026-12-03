@@ -537,5 +537,19 @@
  "💡 Bon à savoir": "💡 Gut zu wissen",
  "La recherche Soldat n'aide que là où tes <b>troupes combattent</b> (attaques, défense, ralliements, events de combat). Dans les modes à armes égales comme la Percée de Feu, tes améliorations ne comptent pas : c'est du pur skill.": "Soldat-Forschung hilft nur dort, wo deine <b>Truppen kämpfen</b> (Angriffe, Verteidigung, Sammelangriffe, Kampf-Events). In Modi mit gleichen Bedingungen wie Feuer-Durchbruch zählen deine Upgrades nicht: reines Können.",
  "Le <b>Char / Griffon</b> est un gros poste de puissance de combat : pense à le monter régulièrement.": "Der <b>Streitwagen / Greif</b> ist ein großer Teil der Kampfkraft: denk daran, ihn regelmäßig hochzuziehen.",
- "Base : données extraites des tables du jeu et table de répartition recommandée (rec_power), classeur Top Lords Intel. Version bêta, à affiner.": "Grundlage: Daten aus den Spieltabellen und der empfohlenen Verteilungstabelle (rec_power), Top Lords Intel Mappe. Beta-Version, noch zu verfeinern."
+ "Base : données extraites des tables du jeu et table de répartition recommandée (rec_power), classeur Top Lords Intel. Version bêta, à affiner.": "Grundlage: Daten aus den Spieltabellen und der empfohlenen Verteilungstabelle (rec_power), Top Lords Intel Mappe. Beta-Version, noch zu verfeinern.",
+ "<span#0>Formation avancée</span><span#1><i#2></i></span><span#3>8,3 M</span>": "<span#0>Erweiterte Formation</span><span#1><i#2></i></span><span#3>8,3 M</span>",
+ "<span#0>Garde royale</span><span#1><i#2></i></span><span#3>4,4 M</span>": "<span#0>Königsgarde</span><span#1><i#2></i></span><span#3>4,4 M</span>",
+ "<span#0>Héros</span><span#1><i#2></i></span><span#3>4,3 M</span>": "<span#0>Helden</span><span#1><i#2></i></span><span#3>4,3 M</span>",
+ "<span#0>Escouades</span><span#1><i#2></i></span><span#3>3,0 M</span>": "<span#0>Trupps</span><span#1><i#2></i></span><span#3>3,0 M</span>",
+ "<span#0>Soldats</span><span#1><i#2></i></span><span#3>0,70 M</span>": "<span#0>Soldaten</span><span#1><i#2></i></span><span#3>0,70 M</span>",
+ "<span#0>Duel d'alliance</span><span#1><i#2></i></span><span#3>0,27 M</span>": "<span#0>Allianzduell</span><span#1><i#2></i></span><span#3>0,27 M</span>",
+ "<span#0>Économie</span><span#1><i#2></i></span><span#3>0,26 M</span>": "<span#0>Wirtschaft</span><span#1><i#2></i></span><span#3>0,26 M</span>",
+ "<span#0>Chariots commerciaux</span><span#1><i#2></i></span><span#3>0,16 M</span>": "<span#0>Handelskarren</span><span#1><i#2></i></span><span#3>0,16 M</span>",
+ "<span><i#0></i>Bâtiments</span><span><i#1></i>Héros (niv.)</span><span><i#2></i>Soldats</span><span><i#3></i>Autres</span>": "<span><i#0></i>Gebäude</span><span><i#1></i>Helden (Stufe)</span><span><i#2></i>Soldaten</span><span><i#3></i>Andere</span>",
+ "Barre rayée = échelle dépassée (Formation avancée est presque le double de l'arbre suivant).": "Gestreifter Balken = über der Skala (Erweiterte Formation ist fast doppelt so groß wie der nächste Baum).",
+ "La répartition recommandée par le jeu à chaque niveau de château : d'où devrait venir ta puissance. « Autres » = étoiles, compétences, équipement et Char.": "Die vom Spiel empfohlene Verteilung auf jeder Schloss-Stufe: woher deine Macht kommen sollte. „Andere“ = Sterne, Fertigkeiten, Ausrüstung und Streitwagen.",
+ "Puissance totale de chaque arbre de recherche (une fois poussé au maximum). C'est de loin ton plus gros gisement, bien plus que l'ensemble des bâtiments.": "Gesamtmacht jedes Forschungsbaums (voll ausgebaut). Mit Abstand deine größte Reserve, viel mehr als alle Gebäude zusammen.",
+ "Répartition visuelle (château 15 · 20 · 25 · 30)": "Visuelle Verteilung (Schloss 15 · 20 · 25 · 30)",
+ "🔬 Recherche : la plus grosse réserve de puissance": "🔬 Forschung: deine größte Machtreserve"
 }
