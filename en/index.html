@@ -731,6 +731,56 @@ summary::marker{color:var(--gold)}
     <p class="src">Sources: [LoVS] alliance announcements from 31 October to 9 November 2026, readings taken in game; <a href="https://www.toplordsintel.com/guides/alliance-duel" rel="noopener">Top Lords Intel</a>, <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a>, <a href="https://toplordswiki.com/guides/beginner-tips/" rel="noopener">toplordswiki</a>, <a href="https://tap-guides.com/2026/07/31/top-lords-beginner-guide/" rel="noopener">Tap Guides</a>, <a href="https://top-lords.wiki/alliance/city" rel="noopener">top-lords.wiki</a>, <a href="https://www.toplordsintel.com/guides/cities" rel="noopener">Top Lords Intel (cities)</a>, <a href="https://www.toplordsintel.com/guides/plunder" rel="noopener">Top Lords Intel (plunder and wagons)</a>, <a href="https://www.ldshop.gg/ru/blog/top-lords/top-lords-gear-crafting-and-upgrading-guide.html" rel="noopener">LDShop (forge)</a>; ThoFy's tip notebook. Numbers may change with game updates. Last revised: 2 December 2026 (double-count slots, hero sheet, duel research).</p>
   </section>
 
+  <section class="page" id="page-optim" hidden>
+    <h2>⚡ Power optimization</h2>
+    <p class="lead">Where to put your effort to gain the most power, based on the game's data. Tap a title to open it.</p>
+    <div class="card key">
+      <h3>🧪 Beta version</h3>
+      <p>These recommendations are a starting point, not an absolute truth: not everything is optimized or fully verified yet. Adapt them to your situation.</p>
+    </div>
+    <details>
+      <summary>🎯 Where your power comes from</summary>
+      <p>The game recommends a split: <b>soldiers</b> weigh the most (≈ 50%), <b>hero level</b> next (≈ 30%), <b>buildings</b> little (≈ 5%), and the rest comes from <b>stars, skills, equipment and the War Machine</b>.</p>
+      <p>So the priority: military (soldiers + research) and heroes. Buildings mainly serve to unlock caps. The breakdown by Castle level is in the Tips tab, Progression theme.</p>
+    </details>
+    <details>
+      <summary>🔬 Research: in what order</summary>
+      <p>Research is your biggest power lever, but not all of it is worth the same:</p>
+      <ul>
+        <li><b>Economy</b>: finish it if you're near the end, but it's the least useful in combat (just production).</li>
+        <li><b>Soldier</b>: the best value — efficient and it directly boosts your troops. Push it first.</li>
+        <li><b>Royal Guard</b>: the advanced follow-up to Soldier (same bonuses, higher ranks). Chain straight into it.</li>
+        <li><b>Squads</b> (buff your deployed hero teams) and <b>Heroes</b>: big power reservoirs, open these next.</li>
+      </ul>
+      <p>Always keep both of your research queues busy.</p>
+    </details>
+    <details>
+      <summary>🏰 Buildings: the Castle first</summary>
+      <ul>
+        <li>Upgrade first what the <b>next Castle level</b> requires. A building cannot exceed the Castle's level.</li>
+        <li>The Castle mainly raises the <b>hero level cap</b> (lvl 125 at Castle 25, 130 at 26…). That's its real value, more than its own points.</li>
+        <li>Don't rush farms/sawmills for production: the payback is very slow. Upgrade them gradually, ideally on a <b>Tuesday</b> (VS construction day) to score points at the same time.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🦸 Heroes and formation</summary>
+      <ul>
+        <li><b>Same faction = big bonus</b>: 5 heroes of the same faction give +20% HP, ATK and DEF. The Lord adapts to any faction.</li>
+        <li><b>Counter triangle</b>: Tribe beats Legion, Legion beats Ranger, Ranger beats Tribe (−20% damage taken).</li>
+        <li><b>Roles</b>: 2 tanks in front, your best DPS back-centre (targeted last, so it survives and deals longer), the support at the back.</li>
+        <li><b>Investment order</b> (what wins fights): stars, then your main dealer's equipment, then skills, then level. Levels are cheap; focus stars and equipment on your 1st team.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>💡 Good to know</summary>
+      <ul>
+        <li>Soldier research only helps where your <b>troops fight</b> (attacks, defense, rallies, combat events). In equal-footing modes like Fire Breakthrough, your upgrades don't count: it's pure skill.</li>
+        <li>The <b>War Machine / Griffon</b> is a big chunk of combat power: remember to level it regularly.</li>
+      </ul>
+    </details>
+    <p class="src">Basis: data extracted from the game tables and the recommended-split table (rec_power), Top Lords Intel workbook. Beta version, still to refine.</p>
+  </section>
+
   <section class="page" id="page-mine" hidden>
     <h2>⛏️ Gold Mine: a beginner's guide</h2>
     <p class="lead">Two alliances fight on a separate map to hold 11 buildings. Every building you hold scores points every second, and the alliance with the most points at the end wins. You do not win by killing people: you win by holding, and by holding for a long time.</p>
@@ -1023,6 +1073,7 @@ const v = x => x == null ? '–' : (Number.isInteger(x) ? x : x.toLocaleString('
 const T = {
   vs: {icon: '🆚', label: 'VS · Arms race', page: 'page-vs'},
   astuces: {icon: '💡', label: 'Tips', page: 'page-astuces'},
+  optim: {icon: '⚡', label: 'Optimization (beta)', page: 'page-optim'},
   cargo: {icon: '🚢', label: 'Cargo', page: 'page-cargo'},
   mine: {icon: '⛏️', label: 'Gold Mine', page: 'page-mine'},
   part: {icon: '🤝', label: 'Participation', note: 'Sieges of the week, VS duel, help, donations and kills.', key: 'part',

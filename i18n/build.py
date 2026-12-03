@@ -42,6 +42,7 @@ JS = [  # (fragment exact du script français, anglais, allemand)
  ("toLocaleDateString('fr-FR'", "toLocaleDateString('en-GB'", "toLocaleDateString('de-DE'"),
  ("label: 'VS · Armement'", "label: 'VS · Arms race'", "label: 'VS · Wettrüsten'"),
  ("label: 'Astuces'", "label: 'Tips'", "label: 'Tipps'"),
+ ("label: 'Optimisation (bêta)'", "label: 'Optimization (beta)'", "label: 'Optimierung (Beta)'"),
  ("label: 'Cargo'", "label: 'Cargo'", "label: 'Frachtschiff'"),
  ("label: \"Mine d'or\"", "label: 'Gold Mine'", "label: 'Goldmine'"),
  ("a.textContent = '🗺️ Carte'", "a.textContent = '🗺️ Map'", "a.textContent = '🗺️ Karte'"),
