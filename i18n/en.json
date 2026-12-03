@@ -551,5 +551,12 @@
  "La répartition recommandée par le jeu à chaque niveau de château : d'où devrait venir ta puissance. « Autres » = étoiles, compétences, équipement et Char.": "The split the game recommends at each Castle level: where your power should come from. 'Others' = stars, skills, equipment and the War Machine.",
  "Puissance totale de chaque arbre de recherche (une fois poussé au maximum). C'est de loin ton plus gros gisement, bien plus que l'ensemble des bâtiments.": "Total power of each research tree (once maxed). By far your biggest reserve, much more than all buildings combined.",
  "Répartition visuelle (château 15 · 20 · 25 · 30)": "Visual split (Castle 15 · 20 · 25 · 30)",
- "🔬 Recherche : la plus grosse réserve de puissance": "🔬 Research: your biggest power reserve"
+ "🔬 Recherche : la plus grosse réserve de puissance": "🔬 Research: your biggest power reserve",
+ "<span#0>1</span><span#1>🛡️</span><span#2>Tank</span>": "<span#0>1</span><span#1>🛡️</span><span#2>Tank</span>",
+ "<span#0>2</span><span#1>🛡️</span><span#2>Tank</span>": "<span#0>2</span><span#1>🛡️</span><span#2>Tank</span>",
+ "<span#0>4</span><span#1>⚔️</span><span#2>DPS principal</span>": "<span#0>4</span><span#1>⚔️</span><span#2>Main DPS</span>",
+ "<span#0>5</span><span#1>✚</span><span#2>Soutien</span>": "<span#0>5</span><span#1>✚</span><span#2>Support</span>",
+ "La formation idéale (5 emplacements)": "The ideal formation (5 slots)",
+ "▲ ennemi — la ligne avant encaisse les coups": "▲ enemy — the front line takes the hits",
+ "<span#0>🐻 Les 5 de la même faction → +20 % PV / ATK / DÉF</span><span#1>Exemple en Tribu. Le Seigneur s'adapte à n'importe quelle faction.</span>": "<span#0>🐻 All 5 of the same faction → +20% HP / ATK / DEF</span><span#1>Example in Tribe. The Lord adapts to any faction.</span>"
 }

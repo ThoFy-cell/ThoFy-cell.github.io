@@ -551,5 +551,12 @@
  "La répartition recommandée par le jeu à chaque niveau de château : d'où devrait venir ta puissance. « Autres » = étoiles, compétences, équipement et Char.": "Die vom Spiel empfohlene Verteilung auf jeder Schloss-Stufe: woher deine Macht kommen sollte. „Andere“ = Sterne, Fertigkeiten, Ausrüstung und Streitwagen.",
  "Puissance totale de chaque arbre de recherche (une fois poussé au maximum). C'est de loin ton plus gros gisement, bien plus que l'ensemble des bâtiments.": "Gesamtmacht jedes Forschungsbaums (voll ausgebaut). Mit Abstand deine größte Reserve, viel mehr als alle Gebäude zusammen.",
  "Répartition visuelle (château 15 · 20 · 25 · 30)": "Visuelle Verteilung (Schloss 15 · 20 · 25 · 30)",
- "🔬 Recherche : la plus grosse réserve de puissance": "🔬 Forschung: deine größte Machtreserve"
+ "🔬 Recherche : la plus grosse réserve de puissance": "🔬 Forschung: deine größte Machtreserve",
+ "<span#0>1</span><span#1>🛡️</span><span#2>Tank</span>": "<span#0>1</span><span#1>🛡️</span><span#2>Tank</span>",
+ "<span#0>2</span><span#1>🛡️</span><span#2>Tank</span>": "<span#0>2</span><span#1>🛡️</span><span#2>Tank</span>",
+ "<span#0>4</span><span#1>⚔️</span><span#2>DPS principal</span>": "<span#0>4</span><span#1>⚔️</span><span#2>Haupt-DPS</span>",
+ "<span#0>5</span><span#1>✚</span><span#2>Soutien</span>": "<span#0>5</span><span#1>✚</span><span#2>Unterstützung</span>",
+ "La formation idéale (5 emplacements)": "Die ideale Formation (5 Plätze)",
+ "▲ ennemi — la ligne avant encaisse les coups": "▲ Gegner — die vordere Reihe fängt die Treffer ab",
+ "<span#0>🐻 Les 5 de la même faction → +20 % PV / ATK / DÉF</span><span#1>Exemple en Tribu. Le Seigneur s'adapte à n'importe quelle faction.</span>": "<span#0>🐻 Alle 5 derselben Fraktion → +20 % LP / ANG / VER</span><span#1>Beispiel mit Stamm. Der Lord passt sich jeder Fraktion an.</span>"
 }
