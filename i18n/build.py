@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Génère en/index.html et de/index.html à partir de index.html (français, seule source à modifier).
+"""Génère en/index.html, de/index.html et tr/index.html à partir de index.html (français, seule source à modifier).
 Usage : python3 i18n/build.py   (depuis la racine du dépôt)
-Les textes sont traduits via i18n/en.json et i18n/de.json (clé = texte français exact du bloc).
-Un texte français sans traduction reste en français et est listé à la fin : ajouter sa traduction aux deux fichiers JSON."""
+Les textes sont traduits via i18n/en.json, i18n/de.json et i18n/tr.json (clé = texte français exact du bloc).
+Un texte français sans traduction reste en français et est listé à la fin : ajouter sa traduction aux trois fichiers JSON (turc : aussi JS_TR pour le script)."""
 import re, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
@@ -99,18 +99,86 @@ JS = [  # (fragment exact du script français, anglais, allemand)
  ("{txt: 'nouveau', cls: ''}", "{txt: 'new', cls: ''}", "{txt: 'neu', cls: ''}"),
  ("unit = tab === 'puis' ? ' M' : ''", "unit = tab === 'puis' ? 'M' : ''", "unit = tab === 'puis' ? ' Mio.' : ''"),
 ]
+JS_TR = {  # fragment français exact → turc (même ordre que JS)
+ "') · ' + r.v + 'e au VS'": "') · VS ' + r.v + '.'",
+ "'Champion du VS'": "'VS şampiyonu'",
+ "x.toLocaleString('fr-FR')": "x.toLocaleString('tr-TR')",
+ "toLocaleDateString('fr-FR'": "toLocaleDateString('tr-TR'",
+ "label: 'VS · Armement'": "label: 'VS · Silahlanma'",
+ "label: 'Astuces'": "label: 'İpuçları'",
+ "label: 'Optimisation (bêta)'": "label: 'Optimizasyon (beta)'",
+ "label: 'Cargo'": "label: 'Kargo'",
+ "label: \"Mine d'or\"": "label: 'Altın Madeni'",
+ "a.textContent = '🗺️ Carte'": "a.textContent = '🗺️ Harita'",
+ "label: 'Participation', note: 'Sièges de la semaine, duel VS, aide, dons et éliminations.'": "label: 'Katılım', note: 'Haftanın kuşatmaları, VS düellosu, yardım, bağış ve öldürmeler.'",
+ "`Sièges ${v(r.s)} · ${r.v != null ? 'VS ' + v(r.v) + 'e · ' : ''}Aide ${v(r.a)}e · Dons ${v(r.d)}e · Élim. ${v(r.e)}e`": "`Kuşatma ${v(r.s)} · ${r.v != null ? 'VS ' + v(r.v) + '. · ' : ''}Yardım ${v(r.a)}. · Bağış ${v(r.d)}. · Öldürme ${v(r.e)}.`",
+ "label: 'Puissance', note: 'Puissance relevée dans la liste des membres.'": "label: 'Güç', note: 'Güç, üye listesinden okundu.'",
+ "`${v(r.p)} M de puissance`": "`${v(r.p)} M güç`",
+ "label: 'Combiné', note: '70 % participation + 30 % puissance.'": "label: 'Birleşik', note: '%70 katılım + %30 güç.'",
+ "`Participation ${r.part} · Puissance ${r.puis}`": "`Katılım ${r.part} · Güç ${r.puis}`",
+ "label: 'Coffres'": "label: 'Sandıklar'",
+ "label: 'Règles'": "label: 'Kurallar'",
+ "`Relevé du ${DATA.date} · ${rows.length} membres`": "`Ölçüm: ${DATA.date} · ${rows.length} üye`",
+ "`Avec ${stock} coffres : ${gagnants} membres récompensés. « 1er dès 12 » = 1er coffre si la ville en a au moins 12. Liste dans l'ordre de la fenêtre « Distribuer des Récompenses » du jeu (R5, R4, R3, R2, R1), pour distribuer ligne par ligne.`": "`${stock} sandıkla: ${gagnants} üye ödüllendirildi. \"1. sandık ≥ 12\" = şehirde en az 12 sandık varsa 1. sandık. Liste, oyundaki « Ödülleri Dağıt » penceresinin sırasında (R5, R4, R3, R2, R1), satır satır dağıtmak için.`",
+ "`Priorité ${prio.get(r)} · 1er dès ${r.seuils[0]} · 2e dès ${r.seuils[1]} · 3e dès ${r.seuils[2]}`": "`Öncelik ${prio.get(r)} · 1. sandık ≥ ${r.seuils[0]} · 2. ≥ ${r.seuils[1]} · 3. ≥ ${r.seuils[2]}`",
+ "'coffre' + (nb(r) > 1 ? 's' : '')": "'sandık' + (nb(r) > 1 ? '' : '')",
+ "'Aucun membre ne correspond.'": "'Eşleşen üye yok.'",
+ "['😴 Dimanche : repos', \"Pas de duel aujourd'hui. Ne dépense rien d'important, lance tes longs chantiers et prépare lundi.\"]": "['😴 Pazar: dinlenme', \"Bugün düello yok. Önemli hiçbir şey harcama, uzun inşaatlarını başlat ve pazartesiyi hazırla.\"]",
+ "['🦅 Lundi : Intel, griffon et récolte', \"Dépense ton endurance, fais tes tâches d'Intel, utilise tes noyaux de bête et envoie récolter. Garde tout le reste.\"]": "['🦅 Pazartesi: İstihbarat, grifon ve toplama', \"Dayanıklılığını harca, İstihbarat Görevlerini yap, Canavar Çekirdeklerini kullan ve toplayıcı gönder. Geri kalan her şeyi sakla.\"]",
+ "['🏰 Mardi : château', \"Accélérateurs de construction, wagons et primes UR, tickets d'ouvriers. Termine tes bâtiments aujourd'hui.\"]": "['🏰 Salı: kale', \"İnşaat hızlandırıcıları, UR vagonlar ve ödüller, işçi biletleri. Binalarını bugün bitir.\"]",
+ "['🔬 Mercredi : recherche', \"Accélérateurs de recherche, médailles d'honneur, tâches d'Intel. Termine tes recherches aujourd'hui.\"]": "['🔬 Çarşamba: araştırma', \"Araştırma hızlandırıcıları, Onur Madalyaları, İstihbarat Görevleri. Araştırmalarını bugün bitir.\"]",
+ "['🦸 Jeudi : héros', \"C'est le jour des tickets de recrutement, des fragments de héros et des médailles de compétence.\"]": "['🦸 Perşembe: kahramanlar', \"Askere alma biletleri, kahraman parçaları ve Yetenek Madalyaları günü.\"]",
+ "['🛡️ Vendredi : soldats', \"Entraîne des soldats du plus haut niveau, utilise accélérateurs d'entraînement, wagons et primes UR.\"]": "['🛡️ Cuma: askerler', \"En yüksek seviyeden asker eğit, eğitim hızlandırıcıları, UR vagonlar ve ödüller kullan.\"]",
+ "['⚔️ Samedi : combat', \"Journée qui vaut double. Tous les accélérateurs comptent. Suis les consignes des R4 et du R5, bouclier si tu t'absentes.\"]": "['⚔️ Cumartesi: savaş', \"Bu gün çift sayılır. Tüm hızlandırıcılar sayılır. R4'lerin ve R5'in talimatlarına uy, yoksan kalkan aç.\"]",
+ "{G: ['Griffon', 1], C: ['Château', 2], R: ['Recherche', 3], H: ['Héros', 4], S: ['Soldats', 5]}": "{G: ['Grifon', 1], C: ['Kale', 2], R: ['Araştırma', 3], H: ['Kahramanlar', 4], S: ['Askerler', 5]}",
+ "\"Aujourd'hui · \"": "'Bugün · '",
+ "'⏱️ Course aux armements en ce moment : '": "'⏱️ Şu anda Race to Ace: '",
+ "' (aligné sur le duel : compte double)'": "' (düelloyla aynı: çift sayılır)'",
+ "['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.']": "['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt']",
+ "{t: 'Paris', th: 1}": "{t: 'Paris', th: 1}",
+ "{t: (sl * 4 + 1) + ' h', th: 1}": "{t: String(sl * 4 + 1).padStart(2, '0') + ':00', th: 1}",
+ "['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']": "['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']",
+ "' ·  ce soir'": "' · bu akşam'",
+ "' · cargo fait'": "' · kargo yapıldı'",
+ "['Date', 'Capitaine'].forEach": "['Tarih', 'Kaptan'].forEach",
+ "'Autres joueurs'": "'Diğer oyuncular'",
+ " · ouvert à tous les volontaires'": " · tüm gönüllülere açık'",
+ " · prévu au planning'": " · planlandı'",
+ "'Planning décidé par ' + PL.decide_par + ', du ' + fr(PL.debut) + ' au ' + fr(PL.fin) + '. Ordre de rotation : ' + PL.ordre.join(' → ') + '.'": "'Planı belirleyen: ' + PL.decide_par + ', ' + fr(PL.debut) + ' – ' + fr(PL.fin) + '. Sıra: ' + PL.ordre.join(' → ') + '.'",
+ "fr(x) + (x === today ? ' · ce soir' : '')": "fr(x) + (x === today ? ' · bu akşam' : '')",
+ "'– pas de cargo enregistré'": "'– kayıtlı kargo yok'",
+ "'participation ' + r.part + ' / 100'": "'katılım ' + r.part + ' / 100'",
+ "v(r.p) + ' M de puissance'": "v(r.p) + ' M güç'",
+ "' · ensuite : '": "' · sonra: '",
+ "'Semaine du ' + fr(semaine[0]) + ' au ' + fr(semaine[6]) + \". Classement d'après le relevé du \" + DATA.date + '. Les capitaines déjà passés cette semaine sont écartés des propositions.'": "'Hafta: ' + fr(semaine[0]) + ' – ' + fr(semaine[6]) + '. Sıralama şu ölçüme göre: ' + DATA.date + '. Bu hafta zaten kaptan olanlar önerilerden çıkarılır.'",
+ "'Aucun cargo enregistré pour le moment.'": "'Henüz kayıtlı kargo yok.'",
+ "['Date', 'Capitaine', 'De nouveau possible']": "['Tarih', 'Kaptan', 'Yeniden mümkün']",
+ "'✅ oui, depuis le '": "'✅ evet, şu tarihten beri: '",
+ "'⏳ à partir du '": "'⏳ şu tarihten itibaren: '",
+ "'Impossible de charger le classement, réessaie dans un instant.'": "'Sıralama yüklenemedi, birazdan tekrar dene.'",
+ "fetch('data.json?v='": "fetch('../data.json?v='",
+ "fetch('cargo.json?v='": "fetch('../cargo.json?v='",
+ "function main(DATA, CARGO) {": "function main(DATA, CARGO) {\nDATA.date = trDate(DATA.date); (DATA.historique || []).forEach(h => h.date = trDate(h.date));",
+ "' Évolution depuis le relevé du ' + HIST[0].date + '.'": "' Şu ölçümden beri gidişat: ' + HIST[0].date + '.'",
+ "{txt: 'nouveau', cls: ''}": "{txt: 'yeni', cls: ''}",
+ "unit = tab === 'puis' ? ' M' : ''": "unit = tab === 'puis' ? ' M' : ''",
+}
 MONTHS = {'en': ['January','February','March','April','May','June','July','August','September','October','November','December'],
+          'tr': ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],
           'de': ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']}
 TRDATE = {  # « 13 novembre 2026 à 13 h 35 » → date dans la langue
  'en': "function trDate(s){const M=%s,F=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];const m=/^(\\d+)(?:er)? (\\S+) (\\d+)(?: à (\\d+) h ?(\\d*))?/.exec(s);if(!m)return s;const i=F.indexOf(m[2]);if(i<0)return s;return m[1]+' '+M[i]+' '+m[3]+(m[4]?' at '+m[4]+':'+(m[5]||'00').padStart(2,'0')+' (Paris time)':'');}\n",
+ 'tr': "function trDate(s){const M=%s,F=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];const m=/^(\\d+)(?:er)? (\\S+) (\\d+)(?: à (\\d+) h ?(\\d*))?/.exec(s);if(!m)return s;const i=F.indexOf(m[2]);if(i<0)return s;return m[1]+' '+M[i]+' '+m[3]+(m[4]?', '+m[4].padStart(2,'0')+':'+(m[5]||'00').padStart(2,'0')+' (Paris saati)':'');}\n",
  'de': "function trDate(s){const M=%s,F=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];const m=/^(\\d+)(?:er)? (\\S+) (\\d+)(?: à (\\d+) h ?(\\d*))?/.exec(s);if(!m)return s;const i=F.indexOf(m[2]);if(i<0)return s;return m[1]+'. '+M[i]+' '+m[3]+(m[4]?' um '+m[4]+':'+(m[5]||'00').padStart(2,'0')+' Uhr (MEZ)':'');}\n"}
-ATTR = [('placeholder="Chercher un membre"', 'placeholder="Find a member"', 'placeholder="Mitglied suchen"'),
-        ('aria-label="Chercher un membre"', 'aria-label="Find a member"', 'aria-label="Mitglied suchen"'),
-        ('aria-label="Filtrer par rang"', 'aria-label="Filter by rank"', 'aria-label="Nach Rang filtern"'),
-        ('aria-label="Langue"', 'aria-label="Language"', 'aria-label="Sprache"')]
-TITLE = {'en': 'LoVS – tips, rankings and rules', 'de': 'LoVS – Tipps, Rangliste und Regeln'}
+ATTR = [('placeholder="Chercher un membre"', 'placeholder="Find a member"', 'placeholder="Mitglied suchen"', 'placeholder="Üye ara"'),
+        ('aria-label="Chercher un membre"', 'aria-label="Find a member"', 'aria-label="Mitglied suchen"', 'aria-label="Üye ara"'),
+        ('aria-label="Filtrer par rang"', 'aria-label="Filter by rank"', 'aria-label="Nach Rang filtern"', 'aria-label="Rütbeye göre süz"'),
+        ('aria-label="Langue"', 'aria-label="Language"', 'aria-label="Sprache"', 'aria-label="Dil"')]
+TITLE = {'en': 'LoVS – tips, rankings and rules', 'de': 'LoVS – Tipps, Rangliste und Regeln', 'tr': 'LoVS – ipuçları, sıralama ve kurallar'}
+LANGS = (('fr', '../', 'Français'), ('en', '../en/', 'English'), ('de', '../de/', 'Deutsch'), ('tr', '../tr/', 'Türkçe'))
+NAVLABEL = {'en': 'Language', 'de': 'Sprache', 'tr': 'Dil'}
 problems = []
-for col, lang in ((1, 'en'), (2, 'de')):
+for col, lang in ((1, 'en'), (2, 'de'), (3, 'tr')):
     D = {norm(k): norm(v) for k, v in json.load(open(os.path.join(ROOT, 'i18n', lang + '.json'), encoding='utf-8')).items()}
     missing = []; parts = []
     for o in out:
@@ -120,18 +188,19 @@ for col, lang in ((1, 'en'), (2, 'de')):
         tr = D.get(key)
         if tr is None:
             tr = key
-            if re.search(r'[a-zà-ÿ]{3}', re.sub(r'<[^>]+>', '', key)) and not re.fullmatch(r'(<[^>]+>|Français|English|Deutsch|\s)+', key): missing.append(key)
+            if re.search(r'[a-zà-ÿ]{3}', re.sub(r'<[^>]+>', '', key)) and not re.fullmatch(r'(<[^>]+>|Français|English|Deutsch|Türkçe|\s)+', key): missing.append(key)
         tr = re.sub(r'<(\w+)#(\d+)>', lambda m: found[int(m.group(2))], tr)
         parts.append(lead + tr + trail)
     html = ''.join(parts)
     for t in ATTR:
         if t[0] in html: html = html.replace(t[0], t[col])
-    html = re.sub(r'<nav class="lang"[^>]*>.*?</nav>', '<nav class="lang" aria-label="%s">' % ('Language' if lang == 'en' else 'Sprache') +
-        ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="true"' if l == lang else '', n) for l, h, n in (('fr', '../', 'Français'), ('en', '../en/', 'English'), ('de', '../de/', 'Deutsch'))) + '</nav>', html, flags=re.S)
+    html = re.sub(r'<nav class="lang"[^>]*>.*?</nav>', '<nav class="lang" aria-label="%s">' % NAVLABEL[lang] +
+        ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="true"' if l == lang else '', n) for l, h, n in LANGS) + '</nav>', html, flags=re.S)
     js = tail
     for t in JS:
         if t[0] not in js: problems.append('%s : fragment de script introuvable : %s' % (lang, t[0][:70]))
-        js = js.replace(t[0], t[col])
+        if lang == 'tr' and t[0] not in JS_TR: problems.append('tr : fragment de script sans traduction turque (JS_TR) : %s' % t[0][:70])
+        js = js.replace(t[0], JS_TR.get(t[0], t[0]) if lang == 'tr' else t[col])
     js = js.replace('<script>\n', '<script>\n' + TRDATE[lang] % json.dumps(MONTHS[lang], ensure_ascii=False), 1)
     h = head.replace('<html lang="fr">', '<html lang="%s">' % lang)
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % TITLE[lang], h)

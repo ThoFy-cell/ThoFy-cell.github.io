@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1d4a8f">
+<meta name="apple-mobile-web-app-title" content="LoVS">
+<title>LoVS – ipuçları, sıralama ve kurallar</title>
+<style>
+:root{--bg:#f4ecdc;--panel:#fffaf0;--fg:#2b2116;--muted:#6f6352;--line:#e6d8bd;--accent:#1d4f91;--accent-2:#163a6b;--accent-soft:#e3ecf8;--gold:#b8860b;--gold-2:#e2b44f;--silver:#7d8a96;--bronze:#a0603a;--ok:#2f7d4f;--serif:Georgia,'Times New Roman',serif}
+@media (prefers-color-scheme:dark){:root{--bg:#11151d;--panel:#1a2030;--fg:#efe7d8;--muted:#a59c8c;--line:#2c3446;--accent:#86b4ff;--accent-2:#1d4f91;--accent-soft:#1f2e4a;--gold:#e2b44f;--gold-2:#f0cd7a;--silver:#b8c3cc;--bronze:#d79a6f;--ok:#6fcf97}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:22px;margin:4px 0 2px;color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.podium[hidden]{display:none}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.pod{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.pod b{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.pod div{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){.podium{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;position:sticky;top:0;background:var(--bg);z-index:2;padding-top:6px}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tools input,.tools select{font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.tools input{flex:1 1 160px;min-width:0}
+.note{color:var(--muted);font-size:13px;margin:0 0 10px}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.pl{font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+.pl.g1{color:var(--gold)}.pl.g2{color:var(--silver)}.pl.g3{color:var(--bronze)}
+.nm{min-width:0}
+.nm strong{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.det{font-size:12px;color:var(--muted)}
+.rk{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+.sc{text-align:right;font-variant-numeric:tabular-nums}
+.sc b{font-size:18px;display:block;line-height:1.1}
+.sc span{font-size:11px;color:var(--muted)}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+details{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+details p{font-size:14px;color:var(--muted)}
+.stock{display:flex;align-items:center;gap:8px;font-size:14px}
+.stock input{width:80px}
+.stock[hidden]{display:none}
+.ok{color:var(--ok);font-weight:600}
+.page[hidden],.rank[hidden]{display:none}
+.page h2{font-size:18px;margin:6px 0 4px;color:var(--accent)}
+.page .lead{color:var(--muted);font-size:14px;margin:0 0 12px}
+.page details{margin-top:8px}
+.page details ul,.card ul,.card ol{margin:8px 0 4px;padding-left:20px}
+.page li{margin:5px 0;font-size:14.5px}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.wk div{hyphens:auto;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px}
+.wk b{display:block;font-family:var(--serif);font-size:14.5px}
+.wk .x2{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12.5px}
+.wk .sat{border-color:var(--gold)}
+.hfig{margin:10px auto 0;max-width:420px}
+.hfig svg{width:100%;height:auto;display:block}
+.h-card{fill:var(--panel);stroke:var(--gold);stroke-width:2}
+.h-title{font:700 15px var(--serif);fill:var(--fg)}
+.h-lbl{font:700 12.5px system-ui,sans-serif;fill:var(--fg)}
+.h-sm{font:11.5px system-ui,sans-serif;fill:var(--muted)}
+.h-ic{font:15px system-ui,sans-serif;fill:var(--fg)}
+.h-star{fill:var(--gold-2);stroke:var(--gold);stroke-width:1}
+.h-port{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.h-shield{fill:var(--accent);opacity:.75}
+.h-bar{fill:var(--line)}.h-fill{fill:var(--ok)}
+.h-sk{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.h-eq{fill:var(--bg);stroke:var(--gold);stroke-width:1.5}
+.h-thu{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.h-fri{fill:var(--bg);stroke:var(--gold);stroke-width:2}
+.h-unk{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+.h-day{font:700 14px var(--serif);fill:var(--fg)}
+.h-day2{font:700 12.5px system-ui,sans-serif;fill:var(--muted)}
+.h-x2{font:700 11.5px system-ui,sans-serif;fill:var(--accent)}
+.h-arr{fill:none;stroke-width:2.2}
+.a-thu{stroke:var(--accent)}.a-fri{stroke:var(--gold)}.a-unk{stroke:var(--muted);stroke-dasharray:4 3}
+.pl{text-align:left;font-weight:400}.pl p{font-weight:400}
+.pl h3{font-family:var(--serif);text-align:left}
+.pl-lead{font-size:14px}
+.pl-tabs{display:flex;gap:4px;margin:8px 0;overflow-x:auto}
+.pl-tab{flex:1 0 auto;min-width:42px;padding:7px 6px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:700 13px system-ui,sans-serif;cursor:pointer}
+.pl-tab[aria-selected="true"]{background:var(--accent);border-color:var(--gold);color:#fff}
+.pl-tab.today::after{content:"•";color:var(--gold-2);margin-left:2px}
+.pl-head{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.pl-head .pl-emo{font-size:34px;line-height:1;color:inherit}
+.pl-head b{display:block;font:700 18px var(--serif)}
+.pl-head div span{display:block;font-size:13px;color:var(--muted)}
+.pl-slots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 2px 5px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:center;min-width:0}
+.slot .sh{font:700 11.5px system-ui,sans-serif;color:var(--muted)}
+.slot .se{font-size:22px;line-height:1.25}
+.slot .sn{font-size:9.5px;white-space:nowrap;letter-spacing:-.2px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:clip}
+.slot.x2{border:2px solid var(--gold);background:linear-gradient(var(--panel),var(--accent-soft));box-shadow:0 0 0 2px color-mix(in srgb,var(--gold-2) 35%,transparent)}
+.slot .sx{position:absolute;top:-8px;right:-4px;background:var(--gold);color:#fff;font:800 10.5px system-ui,sans-serif;padding:1px 5px;border-radius:8px}
+.slot.now{outline:3px solid var(--ok);outline-offset:1px}
+.slot.now::before{content:"▼";position:absolute;top:-14px;color:var(--ok);font-size:11px}
+.pg{margin-top:10px}
+.pg h4{text-align:left;margin:0 0 4px;font:700 13px system-ui,sans-serif}
+.chip{display:inline-flex;align-items:center;gap:4px;margin:0 4px 4px 0;padding:4px 9px;border-radius:999px;font-size:13px;border:1px solid var(--line);background:var(--panel)}
+.chip i{font-style:normal}
+.chip.both{border-color:var(--gold);background:color-mix(in srgb,var(--gold-2) 22%,var(--panel));font-weight:700}
+.chip.vs{border-color:var(--accent);background:var(--accent-soft)}
+.chip.race{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
+.pl-note{font-size:13.5px;margin:8px 0 0;padding:6px 9px;border-left:3px solid var(--gold);background:var(--bg);border-radius:0 8px 8px 0}
+.pl-leg{margin-top:10px}.pl-leg .chip{font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card p{margin:6px 0;font-size:14.5px}
+.card.key{border-color:var(--accent);background:var(--accent-soft)}
+.card.warn{border-left:4px solid var(--gold)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.tbl th,.tbl td{text-align:left;padding:6px 6px;border-top:1px solid var(--line);vertical-align:top}
+.tbl th{white-space:nowrap}
+.tbl td.num,.tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.page details .subh{font-size:12.5px;color:var(--muted);margin:10px 0 2px;font-weight:600}
+.obar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}
+.obar .lab{flex:0 0 120px}
+.obar .trk{flex:1;height:14px;background:var(--line);border-radius:4px;overflow:hidden}
+.obar .trk>i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.obar .trk>i.cap{background:repeating-linear-gradient(135deg,var(--accent),var(--accent) 7px,var(--gold-2) 7px,var(--gold-2) 11px)}
+.obar .val{flex:0 0 52px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.srow{display:flex;align-items:center;gap:8px;margin:3px 0}
+.srow .lv{flex:0 0 30px;color:var(--muted);font-size:12.5px;text-align:right}
+.srow .sbar{flex:1;display:flex;height:15px;border-radius:4px;overflow:hidden}
+.srow .sbar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:6px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+.tblwrap .tbl{margin-top:0;font-size:12px}
+.tblwrap .tbl th,.tblwrap .tbl td{padding:4px 6px}
+.form{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 10px;margin:10px 0 6px}
+.form .foe{text-align:center;font-size:11px;color:var(--muted);letter-spacing:.02em;margin-bottom:8px}
+.fline{display:grid;gap:7px;margin:7px auto}
+.fline.front{grid-template-columns:repeat(2,1fr);max-width:66%}
+.fline.back{grid-template-columns:repeat(3,1fr)}
+.fcell{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 3px 6px;border-radius:11px;border:1px solid var(--line);background:var(--panel)}
+.fcell .fp{font:800 10px system-ui,sans-serif;color:var(--muted)}
+.fcell .fi{font-size:23px;line-height:1.15}
+.fcell .fr{font-size:10.5px;font-weight:600;white-space:nowrap}
+.fcell.tank{border-color:var(--accent);background:var(--accent-soft)}
+.fcell.tank .fr{color:var(--accent)}
+.fcell.dps .fr{color:var(--bronze)}
+.fcell.sup .fr{color:var(--ok)}
+.fban{text-align:center;margin-top:9px}
+.fban .ft{display:inline-block;background:var(--gold-2);color:#3a2d10;font-weight:700;font-size:12px;border-radius:999px;padding:3px 11px}
+.fban .fe{display:block;font-size:11px;color:var(--muted);margin-top:5px}
+.src{font-size:13px;color:var(--muted)}
+details.calc{margin:0 0 12px}
+.tr{font-size:12px;color:var(--muted);margin-top:1px}
+.sc .dl{display:block;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.sc .dl.up{color:var(--ok)}
+.sc .dl.down{color:#c0392b}
+.lang{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px;font-size:13px}
+.lang a{padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:inherit;text-decoration:none;opacity:.8}
+.lang a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff;opacity:1}
+.gnav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.grp{margin-top:22px;scroll-margin-top:60px}
+.grp-h{font-size:17px;margin:0 0 2px;color:var(--accent);border-bottom:2px solid var(--accent-soft);padding-bottom:4px}
+.cta .tab{margin-left:4px}
+.pharma{color:#1f9d55;font-weight:900}
+.src a,.page a{color:var(--accent)}
+
+/* Ambiance Top Lords, légère : parchemin, bleu royal et or, sans image ni police externe */
+body{background:var(--bg) radial-gradient(ellipse at top,rgba(226,180,79,.18),transparent 60%) no-repeat}
+.hero{position:relative;overflow:hidden;margin:0 0 12px;padding:16px 16px 14px 76px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#2a62ad,#163a6b 70%);border:2px solid var(--gold-2);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:repeating-linear-gradient(90deg,var(--gold-2) 0 14px,transparent 14px 22px);opacity:.7}
+.hero svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:50px;height:58px}
+.hero h1{color:#fff;font-family:var(--serif);font-size:23px;letter-spacing:.3px;margin:0;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.hero .tag{margin:2px 0 0;font-size:13px;color:#f3dfae}
+h1,.page h2,.grp-h,.card h3{font-family:var(--serif)}
+.page h2,.grp-h{color:var(--accent)}
+.grp-h{border-bottom:2px solid var(--gold-2)}
+.tab{border-color:var(--line)}
+.tab[aria-selected=true]{background:linear-gradient(180deg,#2a62ad,#163a6b);border-color:var(--gold-2);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tabs{background:var(--bg)}
+details,.card,.list,.pod{box-shadow:0 1px 0 rgba(90,60,20,.08)}
+summary::marker{color:var(--gold)}
+.card.key{border-color:var(--gold-2);background:linear-gradient(180deg,var(--accent-soft),var(--panel))}
+.card.warn{border-left-color:var(--gold-2)}
+.pod b{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="lang" aria-label="Dil"><a href="../">Français</a><a href="../en/">English</a><a href="../de/">Deutsch</a><a href="../tr/" aria-current="true">Türkçe</a></nav>
+  <header class="hero"><svg viewBox="0 0 50 58" aria-hidden="true"><path d="M25 2 46 9v18c0 14-9 24-21 29C13 51 4 41 4 27V9z" fill="#f3dfae" stroke="#b8860b" stroke-width="2.5"/><path d="M25 8 40 13v14c0 10-6 17-15 21-9-4-15-11-15-21V13z" fill="#163a6b"/><path d="M16 22h18l-3 9H19z M17 19l3-5 5 4 5-4 3 5z" fill="#e2b44f"/><path d="M18 36l7-4 7 4-7 4z" fill="#e2b44f"/></svg><h1>[LoVS] LoVe Syndïcate</h1><p class="tag">Krallık #116 · ipuçları, sıralamalar ve kurallar</p></header>
+  <p class="sub" id="sub">—</p>
+  <div class="podium" id="podium"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="rank" id="rank">
+  <details class="calc">
+    <summary>🧮 Puanlar nasıl hesaplanıyor</summary>
+    <p><b>Katılım</b> (100 üzerinden): hafta içinde oynanan kuşatmalar %30 (6 üzerinden), ittifak düellosunun ⚔️ VS sıralamasındaki yer (pazartesiden cumartesiye toplam) %25, haftalık yardım, bağış ve öldürme sıralamalarındaki yerler her biri %15 (1. sıra = tam puan). <b>Kuşatmasız hafta</b>: hiç kimse kuşatma oynamadıysa (saldırı ya da karşı saldırı yoksa), kuşatmalar sayılmaz ve kimseyi cezalandırmaz: %30'luk payları VS düellosuna geçer (%55). Bir üye bir kuşatma oynar oynamaz normal hesaplama geri gelir. 2'nin üzerinde alınan her sandık için 1 puan ceza (en fazla 10).</p>
+    <p><b>Güç</b>: oyuncunun gücü, ittifakın en güçlü üyesine göre (= 100).</p>
+    <p><b>Birleşik</b>: %70 katılım + %30 güç.</p>
+    <p><b>Gidişat</b>: puanın altındaki ▲ veya ▼ = önceki ölçüme göre fark. 📈 satırı son üç ölçümü eskiden yeniye gösterir. Kuşatmalar ve sıralamalar haftalık sayıldığı için katılım her pazartesi sıfırdan başlar.</p>
+    <p><b>Sandıklar</b>: katılım puanı + rütbe bonusu (R5 +30, R4 +20, R3 +10, R1 −10), üye başına en fazla 3 sandık, her ek sandık 25 puana mal olur. Kimin sandık alacağını görmek için şehir sandığı sayısını gir.</p>
+  </details>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Üye ara" aria-label="Üye ara">
+    <select id="rang" aria-label="Rütbeye göre süz"><option value="">Tüm rütbeler</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select>
+    <label class="stock" id="stockbox" hidden>Sandıklar <input type="number" id="stock" min="0" max="300" value="70" inputmode="numeric"></label>
+  </div>
+  <p class="note" id="note"></p>
+  <div class="list" id="list"></div>
+  </div>
+
+  <section class="page" id="page-cargo" hidden>
+    <h2>🚢 İttifak Kargo Gemisi</h2>
+    <p class="lead">Her akşam bir kaptan kargo gemisini yola çıkarır, diğer üyeler gemiye biner. Burada hangi gün kimin kaptan olduğu ve oylama sonucuna göre (R5 postası, 14 Kasım 2026) herkesin ne yapması gerektiği yazıyor.</p>
+
+    <div class="card key">
+      <h3>⏰ Biniş saat 20:00 civarı</h3>
+      <p>Gemiye binmek için saat 20:00 civarı (Paris saati) çevrimiçi ol. Yolcu ne kadar çoksa kaptan ve ittifak o kadar kazanır.</p>
+    </div>
+
+    <div class="card">
+      <h3>🗓️ Kaptan kim?</h3>
+      <table class="tbl">
+        <tr><th>Pazartesi → Cuma</th><td>İttifakın <b>en güçlü</b> oyuncuları, her akşam bir kişi. <b>Kahraman gücüne</b> bakıyoruz (sunucu sıralaması “Toplam Kahraman Gücü”): kargoyu senin takımların savunur, önce 1. takım, sonra 2. ve 3. Sunucunun ilk 200'ü dışında: toplam güçten tahmin edilir.</td></tr>
+        <tr><th>Cumartesi</th><td>İttifakın <b>katkı şampiyonu</b>: bu sitedeki 🤝 Katılım sıralamasının birincisi.</td></tr>
+        <tr><th>Pazar</th><td>Haftanın <b>VS şampiyonu</b> (İttifak Düellosu). Bu hafta kargoyu zaten yaptıysa, VS sıralamasındaki bir sonraki oyuncu alır.</td></tr>
+      </table>
+      <ul>
+        <li><b>Haftada sadece bir kez</b>: kimse aynı hafta iki kez kaptan olamaz. Puanların seni yeniden seçtirirse, senden hemen sonraki oyuncu kargo gemisini alır.</li>
+        <li><b>Değiş tokuş serbest</b>: planlanan kaptandan yerini isteyebilirsin. Kabul ederse sorun yok.</li>
+      </ul>
+    </div>
+
+    <div class="card key" id="cargo-plan-card">
+      <h3>📅 Kararlaştırılan plan</h3>
+      <p class="src" id="cargo-plan-by"></p>
+      <div style="overflow-x:auto"><table class="tbl" id="cargo-plan"></table></div>
+      <p class="src">Pazartesiden cumaya, sıraya göre her akşam bir kaptan. Cumartesi ve pazar: diğer oyuncular (isteyen). Sıra pazartesi kaldığı yerden devam eder. Gelemiyorsan başka bir kaptanla yer değiştir.</p>
+    </div>
+
+    <div class="card warn">
+      <h3>📋 Bu haftanın sırası</h3>
+      <p class="src" id="cargo-note"></p>
+      <table class="tbl" id="cargo-rot"></table>
+      <p class="src">✅ = kargo yapıldı. Kararlaştırılan planın dışındaki günler, sıralamadan otomatik hesaplanan bir öneridir, başlangıç noktası olarak. Gerçek planı R4'ler ve R5 belirler ve duyurur.</p>
+    </div>
+
+    <div class="card">
+      <h3>📜 Kaptan geçmişi</h3>
+      <p>Bir kaptan aynı hafta (pazartesiden pazara) kargo gemisini tekrar alamaz. Son sütun, yeniden kaptan olabileceği tarihi gösterir.</p>
+      <div style="overflow-x:auto"><table class="tbl" id="cargo-hist"></table></div>
+    </div>
+
+    <div class="card">
+      <h3>🧭 Kaptansan</h3>
+      <ol>
+        <li>Kargo gemisinin <b>4 vagonunu yenile</b>, hepsi altın olana kadar; mümkünse her biri en az 50.000 altın değerinde.</li>
+        <li><b>Asla mavi ya da mor kargo gönderme</b>: tamamen altın olmalı.</li>
+        <li>Planlanan saatte gönder ve ittifak sohbetinde söyle.</li>
+        <li>Yolcular bindikçe bilet kazanırsın: kargo başına ortalama 70 ile 80 bilet.</li>
+        <li>Gelemeyeceksen önceden bir R4'e haber ver ya da başka bir üyeyle yer değiştir.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>🎟️ Yolcuysan</h3>
+      <ul>
+        <li>Kaptan kargo gemisini gönderir göndermez, saat 20:00 civarı bin.</li>
+        <li>Kuyruğa daha fazla Ticaret Sözleşmesi koymak sana koltuk önceliği verir, ama garanti etmez.</li>
+        <li>Binmezsen sözleşmelerin sana postayla geri gönderilir.</li>
+        <li>Her yolcu kaptana bilet kazandırır: binmek, o yeri hak eden üyeye de yardım eder.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🏅 Nasıl kaptan olunur</h3>
+      <ul>
+        <li><b>Cumartesi</b>: 🤝 Katılım sıralamasında yüksel (kuşatmalar, VS düellosu, yardım, bağış, öldürme).</li>
+        <li><b>Pazar</b>: İttifak Düellosunda haftanın en iyi puanını al. 💡 İpuçları sekmesi her gün ne kullanman gerektiğini anlatır.</li>
+        <li><b>Hafta içi</b>: kahramanlarının gücü farkı yaratır: önce 1. takımı, sonra 2. ve 3. takımı güçlendir.</li>
+      </ul>
+    </div>
+
+    <p class="src">Kaynak: R5'in 14 Kasım 2026 tarihli "Kargo oylama sonucu ve R1, 2, 3 bilgileri" postası; yolcu kuyruğu için <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a>. VS şampiyonu sıralaması, düello kaydedildiğinde eklenecek.</p>
+  </section>
+
+  <section class="page" id="page-vs" hidden>
+    <h2>🆚 VS ve silahlanma yarışı</h2>
+    <p class="lead">İttifak düellosu (VS) ve silahlanma yarışı için her şey: haftanın planı, her gün ne kullanılacağı, puanlarını nasıl hazırlayacağın. Açmak için bir başlığa dokun.</p>
+
+    <div class="card warn" id="today"></div>
+
+    <div class="card pl" id="planning">
+      <h3>🗓️ Haftalık plan: düello + Race to Ace</h3>
+      <p class="pl-lead">Bir gün seç. Altın <b>×2</b> dilimler düelloyla aynı temadadır: aynı harcama iki etkinlikte de sayılır.</p>
+      <div class="pl-tabs" role="tablist"><button type="button" class="pl-tab" data-d="1">Pzt</button><button type="button" class="pl-tab" data-d="2">Sal</button><button type="button" class="pl-tab" data-d="3">Çar</button><button type="button" class="pl-tab" data-d="4">Per</button><button type="button" class="pl-tab" data-d="5">Cum</button><button type="button" class="pl-tab" data-d="6">Cmt</button><button type="button" class="pl-tab" data-d="0">Paz</button></div>
+<div class="pl-day" data-d="1" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦅</span><div><b>Pazartesi</b><span>Düello: grifon ve toplama · 1 zafer puanı</span></div></div>
+<div class="pl-slots"><div class="slot t-g x2" data-s="0"><span class="sh">01:00</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Grifon</span><b class="sx">×2</b></div><div class="slot t-c" data-s="1"><span class="sh">05:00</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Kale</span></div><div class="slot t-r" data-s="2"><span class="sh">09:00</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Araştırma</span></div><div class="slot t-s" data-s="3"><span class="sh">13:00</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Askerler</span></div><div class="slot t-h" data-s="4"><span class="sh">17:00</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Kahramanlar</span></div><div class="slot t-g x2" data-s="5"><span class="sh">21:00</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Grifon</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Düello + yarış</h4><span class="chip both"><i aria-hidden="true">🦅</i>Grifon</span></div><div class="pg"><h4>🏅 Sadece düello</h4><span class="chip vs"><i aria-hidden="true">⚡</i>Dayanıklılık</span><span class="chip vs"><i aria-hidden="true">🕵️</i>İstihbarat Görevleri</span><span class="chip vs"><i aria-hidden="true">💠</i>Canavar Çekirdekleri</span><span class="chip vs"><i aria-hidden="true">🌾</i>Toplama</span></div><p class="pl-note">💡 Toplayıcılarını pazar akşamı gönder, saat 01:00'den sonra bitsinler.</p>
+</div>
+<div class="pl-day" data-d="2" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🏰</span><div><b>Salı</b><span>Düello: kale · 2 zafer puanı</span></div></div>
+<div class="pl-slots"><div class="slot t-c x2" data-s="0"><span class="sh">01:00</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Kale</span><b class="sx">×2</b></div><div class="slot t-r" data-s="1"><span class="sh">05:00</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Araştırma</span></div><div class="slot t-h" data-s="2"><span class="sh">09:00</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Kahramanlar</span></div><div class="slot t-s" data-s="3"><span class="sh">13:00</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Askerler</span></div><div class="slot t-g" data-s="4"><span class="sh">17:00</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Grifon</span></div><div class="slot t-c x2" data-s="5"><span class="sh">21:00</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Kale</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Düello + yarış</h4><span class="chip both"><i aria-hidden="true">⏩</i>İnşaat hızlandırıcıları</span><span class="chip both"><i aria-hidden="true">🏗️</i>Tamamlanan binalar</span></div><div class="pg"><h4>🏅 Sadece düello</h4><span class="chip vs"><i aria-hidden="true">🎁</i>Saklanan bina hediyeleri</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR vagonlar</span><span class="chip vs"><i aria-hidden="true">📜</i>UR ödüller</span><span class="chip vs"><i aria-hidden="true">🎫</i>İşçi biletleri</span><span class="chip vs"><i aria-hidden="true">🏺</i>SSR/UR dekorasyonlar</span></div><p class="pl-note">💡 İnşaat hızlandırıcılarını 21:00 – 05:00 arasına sakla.</p>
+</div>
+<div class="pl-day" data-d="3" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🔬</span><div><b>Çarşamba</b><span>Düello: araştırma · 2 zafer puanı</span></div></div>
+<div class="pl-slots"><div class="slot t-r x2" data-s="0"><span class="sh">01:00</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Araştırma</span><b class="sx">×2</b></div><div class="slot t-h" data-s="1"><span class="sh">05:00</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Kahramanlar</span></div><div class="slot t-s" data-s="2"><span class="sh">09:00</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Askerler</span></div><div class="slot t-g" data-s="3"><span class="sh">13:00</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Grifon</span></div><div class="slot t-c" data-s="4"><span class="sh">17:00</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Kale</span></div><div class="slot t-r x2" data-s="5"><span class="sh">21:00</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Araştırma</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Düello + yarış</h4><span class="chip both"><i aria-hidden="true">⏩</i>Araştırma hızlandırıcıları</span><span class="chip both"><i aria-hidden="true">📚</i>Tamamlanan araştırmalar</span></div><div class="pg"><h4>🏅 Sadece düello</h4><span class="chip vs"><i aria-hidden="true">🎖️</i>Onur Madalyaları</span><span class="chip vs"><i aria-hidden="true">🕵️</i>İstihbarat Görevleri</span></div><p class="pl-note">💡 Cumartesi için bir araştırma tamamlamasını sakla.</p>
+</div>
+<div class="pl-day" data-d="4" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">🦸</span><div><b>Perşembe</b><span>Düello: kahramanlar · 2 zafer puanı</span></div></div>
+<div class="pl-slots"><div class="slot t-h x2" data-s="0"><span class="sh">01:00</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Kahramanlar</span><b class="sx">×2</b></div><div class="slot t-s" data-s="1"><span class="sh">05:00</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Askerler</span></div><div class="slot t-g" data-s="2"><span class="sh">09:00</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Grifon</span></div><div class="slot t-c" data-s="3"><span class="sh">13:00</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Kale</span></div><div class="slot t-r" data-s="4"><span class="sh">17:00</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Araştırma</span></div><div class="slot t-h x2" data-s="5"><span class="sh">21:00</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Kahramanlar</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Düello + yarış</h4><span class="chip both"><i aria-hidden="true">🎟️</i>Askere almalar (düello 1.500 · yarış 400)</span></div><div class="pg"><h4>🏅 Sadece düello</h4><span class="chip vs"><i aria-hidden="true">🧩</i>Kahraman parçaları</span><span class="chip vs"><i aria-hidden="true">📘</i>Yetenek Madalyaları</span></div><div class="pg"><h4>⏱️ Sadece yarış</h4><span class="chip race"><i aria-hidden="true">✨</i>Kahraman EXP (1.000 EXP başına 1 puan)</span></div><p class="pl-note">💡 Sakladığın evrensel UR parçalarını burada kullan.</p>
+</div>
+<div class="pl-day" data-d="5" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">⚔️</span><div><b>Cuma</b><span>Düello: askerler · 2 zafer puanı</span></div></div>
+<div class="pl-slots"><div class="slot t-s x2" data-s="0"><span class="sh">01:00</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Askerler</span><b class="sx">×2</b></div><div class="slot t-g" data-s="1"><span class="sh">05:00</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Grifon</span></div><div class="slot t-c" data-s="2"><span class="sh">09:00</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Kale</span></div><div class="slot t-r" data-s="3"><span class="sh">13:00</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Araştırma</span></div><div class="slot t-h" data-s="4"><span class="sh">17:00</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Kahramanlar</span></div><div class="slot t-s x2" data-s="5"><span class="sh">21:00</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Askerler</span><b class="sx">×2</b></div></div>
+<div class="pg"><h4>⚡ Düello + yarış</h4><span class="chip both"><i aria-hidden="true">🪖</i>Asker eğitimi ve terfisi</span><span class="chip both"><i aria-hidden="true">⏩</i>Eğitim hızlandırıcıları</span></div><div class="pg"><h4>🏅 Sadece düello</h4><span class="chip vs"><i aria-hidden="true">⚒️</i>Pik demir ve cevher (ekipman)</span><span class="chip vs"><i aria-hidden="true">🛒</i>UR vagonlar ve ödüller</span><span class="chip vs"><i aria-hidden="true">💎</i>Geliştirme taşları</span><span class="chip vs"><i aria-hidden="true">🕵️</i>İstihbarat Görevleri</span></div><p class="pl-note">💡 Cumartesiden önceki akşam kalkanını aç.</p>
+</div>
+<div class="pl-day" data-d="6" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">💀</span><div><b>Cumartesi</b><span>Düello: savaş · 4 zafer puanı</span></div></div>
+<div class="pl-slots"><div class="slot t-c" data-s="0"><span class="sh">01:00</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Kale</span></div><div class="slot t-r" data-s="1"><span class="sh">05:00</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Araştırma</span></div><div class="slot t-h" data-s="2"><span class="sh">09:00</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Kahramanlar</span></div><div class="slot t-s" data-s="3"><span class="sh">13:00</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Askerler</span></div><div class="slot t-g" data-s="4"><span class="sh">17:00</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Grifon</span></div><div class="slot t-c" data-s="5"><span class="sh">21:00</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Kale</span></div></div>
+<div class="pg"><h4>⚡ Düello + yarış</h4><span class="chip both"><i aria-hidden="true">⏩</i>Uygun dilimde hızlandırıcılar</span></div><div class="pg"><h4>🏅 Sadece düello</h4><span class="chip vs"><i aria-hidden="true">💀</i>Öldürmeler</span><span class="chip vs"><i aria-hidden="true">✚</i>İyileştirme hızlandırıcıları</span><span class="chip vs"><i aria-hidden="true">🌾</i>Toplama</span><span class="chip vs"><i aria-hidden="true">📚</i>Tamamlanan araştırmalar</span></div><p class="pl-note">💡 Tüm hızlandırıcılar düelloda sayılır: iki tarafta da puan almak için onları aynı türdeki Race to Ace diliminde kullan.</p>
+</div>
+<div class="pl-day" data-d="0" hidden>
+<div class="pl-head"><span class="pl-emo" aria-hidden="true">😴</span><div><b>Pazar</b><span>Düello: dinlenme · Düello yok</span></div></div>
+<div class="pl-slots"><div class="slot t-r" data-s="0"><span class="sh">01:00</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Araştırma</span></div><div class="slot t-h" data-s="1"><span class="sh">05:00</span><span class="se" aria-hidden="true">🦸</span><span class="sn">Kahramanlar</span></div><div class="slot t-s" data-s="2"><span class="sh">09:00</span><span class="se" aria-hidden="true">⚔️</span><span class="sn">Askerler</span></div><div class="slot t-g" data-s="3"><span class="sh">13:00</span><span class="se" aria-hidden="true">🦅</span><span class="sn">Grifon</span></div><div class="slot t-c" data-s="4"><span class="sh">17:00</span><span class="se" aria-hidden="true">🏰</span><span class="sn">Kale</span></div><div class="slot t-r" data-s="5"><span class="sh">21:00</span><span class="se" aria-hidden="true">🔬</span><span class="sn">Araştırma</span></div></div>
+<div class="pg"><h4>⏱️ Sadece yarış</h4><span class="chip race"><i aria-hidden="true">⏱️</i>Race to Ace devam ediyor: sadece fazlanı harca</span></div><p class="pl-note">💡 Pazartesiyi hazırla: İstihbarat Görevleri bitmiş ama ödülü alınmamış, toplayıcılar akşam gönderilmiş.</p>
+</div>
+      <p class="pl-leg"><span class="chip both">⚡ Düello + yarış</span><span class="chip vs">🏅 Sadece düello</span><span class="chip race">⏱️ Sadece yarış</span></p>
+      <p class="src">Paris saati (kış), oyunda okunan 4 saatlik dilimler. Race to Ace için rehberlerce doğrulanan sadece askere alma (400) ve kahraman EXP puanları; diğerlerinde geçerli olan aşama ekranıdır.</p>
+    </div>
+    <details open>
+      <summary>📣 İttifak tavsiyeleri</summary>
+      <ul>
+        <li><b>Düello, pazartesi</b>: grifon, toplama ve dayanıklılık harcaması. Harcamadan önce günün şartlarını oku.</li>
+        <li><b>Etkinlikler</b>: ekranın sağındaki Etkinlikler simgesi Race to Ace'i (her 4 saatte yeni görevler) ve sonrasını hazırlamak için ücretsiz bir takvimi açar.</li>
+        <li><b>İttifak Kargo Gemisi</b>: biniş saat 20:00 civarı, dönüşümlü kaptanlar. Hepsi 🚢 Kargo sekmesinde.</li>
+        <li>İttifak Discord'unda yaklaşan etkinliklerin bir ansiklopedisi hazırlanıyor.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🗓️ İttifak Düellosu: hangi gün ne kullanılır</summary>
+      <table class="tbl">
+        <tr><th>🦅 Pazartesi</th><td>Dayanıklılık (puan başına 150), İstihbarat Görevleri (10.000), Canavar Çekirdekleri (2.000), toplama.</td></tr>
+        <tr><th>🏰 Salı</th><td>İnşaat hızlandırıcıları (dakika başına 50 puan), UR vagonlar (100.000), UR ödüller (75.000), işçi biletleri.</td></tr>
+        <tr><th>🔬 Çarşamba</th><td>Araştırma hızlandırıcıları, Onur Madalyaları, İstihbarat Görevleri.</td></tr>
+        <tr><th>🦸 Perşembe</th><td>Kahraman parçaları (UR 10.000, SSR 3.500, SR 1.000), askere alma biletleri (1.500), Yetenek Madalyaları.</td></tr>
+        <tr><th>🛡️ Cuma</th><td>Asker eğitme ve terfi ettirme, eğitim hızlandırıcıları, UR vagonlar ve ödüller, pik demir, geliştirme taşları, İstihbarat Görevleri. Akşam kalkan.</td></tr>
+        <tr><th>⚔️ Cumartesi</th><td>Eşleşilen ittifaka karşı "öldürme" günü. <b>Tüm</b> hızlandırıcılar sayılır, iyileştirme dahil, toplama ve tamamlanan araştırmalar da. Bu gün çift sayılır.</td></tr>
+        <tr><th>😴 Pazar</th><td>Dinlenme: önemli hiçbir şey harcama. İstihbarat Görevlerini biriktir ve pazartesi için akşam toplayıcı gönder.</td></tr>
+      </table>
+      <ul>
+        <li>Yukarıdaki puanlar temel değerlerdir: ittifakın "düello" araştırması bunları artırır (bir UR vagon 150.000, bir İstihbarat Görevi 19.000 olur).</li>
+        <li><b>Ticaret ve ödül sözleşmeleri</b> UR çıkana kadar vagonları ve ödülleri yenilemek içindir: salı ve cumaya sakla.</li>
+        <li>EXP sandıkları düelloda çok az verir: ihtiyacın olduğunda aç.</li>
+        <li><b>Hafta içinde ittifaktan ayrılma</b>: düello ödüllerini kaybedersin. Ödül postasını bekle.</li>
+        <li>Binalarını ve araştırmalarını doğru gün <b>içinde</b> bitir: sayılan güç artışıdır (güç puanı başına 10 puan).</li>
+        <li>Saklanacak diğer eşyalar: salı için SSR ve UR dekorasyonlar (20.000 ve 100.000 puan), çarşamba için Onur Madalyaları (150 puan).</li>
+        <li><b>Zafer puanları</b>: pazartesi 1, salıdan cumaya 2, cumartesi 4. Cumartesi her şeyi tersine çevirebilir.</li>
+        <li><b>Kişisel sandık basamakları</b>: 40K, 150K, 540K, 660K, 1M, 2,3M, 2,6M, 3,6M ve 7,2M puan. Önemli günlerde en az 2,3M'yi hedefle.</li>
+        <li>Katılmak için: kale 11 ve pazar günkü eşleşmede ittifakın krallığın ilk 32'sinde olması.</li>
+        <li>Örnek: bir perşembe için saklanan 100 askere alma bileti ve 50 UR parçası 650.000 temel puan eder, başka bir gün neredeyse hiçbir şey.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🧠 Düello: puanlarını önceden hazırlamak</summary>
+      <p>İttifakın VS planının mantığı: sakin günlerde hazırlan, önemli günde topla.</p>
+      <ul>
+        <li><b>İstihbarat Görevleri (pazartesi, çarşamba, cuma)</b>: görevlerini bir gün önceden bitir <b>ödülleri almadan</b>, sonra o gün hepsini birden al. Bir önceki sabahtan başlayarak otuz kadar (ittifak planına göre 35'e kadar) biriktirebilirsin. Salı, perşembe ve pazar bu yüzden biriktirme günleridir.</li>
+        <li><b>Toplama</b>: puanlar toplama <b>bittiğinde</b> sayılır. Askerlerini bir önceki akşam gönder ki ertesi gün başladıktan hemen sonra (Paris saatiyle 01:00) bitsinler.</li>
+        <li><b>İnşaat (salı)</b>: biten bir bina puanını ancak tamamlanma hediyesini açtığında verir. Hafta boyunca hediyeleri kapalı bırak ve salı günü aç. Yanlışlıkla açmamak için ayarlardan alma onayını aç.</li>
+        <li><b>Araştırma</b>: aynı mantık, çarşamba bitecek şekilde ayarla ve cumartesi için bir araştırma tamamlamasını sakla.</li>
+        <li><b>UR vagonlar ve ödüller (salı ve cuma)</b>: önceki günlerde görevlerini yap ki sadece UR olanlar beklesin. UR olanları her zaman listeyi yenilemeden <b>önce</b> başlat, yoksa kaybedersin. <b>Yıldızlı</b> ödül görevleri saklanabilir: düello gününe sakla.</li>
+        <li><b>Askerler (cuma)</b>: hafta boyunca azami seviyenin bir altında asker eğit. Cuma günü sadece bir üst seviyeye <b>terfi</b> yap: puanlar son seviyeninkidir, çok daha az zaman ve hızlandırıcıyla.</li>
+        <li>Cuma şunlar da sayılır: geliştirme taşları ve pik demir.</li>
+      </ul>
+      <p class="src">Kaynak: [LoVS] ittifakının "VS Etkinliği" planı. Bu yöntemler türün benzer oyunlarındakilerle aynıdır (Last War, Last Asylum), orada iyi belgelenmiştir; sayıları oyunda kontrol et.</p>
+    </details>
+    <details>
+      <summary>🔓 Düello araştırması: 9 sandığın hepsini açmak</summary>
+      <p><b>Önemli nokta:</b> araştırma olmadan sadece ilk 3 düello sandığı açıktır. 4 ile 9 arası sandıklar <b>İttifak Düellosu</b> araştırma ağacında açılır. Önce her düğümü resimde gösterilen seviyeye getir, yukarıdan aşağıya, daha fazlasına değil.</p>
+      <div style="text-align:center"><a href="/img/arbre-duel.webp" target="_blank" rel="noopener"><img src="/img/arbre-duel.webp" width="480" height="1143" loading="lazy" alt="" style="max-width:100%;height:auto;border-radius:12px"></a></div>
+      <ul>
+        <li>Resimde gösterilen seviyeler ulaşılması gereken <b>en düşük</b> seviyelerdir. Her düğümün yanında: her seviyenin <b>Onur Madalyası</b> maliyeti, toplamı kalın yazılı.</li>
+        <li><b>Mor sandık</b> (Gelişmiş Ödüller): üstteki 3 düğüm 6. seviyede <b>4 ile 6 arası sandıkları</b> açar (660 B, 1 M ve 2,3 M puan). Maliyet: <b>3.700 Onur Madalyası</b>.</li>
+        <li><b>Altın sandık</b> (Süper Ödül): Düello Ustası 10. seviyede, Binalar ve Teknoloji 5. seviyede, Eğitim ve Eleme 6. seviyede <b>7 ile 9 arası sandıkları</b> açar (2,6 M, 3,6 M ve 7,2 M puan). Maliyet: <b>27.200 Onur Madalyası daha</b>, yani 9 sandığın hepsi için <b>30.900</b>.</li>
+        <li>9 sandığın hepsi açıldıktan sonra <b>Düello Ustası</b> ile devam et (20. seviyeye kadar): her seviye tüm puanlara %5 ekler, diğer düğümler ise sadece bir gün işe yarar.</li>
+        <li>Her seviye ayrıca bir <b>Akademi</b> seviyesi ister (kontrol ettiğimiz seviyeler için 13 ile 17 arası): onu da aynı anda yükselt.</li>
+        <li>Ağacın altında daha ileri gitmek için: Eğitim 7. seviye Binalar 7. seviyeyi, Eleme 7. seviye Teknoloji 7. seviyeyi ister.</li>
+        <li>Bir sandığı açmak yetmez: düello günü onun puan eşiğine de ulaşman gerekir.</li>
+      </ul>
+      <p class="src">Oyunda ThoFy tarafından kontrol edildi (2 Aralık 2026); Onur Madalyası maliyetleri Top Lords Intel'den, ThoFy'nin ekran görüntüleriyle karşılaştırıldı. Seviyeler ve maliyetler oyun güncellemeleriyle değişebilir.</p>
+    </details>
+    <details>
+      <summary>⏱️ Race to Ace</summary>
+      <ul>
+        <li>Tema <b>her 4 saatte</b> değişir: Paris saatiyle (kış) 01:00, 05:00, 09:00, 13:00, 17:00 ve 21:00.</li>
+        <li>Elindeki stoka uyan dilimi bekle. Düello temasıyla aynı güne denk geldiğinde bir hareket iki kez ödüllendirilir: bu dilimler tabloda vurgulanmıştır.</li>
+        <li>Dilimin son sandığını hedefle, sonra dur: fazlası başka yerde daha iyi kullanılır.</li>
+        <li>VIP 8'den itibaren günde bir kez bir dilimi başkasıyla değiştirebilirsin.</li>
+      </ul>
+      <div style="overflow-x:auto"><table class="tbl" id="ra"></table></div>
+      <p class="src">Plan oyunda okundu, Paris saati (kış). Grifon = pazartesi teması, Kale = salı, Araştırma = çarşamba, Kahramanlar = perşembe, Askerler = cuma.</p>
+    </details>
+    <details>
+      <summary>🦸 Kahraman sayfası: perşembe mi cuma mı?</summary>
+      <figure class="hfig">
+      <svg viewBox="0 0 340 430" role="img" aria-labelledby="hfig-t">
+        <title id="hfig-t">Kahraman sayfası: her bölüm hangi gün düello puanı kazandırır</title>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+          <symbol id="st" viewBox="-10 -10 20 20"><path d="M0-9L2.6-3.2L9-2.8L4.1 1.4L5.6 7.8L0 4.4L-5.6 7.8L-4.1 1.4L-9-2.8L-2.6-3.2z"/></symbol>
+        </defs>
+        <rect x="8" y="8" width="200" height="414" rx="16" class="h-card"/>
+        <text x="108" y="34" text-anchor="middle" class="h-title">Kahraman sayfası</text>
+        <g class="h-star"><use href="#st" x="38" y="46" width="22" height="22"/><use href="#st" x="64" y="46" width="22" height="22"/><use href="#st" x="90" y="46" width="22" height="22"/><use href="#st" x="116" y="46" width="22" height="22"/><use href="#st" x="142" y="46" width="22" height="22"/></g>
+        <text x="108" y="86" text-anchor="middle" class="h-lbl">Yıldızlar</text>
+        <circle cx="108" cy="140" r="40" class="h-port"/>
+        <path d="M86 122h44v18c0 14-10 24-22 28c-12-4-22-14-22-28z" class="h-shield"/>
+        <rect x="28" y="198" width="160" height="12" rx="6" class="h-bar"/><rect x="28" y="198" width="112" height="12" rx="6" class="h-fill"/>
+        <text x="108" y="228" text-anchor="middle" class="h-lbl">Seviye (EXP)</text>
+        <circle cx="58" cy="262" r="16" class="h-sk"/><circle cx="108" cy="262" r="16" class="h-sk"/><circle cx="158" cy="262" r="16" class="h-sk"/>
+        <text x="58" y="268" text-anchor="middle" class="h-ic">⚔</text><text x="108" y="268" text-anchor="middle" class="h-ic">✚</text><text x="158" y="268" text-anchor="middle" class="h-ic">✦</text>
+        <text x="108" y="296" text-anchor="middle" class="h-lbl">Yetenekler</text>
+        <rect x="22" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="66" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="110" y="314" width="38" height="38" rx="8" class="h-eq"/><rect x="154" y="314" width="38" height="38" rx="8" class="h-eq"/>
+        <text x="41" y="340" text-anchor="middle" class="h-ic">🗡</text><text x="85" y="340" text-anchor="middle" class="h-ic">🛡</text><text x="129" y="340" text-anchor="middle" class="h-ic">🥾</text><text x="173" y="340" text-anchor="middle" class="h-ic">🧤</text>
+        <text x="108" y="374" text-anchor="middle" class="h-lbl">Ekipman</text>
+        <rect x="220" y="30" width="114" height="104" rx="12" class="h-thu"/>
+        <text x="277" y="54" text-anchor="middle" class="h-day">🦸 Perşembe</text>
+        <text x="277" y="74" text-anchor="middle" class="h-sm">yıldızlar (parçalar)</text>
+        <text x="277" y="90" text-anchor="middle" class="h-sm">yetenekler</text>
+        <text x="277" y="106" text-anchor="middle" class="h-sm">askere alma</text>
+        <text x="277" y="124" text-anchor="middle" class="h-x2">×2 · 21:00 – 05:00</text>
+        <rect x="220" y="182" width="114" height="62" rx="12" class="h-unk"/>
+        <text x="277" y="206" text-anchor="middle" class="h-day2">❔ Kontrol edilecek</text>
+        <text x="277" y="226" text-anchor="middle" class="h-sm">Perşembe EXP?</text>
+        <rect x="220" y="300" width="114" height="92" rx="12" class="h-fri"/>
+        <text x="277" y="324" text-anchor="middle" class="h-day">🛡️ Cuma</text>
+        <text x="277" y="344" text-anchor="middle" class="h-sm">ekipman</text>
+        <text x="277" y="360" text-anchor="middle" class="h-sm">terfi</text>
+        <text x="277" y="380" text-anchor="middle" class="h-x2">×2 · 21:00 – 05:00</text>
+        <path d="M168 57C190 57 200 60 216 64" class="h-arr a-thu" marker-end="url(#ah)"/>
+        <path d="M176 262C200 250 196 120 216 100" class="h-arr a-thu" marker-end="url(#ah)"/>
+        <path d="M190 204C200 206 204 210 216 212" class="h-arr a-unk" marker-end="url(#ah)"/>
+        <path d="M194 333C204 336 208 340 216 342" class="h-arr a-fri" marker-end="url(#ah)"/>
+      </svg>
+      </figure>
+      <p class="src">Askere alma: perşembe de. Askerler: cuma. Cumartesi: iyileştirme dahil tüm hızlandırıcılar sayılır. “×2”: Race to Ace 21:00 – 05:00 arası aynı temadadır (Paris saati, kış).</p>
+      <table class="tbl">
+        <tr><th>🦸 Perşembe<br>(Kahramanlar)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Askere alma</b>: askere alma biletleri (her biri 1.500 puan).</li>
+          <li><b>Yıldızlar</b>: kahraman parçaları (UR 10.000, SSR 3.500, SR 1.000), bu gün için saklanan evrensel UR parçaları dahil.</li>
+          <li><b>Yetenekler</b>: Yetenek Madalyaları.</li>
+        </ul></td></tr>
+        <tr><th>🛡️ Cuma<br>(Askerler)</th><td><ul style="margin:0;padding-left:18px">
+          <li><b>Ekipman</b>: pik demir (75 puan) ve cevherle (45 puan) terfi. Bu malzemeler sadece cuma günü puan kazandırır.</li>
+          <li>Asker eğitme ve yükseltme.</li>
+        </ul></td></tr>
+      </table>
+      <ul>
+        <li><b>Perşembe = kahramanın kendisi</b> (kim olduğu, yıldızları, yetenekleri). <b>Cuma = giydikleri</b> (ekipmanı) ve askerleri.</li>
+        <li>İki günde de tercihen 21:00 ile 05:00 arasında harca: Race to Ace de sayılır.</li>
+        <li>Cuma dışında bir günde yapılan Kılıç terfisi yaklaşık 470.000 puanı boşa harcar.</li>
+        <li>Oyunda kontrol edilecek: kahraman EXP'si perşembe günü de puan kazandırıyor mu (EXP sandıkları çok az puan verir).</li>
+      </ul>
+    </details>
+
+    <div class="grp" id="g-vs-guerre">
+    <details>
+      <summary>🛡️ Cuma akşamı: kalkan şart</summary>
+        <ul>
+          <li>Cumartesi "Öldürme" günüdür: kalkansız birliklerin düşmana puan verir. Kalkanını <b>cuma akşamı, saat 01:00'den önce</b> (Paris saati) aç.</li>
+          <li>Hafta boyunca ittifak mağazasından bir tane almaya yetecek kadar ittifak puanı biriktir.</li>
+          <li>Birliklerini başka yerde de koruyabilirsin: kalkanlı bir oyuncuya ya da bir ittifak şehrine takviye göndererek. Dikkat: kalen sıfırlanırsa birliklerin eve döner.</li>
+          <li>Toplayıcılarını geri çağır: o gün toplama birlikleri kolay hedeftir.</li>
+          <li>Saldırmak ya da keşif yapmak kalkanını düşürür: sadece R4'ler ve R5 ile planlandığında saldır.</li>
+        </ul>
+    </details>
+    </div>
+
+    <div class="card key cta"><h3>🏆 Peki sıralama?</h3><p>İttifakta katılım, güç ve sandık paylaşımı: <button type="button" class="tab" id="go-rank2">sıralamaya bak →</button></p></div>
+  </section>
+
+  <section class="page" id="page-astuces" hidden>
+    <h2>💡 Top Lords ipuçları</h2>
+    <p class="lead">İttifakta ve rehberlerde en sık geçen tavsiyeler, temaya göre sıralı: bir temaya gitmek için ona, açmak için bir başlığa dokun. İttifak sıralaması sonraki sekmelerde.</p>
+
+    <div class="gnav"><button type="button" class="tab" data-g="g-ressources">🌾 Kaynaklar</button><button type="button" class="tab" data-g="g-progression">📈 İlerleme</button><button type="button" class="tab" data-g="g-attaque">⚔️ Saldırı</button><button type="button" class="tab" data-g="g-guerre">🛡️ Savaş</button></div>
+
+    <div class="card key">
+      <h3>⭐ 5 alışkanlık</h3>
+      <ol>
+        <li><b>Önce kale</b>: bir sonraki seviyenin neyi gerektirdiğine bak ve sadece onu inşa et.</li>
+        <li><b>Boş kuyruk yok</b>: inşaat, araştırma ve eğitim sürekli çalışsın. Uzun inşaatları uyumadan önce başlat.</li>
+        <li><b>Her eşyanın bir günü var</b>: biletleri, parçaları ve hızlandırıcıları doğru İttifak Düellosu gününe sakla.</li>
+        <li><b>Kuşatmalara katıl, yardım et ve bağış yap</b>: ittifakı kazandıran ve sandıkların nasıl paylaşılacağına karar veren budur.</li>
+        <li><b>Krallık paktına uy</b>: korunan ittifaklara saldırmayız (Kurallar sekmesine bak).</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>💜 LoVS ruhu</h3>
+      <ul>
+        <li>Bir şampiyonlar takımı olmaya çalışmıyoruz, oynaması keyifli bir ittifak olmaya çalışıyoruz: <b>iyi bir atmosfer, birlikte ilerlemek, herkesin kendi seviyesinde gelişmesi</b>.</li>
+        <li>Bize katılmak için oyunu iyi bilmen gerekmez: birbirimizden öğreniyoruz, paylaşmanın bir parçası bu.</li>
+        <li>Mümkün olduğunda oylama yaparız, böylece herkes istediği gibi katılabilir.</li>
+        <li>Ödüller her üyenin katılımına göre adil paylaşılır, böylece herkes ilerler.</li>
+      </ul>
+    </div>
+
+
+    <div class="grp" id="g-ressources">
+    <h3 class="grp-h">🌾 Kaynaklar</h3>
+    <p class="lead">Topla, stokunu koru, akıllıca harca.</p>
+    <details open>
+      <summary>📣 İttifak tavsiyeleri</summary>
+      <ul>
+        <li><b>Vagonlar</b>: her gün 4 vagon gönder ve 4 vagon yağmala.
+          <ul>
+            <li>Gönderme: 5 yenileme bir UR vagonu garanti eder. Tercihen birer birer, en iyi takımınla korunarak gönder ve eskort takımını güncel tut.</li>
+            <li>Eskort: vagon başına en fazla 5 kahraman. Takım çıkışta kilitlenir, o yüzden göndermeden önce seç. Eskort savaşları asker kaybettirmez.</li>
+          </ul></li>
+        <li><b>Bağışlar</b>: ittifaka bağış yapmak sana ittifak mağazasında harcayacağın puanlar da kazandırır. Her gün bağış yap.
+          <ul>
+            <li>İstisna: bazı ittifak etkinliklerini başlatmak için bağış sayısı sınırlıdır. Bunlar da mağaza puanı verir: böyle bir etkinlik duyurulduğunda hızlı bağış yap. Günlük bağışlar bu şekilde sınırlı değildir.</li>
+          </ul></li>
+        <li><b>Arena</b>: günde 3 beğeni = 90 bedava mücevher.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🌾 Kaynaklar, toplama ve güvenlik</summary>
+      <ul>
+        <li>Birliklerin boşa çıkar çıkmaz toplamaya gönder. Kaynaklar stokuna ancak <b>birlik döndüğünde</b> girer.</li>
+        <li><b>Göndermeden önce kareye bak</b>: korunan bir ittifaktan bir oyuncu zaten oradaysa başka bir kare seç.</li>
+        <li>Dayanıklılığını pazartesiye sakla: o gün her puan düello için de sayılır.</li>
+        <li><b>İttifak kampına yakın dur</b> ("İttifak Taşınma" eşyası, Özel sekmesi): bir arada olunca daha hızlı savunur ve yardımlaşırız.</li>
+        <li>Pakt seni herkese karşı korumaz: uzun bir yokluktan önce, özellikle cumartesi, <b>kalkan</b> aç ve toplayıcılarını geri çağır.</li>
+        <li>Çantandakiler yağmalanamaz: "Çanta: neyi açmalı, neyi kapalı tutmalı" bölümüne bak.</li>
+        <li><b>Yağma</b>: odun, yiyecek ve altınının bir kısmı korunur ve alınamaz. Bir saldırgan yürüyüş yükünden fazlasını taşıyamaz ve aynı hedefi bir günde birkaç kez yağmaladıkça daha az kazanır.</li>
+        <li>En iyi koruma <b>harcamaktır</b>: kalede büyük stok tutmak yerine kaynaklarını yükseltmelere harca.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🎒 Çanta: neyi açmalı, neyi kapalı tutmalı</summary>
+      <p>Bir saldırgan sadece kalendeki odun, yiyecek ve altını yağmalar. Çantada kalan güvendedir.</p>
+      <table class="tbl">
+        <tr><th>✅ Aç</th><td><b>Mücevher (yakut) ve dayanıklılık eşyaları</b>: mücevherler ve dayanıklılık yağmalanamaz, güvenle açabilirsin.</td></tr>
+        <tr><th>✅ Aç</th><td><b>Ödül sandıkları</b> (etkinlikler, görevler, ittifak, Race to Ace): düzenli aç. Çantada güvende kalan eşyalar verirler (kaynak sandıkları, hızlandırıcılar, parçalar).</td></tr>
+        <tr><th>🔒 Kapalı tut</th><td><b>Kaynak sandıkları</b> (odun, yiyecek, altın) ve <b>evrensel sandıklar</b> (istediğin kaynak): açıldığında içerikleri kaleye gider ve yağmalanabilir.</td></tr>
+      </table>
+      <ul>
+        <li>Karıştırma: <b>ödül</b> sandığı açılır, <b>kaynak</b> sandığı kapalı kalır.</li>
+        <li>Kaynak sandıklarını son anda aç, ve sadece inşaatı ya da araştırmayı başlatmak için eksik olan kadarını.</li>
+        <li>Bir dayanıklılık eşyasını açmak onu hemen harcamaya zorlamaz: harcamak en çok düello pazartesisinde kazandırır.</li>
+        <li>Evrensel sandıkları, zamanı gelince seni tıkayan kaynak için sakla.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>💎 Mücevherler, VIP ve mağazalar</summary>
+      <ul>
+        <li>Mücevherleri rastgele bir inşaatı bitirmek yerine kalıcı kazanımlara sakla. <b>VIP seviyeni yükseltmek</b> (kalıcı inşaat ve araştırma hızı) sonucu rastgele biletlerden iyidir.</li>
+        <li><b>VIP mağazası</b> (mücevher, pazartesi yenilenir): 12 mücevherlik kaynak sandıkları ve dayanıklılık, takıldığında iyi fırsatlardır. İndirimlere bak.</li>
+        <li><b>İttifak mağazası</b> (bağış puanları): EXP sandıkları, Yetenek Madalyaları, kalkanlar ve hızlandırıcılar.</li>
+        <li><b>Onur mağazası</b> (ayın 1'inde yenilenir): evrensel UR parçaları.</li>
+        <li><b>Askere alma</b>: askere alma ekranındaki kademe sayacına bak ve askere almanı perşembe günü yap.</li>
+        <li>Harcamadan önce üç soru: kalıcı bir tıkanıklığı çözüyor mu? ücretsiz bir seçenek var mı? bu harcamayı ödüllendiren bir etkinlik var mı?</li>
+        <li>Kullanılmayan Krallık Fuarı paraları (Shimmer Coins) bir sonraki fuara aktarılır.</li>
+        <li>Her mücevher paketi boyutunun ilk satın alımı iki kat verir.</li>
+        <li><b>"Bedava mücevher üreticileri" yoktur</b>: giriş bilgilerini isteyen bir site hesabını çalmak ister. Hesabını bağla ve oyuncu kimliğini not et.</li>
+      </ul>
+    </details>
+    </div>
+
+    <div class="grp" id="g-progression">
+    <h3 class="grp-h">📈 İlerleme</h3>
+    <p class="lead">Kale, kahramanlar, ekipman: israf etmeden hızlı ilerle.</p>
+    <details open>
+      <summary>📣 İttifak tavsiyeleri</summary>
+      <ul>
+        <li><b>Ekipman</b>: kullandığın her kahramanda önce rolüne ait parçaları azamiye çıkar, sonra diğerlerini.
+          <ul>
+            <li><b>Saldırganlar (arka sıra)</b>: kılıç ve eldiven.</li>
+            <li><b>İki tank (ön sıra)</b>: zırh (göğüslük) ve dizlik.</li>
+            <li><b>İlk takımında altın ekipman</b> hedefle. Parçalarından biri değiştirildiğinde eskisini bir sonraki takıma ver: diğer takımların da yol boyunca donanır.</li>
+            <li>10 seviyelik adımlarla yükselt. Bonuslar sadece altın ve mor parçalarda vardır.</li>
+          </ul></li>
+        <li><b>Gözetleme kulesi</b>: kahramanların her zaferle seviye kazanır. Deneyim kazandırmak için zayıf kahramanlarınla başla, takıldığında güçlü kahramanlarını yavaş yavaş ekle.
+          <ul>
+            <li><b>Hâlâ takıldın mı?</b> İlk takımının ekipmanını ödünç ver: çıkar, seviye atlatmak istediğin 2. ya da 3. takıma giydir ve kuleyi onunla tırman. Ekipman bonusları kulede sayılır: zayıf kahramanların katları geçer ve seviye kazanır. Sonra ilk takımını yeniden donatmayı unutma.</li>
+          </ul></li>
+        <li><b>İşçi kulübeleri</b>: sadece hızı artırmazlar, savaş gücü de eklerler.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🏰 Kale, kuyruklar ve hızlandırıcılar</summary>
+      <ul>
+        <li>Her yükseltmeyi bir sonraki kale seviyesine doğru bir adım olarak gör. Gerekmeyen binalardan kaçın.</li>
+        <li>Oynarken kısa inşaatlar, işten önce ya da gece uzun inşaatlar.</li>
+        <li><b>Hızlandırıcı kullanmadan önce ittifak yardımı iste</b>: yardım süreyi bedavaya azaltır.</li>
+        <li>Bir hız bonusu sürenin bir yüzdesini silmez: gerçek süre = temel süre ÷ (1 + bonus). +%100 ile 10 saatlik bir inşaat 5 saat sürer.</li>
+        <li>Kaynak yokluğundan duran bir kuyruk hız değil kaynak sorunudur: toplayıcı gönder.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>⚖️ Güç dengesi, Kale 15 → 30</summary>
+      <p>Her Kale seviyesinde oyun gücünün nereden gelmesi gerektiğini 'önerir' — geride kaldığın alanı bulmak için kullanışlı. 'Diğerleri' = yıldızlar, yetenekler, ekipman ve Grifon.</p>
+      <table class="tbl">
+        <tr><th>Kale</th><th>Güç (M)</th><th>Binalar</th><th>Kahramanlar (sv)</th><th>Askerler</th><th>Diğerleri</th></tr>
+        <tr><td>15</td><td>4,0</td><td>12,5 %</td><td>32,4 %</td><td>34,9 %</td><td>17 %</td></tr>
+        <tr><td>18</td><td>7,9</td><td>10,5 %</td><td>28,4 %</td><td>46,2 %</td><td>12 %</td></tr>
+        <tr><td>20</td><td>11,4</td><td>9,6 %</td><td>27,5 %</td><td>50,6 %</td><td>10 %</td></tr>
+        <tr><td>25</td><td>38,3</td><td>5,1 %</td><td>28,5 %</td><td>49,0 %</td><td>15 %</td></tr>
+        <tr><td>30</td><td>94,6</td><td>5,2 %</td><td>26,4 %</td><td>31,7 %</td><td>34 %</td></tr>
+      </table>
+      <p>Akılda tut: <b>askerler</b> baskındır (≈ %35 sonra %50), <b>binalar</b> giderek daha az önemlidir (%12 sonra %5, esas olarak sınırları açmak için), <b>kahraman seviyesi</b> sabit kalır (≈ %30), ve sonlarda farkı yaratan <b>yıldızlar, yetenekler ve ekipmandır</b>.</p>
+    </details>
+    <details>
+      <summary>🦸 Kahramanlar ve takımlar</summary>
+      <ul>
+        <li><b>Önce 5 kişilik bir takım</b>: ikinci bir takım kurmadan önce EXP, parça ve ekipmanı ona yoğunlaştır.</li>
+        <li><b>Hizip bonusu</b>: aynı hizipten 5 kahraman (Ayı, Aslan ya da Kartal) en yüksek bonusu verir (+%20), 4 + 1 +%15 verir. Lord her hizip için sayılır.</li>
+        <li>Önde iki tank, arkada saldırganlar. Sadece güç sayısına göre seçmek yerine yetenekleri oku.</li>
+        <li>Bazı SSR kahramanların daha sonra açılacak bir UR sürümü vardır: uzun vadeli yatırıma değerler.</li>
+        <li>EXP giderek pahalılaşır (70'ten sonra bir seviye 5 milyondan fazla tutar): oynamadığın kahramanlara dağıtma.</li>
+        <li>İkinci takım: onu başka bir hizip etrafında, birinciye uymayan kahramanlarla kur.</li>
+        <li><b>Evrensel UR parçalarını</b> son takımın netleşene kadar sakla ve bir perşembe günü kullan.</li>
+        <li>Özellik açılır açılmaz (kale 16) ayrı dizilimler kaydet (boss, saldırı, garnizon).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🔨 Demirhane: önce hangi altın parça üretilmeli</summary>
+      <p>Altın (UR) bir parça pahalıdır: çoğu zaman bir seferde sadece bir tane üretirsin. İşte en çok kazandıran sıra.</p>
+      <ol>
+        <li>Takımındaki her saldırgan (arka sıradaki kahramanlar) için <b>Kralın Kılıcı</b>.</li>
+        <li>Aynı saldırganlar için <b>Kralın Bileklikleri</b>, en çok hasar verenden başlayarak.</li>
+        <li>Tankların için <b>Kralın Zırhı</b>.</li>
+        <li>En son <b>Kralın Dizlikleri</b>.</li>
+      </ol>
+      <p><b>Her altın parçanın 0. seviyede verdikleri</b> (demirhanede gösterilen değerler):</p>
+      <table class="tbl">
+        <tr><th>⚔️ Kılıç</th><td>+1.134 SALDIRI, +151 SAVUNMA, %5 kritik, +%1,5 SALDIRI</td></tr>
+        <tr><th>🧤 Bileklikler</th><td>+756 SALDIRI, +15.880 CAN, +%1,5 SALDIRI, %0,5 direnç</td></tr>
+        <tr><th>🛡️ Zırh</th><td>+39.702 CAN, +113 SAVUNMA, +%5 CAN, %0,5 direnç</td></tr>
+        <tr><th>🥾 Dizlikler</th><td>+23.821 CAN, +189 SAVUNMA, +%5 SAVUNMA, %0,5 direnç</td></tr>
+      </table>
+      <p><b>Neden önce saldırı</b> (yuvarlak sayılarla örnek):</p>
+      <ul>
+        <li>Tipik bir savaşta arka sıradaki üç kahraman hasarın yaklaşık <b>%90'ını</b> verir. İki tank %10 verir.</li>
+        <li>16.000 SALDIRI'lı bir saldırganda mor yerine altın kılıç yaklaşık 1.000 SALDIRI (+%6) ekler, artı kritik.</li>
+        <li>Altın bileklikler yaklaşık 800 SALDIRI (+%5) ve 12.000 CAN ekler.</li>
+        <li>Altın zırh 600.000 CAN'ı olan bir tanka yaklaşık 55.000 CAN ekler (+%9). Ama iyileştirmeyle bir takım gösterilen CAN'ından çok daha fazlasını emer: bu kazanç savaşta saldırı kazancından daha az ağır basar.</li>
+      </ul>
+      <ul>
+        <li><b>Kendi savaşlarında kontrol et</b>: savaş raporu → Savaş İstatistikleri → Verilen hasar. Önce çubuğu en uzun olan kahramanı donat.</li>
+        <li>Yeni bir altın parça yeniden <b>0. seviyeden</b> başlar: ilk bonusunu açmak için onu hemen 10. seviyeye çıkaracak kadar malzeme sakla.</li>
+        <li>Mor parçalardaki bonuslar sadece canavarlara karşı çalışır. Altın parçalardakiler her savaşta çalışır.</li>
+        <li><b>Artık kullanmadıklarını geri dönüştür</b>: bir ekipman parçasını sökmek <b>demir cevheri</b> verir, bu da altın bir parça üretmek için gereken <b>pik demirin</b> bir kısmının yerine geçer. İşe yaramayan yeşil ve mavi parçaları sök, ilk takımın için bir sonraki altın parçaya yaklaştıracaksa morları bile.</li>
+        <li>Düşük seviyeli ekipmanı ya da oynamadığın kahramanların teçhizatını yükseltme: malzemelerini ilk takım için sakla.</li>
+      </ul>
+      <p class="src">Analiz 11 Kasım 2026'da demirhane rakamlarından ve bir savaş raporundan yapıldı. Örnekteki yüzdeler tek bir savaştan geliyor: kendi raporlarınla karşılaştır.</p>
+    </details>
+    <details>
+      <summary>✅ Günlük rutin (10 dakika)</summary>
+      <ul>
+        <li>Görevleri, postayı, ücretsiz mağaza hediyesini (Günlük Özel) ve ittifak sandıklarını topla.</li>
+        <li>Çantandaki ödül sandıklarını aç (kaynak sandıklarını değil).</li>
+        <li>İnşaatı, araştırmayı ve eğitimi yeniden başlat.</li>
+        <li>"Yardım"a dokun ve ittifak teknolojisine bağış yap.</li>
+        <li>Ödülleri başlat (salı ve cumaya saklanan UR olanlar hariç) ve toplayıcı gönder.</li>
+        <li>Dayanıklılığı toplanmalara ve canavarlara harca (tercihen pazartesi).</li>
+        <li>Geçerli Race to Ace diliminin sandıklarını al.</li>
+        <li>5 ücretsiz turnuva savaşını ve pas görevlerini yap (kahraman, araştırma, eğitim, grifon).</li>
+        <li>Şehir lordları ve şövalyeleri: fermanı yenileyin.</li>
+      </ul>
+    </details>
+    </div>
+
+    <div class="grp" id="g-attaque">
+    <h3 class="grp-h">⚔️ Saldırı</h3>
+    <p class="lead">Savunmayı oku, toplanmaları zamanla, birliklerini kaybetmeden iyileştir.</p>
+    <details open>
+      <summary>📣 Saldırılar nasıl organize ediliyor</summary>
+      <ul>
+        <li>R4'ler ve R5 ellerinden geleni yapıyor, ama saldırılar olduğunda her zaman müsait değiller. Saldırıları en çok kişinin olabileceği zamana planlıyoruz, bu da her zaman kolay değil.</li>
+        <li>Her gün haberdar olmak için <b>telefonunda oyunun bildirimlerini aç</b> ve gelebiliyorsan gel. Gelemiyorsan dert etme: stratejiyi yeniden düşünürüz.</li>
+        <li>Oyunu iyi biliyor ve vaktin mi var? Stratejiyi hazırlamaya ve tartışmaya yardım edecek oyuncular arıyoruz: sohbette söyle.</li>
+      </ul>
+    </details>
+    <details open>
+      <summary>⚔️ Toplanmalar ve yağma</summary>
+      <ul>
+        <li><b>Savunulan bir kaleye karşı</b>: başlatmadan önce oyuncuları ve yürüyüşleri hazırla. Dolu bir toplanma hemen yola çıkar; değilse sayacının bitmesini bekler. Hemen öncesinde keşif yapma: hedef uyarılabilir.</li>
+        <li>Dalgaları peş peşe gönder: güçlü bir ilk toplanma garnizonu yıpratır, sonrakiler düşman takviye getirmeye vakit bulmadan hemen yola çıkar. Hiçbir şey garanti değil: savaş raporlarını oku ve uyum sağla.</li>
+        <li>İmparatorluk Celladı'na karşı toplanmalar az dayanıklılıkla çok yiyecek verir: katıl.</li>
+        <li><b>Vagon yağması</b>: SSR ya da UR vagonları hedefle, tercihen UR kahraman parçası içerenleri. 4 yağmaya ulaşana kadar istediğin kadar deneme hakkın var.</li>
+        <li>Saldırmak ya da keşif yapmak kalkanını düşürür: sadece R4'ler ve R5 ile planlandığında saldır, ve asla pakt tarafından korunan bir ittifaka (Kurallar sekmesi).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🎯 Bir şehre saldırmak: önce savunmayı oku</summary>
+      <ul>
+        <li><b>Bu bir ittifak projesidir</b>: kimse bir şehre tek başına saldırmaz. Hedef ve saat ittifak tarafından belirlenir ve sohbette duyurulur; planlıysa çok önceden, bir saldırıya karşılık vermemiz gerekiyorsa hemen.</li>
+        <li><b>Hızlı tepki ver</b>: bir saldırı son dakikada başlatılabilir. Bir şehri kaybedebiliriz de, o zaman şehir kalkan altına girer: kaynak ve ilerleme kaynaklarımızı korumak için başkalarını alırız.</li>
+        <li><b>Şehir boş mu?</b> Kimse savunmuyorsa elindeki her şeyle, tek başına, tam güç saldır.</li>
+        <li><b>Değilse, saldırı başladıktan sonra keşif gönder</b>: kaç birliğin savunduğunu gösterir, ve savunma hızla büyüyebilir.</li>
+        <li><b>İlk takımının gücünü bil</b> ve savunmayla karşılaştır. Çok zayıf bir takım geçemez: birlik ve zaman kaybedersin.</li>
+        <li>Gerçek bir savunmaya karşı tek başına saldırmak yerine <b>toplanmalara katıl</b>. Açık gruplara bak: kalan süre, neredeyse dolu olup olmadıkları, nereden çıktıkları. Aynı oyuncular genelde başlatır.</li>
+        <li>Kaç takımın varsa ona göre toplanmalara 1 ya da 2 takım koy. Büyük bir grup savunmayı kırdıktan sonra geri kalanlar tek başına saldırabilir.</li>
+        <li>Savaş raporlarına göre hızla uyum sağla: savaş savaş, pratikle gelir.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>⏱️ Hep birlikte varmak</summary>
+      <ul>
+        <li>Birliklerini yürüttüğünde oyun yolculuk süresini gösterir. Onu hatırla, ve varışları tahmin etmek için yürüyüş hızlarına bak.</li>
+        <li><b>Geri sayımla</b> (savaş başlangıcı, toplanma): geri sayım yolculuk süren kadar kalınca yürüyüşünü başlat. Herkesle birlikte tam sıfırda varırsın, ve darbeler birlikte iner.</li>
+        <li>Zamanında hazır değilsen, yalnız varıp yenilmektense <b>bir dalgayı kaçırmak</b> daha iyidir: bir sonrakine hazırlan.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="pharma" aria-hidden="true">✚</span> İyileştirme: küçük dalgalarla</summary>
+      <ul>
+        <li><b>Sık ve az miktarda iyileştir.</b> Revirin doluysa yeni yaralılar giremez ve o askerler kaybolur.</li>
+        <li>Bir seferde <b>300 ile 500 asker</b> iyileştir ve ittifak yardımı iste: yardım dokunuşlarıyla küçük bir iyileştirme hızlandırıcı olmadan neredeyse anında biter. Askerlerin hemen hazır olur, ve sonraki iyileştirme dalgasını başlatırsın.</li>
+        <li>Boyutu iyileştirme bonuslarına (binalar, araştırma) göre ayarla: sadece yardımın bitirebileceği miktarı seç.</li>
+        <li>Her şeyi birden iyileştirmek çok kaynak ve zaman harcar, ve bu arada reviri tıkar.</li>
+        <li><b>Mümkün olduğunca çok birlik koru</b>: saldırı ve iyileştirmeyi sırayla yap, gereken zamanı ayır. Çılgınca bir saldırıda tüm ordunu kaybetmektense yavaşlamak daha iyidir.</li>
+      </ul>
+    </details>
+    </div>
+
+    <div class="grp" id="g-guerre">
+    <h3 class="grp-h">🛡️ Savaş</h3>
+    <p class="lead">Şehirler, kuşatmalar ve ittifak savunması.</p>
+    <details open>
+      <summary>🏙️ Şehirler ve kuşatmalar</summary>
+      <ul>
+        <li>R4'ler ve R5 bir şehre savaş ilan eder, birer birer. Saat sohbette duyurulur: çevrimiçi ol ve en iyi takımınla toplanmalara katıl.</li>
+        <li>Ele geçirilen bir şehir 24 saat korunur, sonra savunulması gerekir.</li>
+        <li><b>Bir şehir nasıl kazanılır</b>: ilan edilen savaş sırasında tüm üyelerin puanları toplanır. Savunan birliklere 100 hasar = 1 puan; şehirden silinen 1 dayanıklılık puanı = 5 puan. Dayanıklılık sıfıra inince şehir <b>son darbeyi vurana değil</b>, en çok puanı olan ittifaka geçer. Bu yüzden surlara vurmak çok kazandırır.</li>
+        <li>Şehir ittifakındır. <b>İttifak lideri lordu atar</b> (ve şövalyeleri): en çok saldıran olmak zorunda değil, ve unvan el değiştirebilir.</li>
+        <li>İlanlar sınırlıdır: günde 3 (sezonda 2), bir seferde bir hedef, ve ittifakın en az 20 üyesi olmalı. Bir şehrimiz olunca sadece komşu şehirleri hedefleyebiliriz.</li>
+        <li>Şehrin lordu ve şövalyeleri <b>fermanı her gün</b> yeniler: sunucu saatiyle gece yarısı (Paris'te 01:00) biter.</li>
+        <li>Oynadığın her kuşatma katılım puanına sayılır (kuşatma olan haftalarda %30'u), ve dolayısıyla şehir sandıklarının paylaşımına.</li>
+        <li>Cuma günü Başkent Kuşatması: ittifakın 6. seviye bir şehri olmalı ve bölgeye girmek için senin kale 12 olman gerekir.</li>
+        <li>İyileştirme ve eğitim hızlandırıcılarını kuşatma günlerine sakla.</li>
+      </ul>
+    </details>
+    </div>
+
+
+    <div class="card key cta"><h3>🆚 Peki VS?</h3><p>İttifak düellosu, silahlanma yarışı, haftalık plan: <button type="button" class="tab" id="go-vs">VS sekmesine bak →</button></p></div>
+
+    <div class="card key cta"><h3>🏆 Peki sıralama?</h3><p>İttifakta katılım, güç ve sandık paylaşımı: <button type="button" class="tab" id="go-rank">sıralamaya bak →</button></p></div>
+
+    <p class="src">Kaynaklar: 31 Ekim – 9 Kasım 2026 arası [LoVS] ittifak duyuruları, oyunda yapılan okumalar; <a href="https://www.toplordsintel.com/guides/alliance-duel" rel="noopener">Top Lords Intel</a>, <a href="https://www.packsify.com/blogs/top-lords-tips-tricks" rel="noopener">Packsify</a>, <a href="https://toplordswiki.com/guides/beginner-tips/" rel="noopener">toplordswiki</a>, <a href="https://tap-guides.com/2026/07/31/top-lords-beginner-guide/" rel="noopener">Tap Guides</a>, <a href="https://top-lords.wiki/alliance/city" rel="noopener">top-lords.wiki</a>, <a href="https://www.toplordsintel.com/guides/cities" rel="noopener">Top Lords Intel (şehirler)</a>, <a href="https://www.toplordsintel.com/guides/plunder" rel="noopener">Top Lords Intel (yağma ve vagonlar)</a>, <a href="https://www.ldshop.gg/ru/blog/top-lords/top-lords-gear-crafting-and-upgrading-guide.html" rel="noopener">LDShop (demirhane)</a>; ThoFy'nin ipucu defteri. Sayılar oyun güncellemeleriyle değişebilir. Son gözden geçirme: 2 Aralık 2026 (çift sayılan dilimler, kahraman sayfası, düello araştırması).</p>
+  </section>
+
+  <section class="page" id="page-optim" hidden>
+    <h2>⚡ Güç optimizasyonu</h2>
+    <p class="lead">Oyunun verilerine göre en çok güç kazanmak için emeğini nereye koymalı. Açmak için bir başlığa dokun.</p>
+    <div class="card key">
+      <h3>🧪 Beta sürümü</h3>
+      <p>Bu öneriler bir başlangıç noktasıdır, mutlak gerçek değil: her şey henüz optimize edilmedi ya da tamamen doğrulanmadı. Kendi durumuna göre uyarla.</p>
+    </div>
+    <details>
+      <summary>🎯 Gücün nereden geliyor</summary>
+      <p>Oyun bir dağılım önerir: en çok <b>askerler</b> ağır basar (≈ %50), sonra <b>kahraman seviyesi</b> (≈ %30), <b>binalar</b> az (≈ %5), geri kalanı <b>yıldızlar, yetenekler, ekipman ve Savaş Makinesi</b>nden gelir.</p>
+      <p>Yani öncelik: askeri (askerler + araştırma) ve kahramanlar. Binalar esas olarak sınırları açmaya yarar. Kale seviyesine göre dağılım İpuçları sekmesinde, İlerleme temasında.</p>
+    </details>
+    <details>
+      <summary>⚖️ Güç dengesi, Kale 15 → 30</summary>
+      <p>Oyunun her Kale seviyesinde önerdiği dağılım: gücün nereden gelmesi gerektiği. 'Diğerleri' = yıldızlar, yetenekler, ekipman ve Savaş Makinesi.</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>Kale</th><th class="num">Güç (M)</th><th class="num">Binalar</th><th class="num">Kahramanlar (sv)</th><th class="num">Askerler</th><th class="num">Diğerleri</th></tr>
+        <tr><td>15</td><td class="num">4,0</td><td class="num">12,5 %</td><td class="num">32,4 %</td><td class="num">34,9 %</td><td class="num">17,0 %</td></tr>
+        <tr><td>16</td><td class="num">5,0</td><td class="num">11,8 %</td><td class="num">30,1 %</td><td class="num">40,4 %</td><td class="num">14,6 %</td></tr>
+        <tr><td>17</td><td class="num">6,3</td><td class="num">11,1 %</td><td class="num">29,0 %</td><td class="num">43,0 %</td><td class="num">13,7 %</td></tr>
+        <tr><td>18</td><td class="num">7,9</td><td class="num">10,5 %</td><td class="num">28,4 %</td><td class="num">46,2 %</td><td class="num">12,0 %</td></tr>
+        <tr><td>19</td><td class="num">8,8</td><td class="num">10,6 %</td><td class="num">29,9 %</td><td class="num">44,9 %</td><td class="num">11,8 %</td></tr>
+        <tr><td>20</td><td class="num">11,4</td><td class="num">9,6 %</td><td class="num">27,5 %</td><td class="num">50,6 %</td><td class="num">9,8 %</td></tr>
+        <tr><td>21</td><td class="num">16,5</td><td class="num">7,7 %</td><td class="num">23,3 %</td><td class="num">53,5 %</td><td class="num">13,1 %</td></tr>
+        <tr><td>22</td><td class="num">19,4</td><td class="num">7,4 %</td><td class="num">25,6 %</td><td class="num">52,0 %</td><td class="num">12,8 %</td></tr>
+        <tr><td>23</td><td class="num">21,6</td><td class="num">7,3 %</td><td class="num">28,0 %</td><td class="num">49,4 %</td><td class="num">13,0 %</td></tr>
+        <tr><td>24</td><td class="num">26,0</td><td class="num">6,9 %</td><td class="num">28,8 %</td><td class="num">49,4 %</td><td class="num">12,8 %</td></tr>
+        <tr><td>25</td><td class="num">38,3</td><td class="num">5,1 %</td><td class="num">28,5 %</td><td class="num">49,0 %</td><td class="num">15,3 %</td></tr>
+        <tr><td>26</td><td class="num">40,5</td><td class="num">8,4 %</td><td class="num">31,2 %</td><td class="num">44,8 %</td><td class="num">13,5 %</td></tr>
+        <tr><td>27</td><td class="num">45,8</td><td class="num">6,3 %</td><td class="num">29,6 %</td><td class="num">48,2 %</td><td class="num">13,9 %</td></tr>
+        <tr><td>28</td><td class="num">62,8</td><td class="num">4,6 %</td><td class="num">27,6 %</td><td class="num">38,2 %</td><td class="num">27,3 %</td></tr>
+        <tr><td>29</td><td class="num">62,5</td><td class="num">5,0 %</td><td class="num">29,0 %</td><td class="num">41,6 %</td><td class="num">22,3 %</td></tr>
+        <tr><td>30</td><td class="num">94,6</td><td class="num">5,2 %</td><td class="num">26,4 %</td><td class="num">31,7 %</td><td class="num">33,9 %</td></tr>
+      </table></div>
+      <p class="subh">Görsel dağılım (Kale 15 · 20 · 25 · 30)</p>
+      <div class="srow"><span class="lv">15</span><span class="sbar"><i style="width:12.5%;background:var(--gold-2)"></i><i style="width:32.4%;background:var(--accent)"></i><i style="width:34.9%;background:var(--bronze)"></i><i style="width:17.0%;background:var(--silver)"></i></span></div>
+      <div class="srow"><span class="lv">20</span><span class="sbar"><i style="width:9.6%;background:var(--gold-2)"></i><i style="width:27.5%;background:var(--accent)"></i><i style="width:50.6%;background:var(--bronze)"></i><i style="width:9.8%;background:var(--silver)"></i></span></div>
+      <div class="srow"><span class="lv">25</span><span class="sbar"><i style="width:5.1%;background:var(--gold-2)"></i><i style="width:28.5%;background:var(--accent)"></i><i style="width:49.0%;background:var(--bronze)"></i><i style="width:15.3%;background:var(--silver)"></i></span></div>
+      <div class="srow"><span class="lv">30</span><span class="sbar"><i style="width:5.2%;background:var(--gold-2)"></i><i style="width:26.4%;background:var(--accent)"></i><i style="width:31.7%;background:var(--bronze)"></i><i style="width:33.9%;background:var(--silver)"></i></span></div>
+      <div class="leg"><span><i style="background:var(--gold-2)"></i>Binalar</span><span><i style="background:var(--accent)"></i>Kahramanlar (sv)</span><span><i style="background:var(--bronze)"></i>Askerler</span><span><i style="background:var(--silver)"></i>Diğerleri</span></div>
+      <p>Akılda tut: <b>askerler</b> baskındır (≈ %35 sonra %50), <b>binalar</b> giderek daha az önemlidir (%12 sonra %5, esas olarak sınırları açmak için), <b>kahraman seviyesi</b> sabit kalır (≈ %30), ve sonlarda farkı yaratan <b>yıldızlar, yetenekler ve ekipmandır</b>.</p>
+    </details>
+    <details>
+      <summary>🔬 Araştırma: hangi sırayla</summary>
+      <p>Araştırma en büyük güç kaldıracındır, ama hepsi aynı değerde değil:</p>
+      <ul>
+        <li><b>Ekonomi</b>: sona yakınsan bitir, ama savaşta en az işe yarayan budur (sadece üretim).</li>
+        <li><b>Asker</b>: en iyi değer — verimli ve doğrudan birliklerini güçlendirir. Önce bunu ilerlet.</li>
+        <li><b>Kraliyet Muhafızı</b>: Asker'in gelişmiş devamı (aynı bonuslar, daha yüksek kademeler). Hemen arkasından devam et.</li>
+        <li><b>Takımlar</b> (sahaya sürülen kahraman takımlarını güçlendirir) ve <b>Kahramanlar</b>: büyük güç rezervleri, bunları sonra aç.</li>
+      </ul>
+      <p>İki araştırma kuyruğunu da her zaman meşgul tut.</p>
+    </details>
+    <details>
+      <summary>🔬 Araştırma: en büyük güç rezervin</summary>
+      <p>Her araştırma ağacının toplam gücü (tamamlandığında). Açık ara en büyük rezervin, tüm binaların toplamından çok daha fazla.</p>
+      <div class="obar"><span class="lab">Gelişmiş Dizilim</span><span class="trk"><i class="w100 cap" style="width:100%"></i></span><span class="val">8,3 M</span></div>
+      <div class="obar"><span class="lab">Kraliyet Muhafızı</span><span class="trk"><i class="w100" style="width:100%"></i></span><span class="val">4,4 M</span></div>
+      <div class="obar"><span class="lab">Kahramanlar</span><span class="trk"><i class="w100" style="width:100%"></i></span><span class="val">4,3 M</span></div>
+      <div class="obar"><span class="lab">Takımlar</span><span class="trk"><i class="w70" style="width:70%"></i></span><span class="val">3,0 M</span></div>
+      <div class="obar"><span class="lab">Askerler</span><span class="trk"><i class="w16" style="width:16%"></i></span><span class="val">0,70 M</span></div>
+      <div class="obar"><span class="lab">İttifak Düellosu</span><span class="trk"><i class="w6" style="width:6%"></i></span><span class="val">0,27 M</span></div>
+      <div class="obar"><span class="lab">Ekonomi</span><span class="trk"><i class="w6" style="width:6%"></i></span><span class="val">0,26 M</span></div>
+      <div class="obar"><span class="lab">Ticaret Arabaları</span><span class="trk"><i class="w4" style="width:4%"></i></span><span class="val">0,16 M</span></div>
+      <p class="subh">Çizgili çubuk = ölçek dışı (Gelişmiş Dizilim bir sonraki ağacın neredeyse iki katı).</p>
+    </details>
+    <details>
+      <summary>🏰 Binalar: önce Kale</summary>
+      <ul>
+        <li>Önce <b>bir sonraki Kale seviyesinin</b> gerektirdiğini yükselt. Bir bina Kale'nin seviyesini geçemez.</li>
+        <li>Kale esas olarak <b>kahraman seviye sınırını</b> yükseltir (Kale 25'te sv 125, 26'da 130…). Asıl değeri budur, kendi puanlarından fazla.</li>
+        <li>Üretim için çiftlik/kereste fabrikalarına acele etme: geri dönüşleri çok yavaştır. Onları yavaş yavaş yükselt, ideal olarak aynı anda puan kazanmak için bir <b>salı</b> günü (VS inşaat günü).</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🦸 Kahramanlar ve dizilim</summary>
+      <ul>
+        <li><b>Aynı hizip = büyük bonus</b>: aynı hizipten 5 kahraman +%20 CAN, SALDIRI ve SAVUNMA verir. Lord her hizbe uyum sağlar.</li>
+        <li><b>Karşı üçgen</b>: Kabile Lejyon'u yener, Lejyon Korucu'yu yener, Korucu Kabile'yi yener (alınan hasar −%20).</li>
+        <li><b>Roller</b>: önde 2 tank, en iyi DPS'in arka ortada (en son hedef alınır, böylece hayatta kalır ve daha uzun vurur), destek arkada.</li>
+        <li><b>Yatırım sırası</b> (savaşları kazandıran): yıldızlar, sonra ana vurucunun ekipmanı, sonra yetenekler, sonra seviye. Seviyeler ucuzdur; yıldızları ve ekipmanı 1. takımına yoğunlaştır.</li>
+      </ul>
+      <p class="subh">İdeal dizilim (5 yer)</p>
+      <div class="form">
+        <div class="foe">▲ düşman — ön sıra darbeleri alır</div>
+        <div class="fline front">
+          <div class="fcell tank"><span class="fp">1</span><span class="fi">🛡️</span><span class="fr">Tank</span></div>
+          <div class="fcell tank"><span class="fp">2</span><span class="fi">🛡️</span><span class="fr">Tank</span></div>
+        </div>
+        <div class="fline back">
+          <div class="fcell dps"><span class="fp">3</span><span class="fi">⚔️</span><span class="fr">DPS</span></div>
+          <div class="fcell dps"><span class="fp">4</span><span class="fi">⚔️</span><span class="fr">Ana DPS</span></div>
+          <div class="fcell sup"><span class="fp">5</span><span class="fi">✚</span><span class="fr">Destek</span></div>
+        </div>
+        <div class="fban"><span class="ft">🐻 5'i de aynı hizipten → +%20 CAN / SALDIRI / SAVUNMA</span><span class="fe">Kabile örneği. Lord her hizbe uyum sağlar.</span></div>
+      </div>
+    </details>
+    <details>
+      <summary>💡 Bilmekte fayda var</summary>
+      <ul>
+        <li>Asker araştırması sadece <b>birliklerinin savaştığı</b> yerde işe yarar (saldırılar, savunma, toplanmalar, savaş etkinlikleri). Fire Breakthrough gibi eşit şartlı modlarda yükseltmelerin sayılmaz: saf beceri.</li>
+        <li><b>Savaş Makinesi / Grifon</b> savaş gücünün büyük bir parçasıdır: düzenli olarak seviyesini yükseltmeyi unutma.</li>
+      </ul>
+    </details>
+    <p class="src">Temel: oyun tablolarından çıkarılan veriler ve önerilen dağılım tablosu (rec_power), Top Lords Intel çalışma kitabı. Beta sürümü, hâlâ geliştirilecek.</p>
+  </section>
+
+  <section class="page" id="page-mine" hidden>
+    <h2>⛏️ Altın Madeni: yeni başlayan rehberi</h2>
+    <p class="lead">İki ittifak 11 binayı elde tutmak için ayrı bir haritada savaşır. Tuttuğun her bina her saniye puan kazandırır, ve sonunda en çok puanı olan ittifak kazanır. İnsan öldürerek kazanmazsın: tutarak, ve uzun süre tutarak kazanırsın.</p>
+
+    <div class="card key">
+      <h3>🥇 İlk 5 hamlen</h3>
+      <ol>
+        <li><b>Kaydol.</b> İttifak başına sadece 20 yer var. Bir R4 ya da R5 Altın Madeni'ni duyurduğunda hemen evet de — ve sadece baştan sona gerçekten orada olacaksan.</li>
+        <li><b>Binanı not et.</b> Liderin sana koordinatlarıyla birlikte alınacak bir bina verir. Bir yere yaz: iki dakika sonra lazım olacak.</li>
+        <li><b>Yanına ışınlan.</b> Savaş başlar başlamaz özel bir haritaya inersin. Başka bir şey yapmadan önce binana yaklaş.</li>
+        <li><b>En iyi takımınla ona saldır.</b> İlk kahraman takımın, en güçlüsü. "Ne olur ne olmaz" diye hiçbir şeyi geri tutma.</li>
+        <li><b>İçinde kal.</b> Boş bir bina tek bir saldırıyla kaybedilir. Biri sana yer değiştir diyene kadar yerinde kal ve her saniye puan kazan.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>🗺️ 11 binanın haritası</h3>
+      <p>Ölçekli harita: her bina gerçek yerinde. Kuzey yukarıda, doğu sağda. Dıştaki sekiz bina Altın Madeni'nin etrafında bir halka oluşturur, ve üç bina ortada sıralanır. İki gölgeli şerit korunan başlangıç bölgeleridir, biri batıda biri doğuda: ittifakın bunlardan birinde başlar.</p>
+      <svg viewBox="0 0 348 348" width="100%" style="max-width:440px;display:block;margin:12px auto;font-family:inherit" role="img" aria-label="Carte a l'echelle des 11 batiments de la mine d'or et des deux zones de depart">
+        <defs>
+          <symbol id="ico-mine" viewBox="0 0 24 24" fill="#fff"><path d="M3.5 15.5h7l1 4h-9zM13.5 15.5h7l1 4h-9zM8.5 10h7l1 4h-9z"/></symbol>
+          <symbol id="ico-smelt" viewBox="0 0 24 24" fill="#fff"><path d="M12 3c3.2 4.2 5 6.3 5 9.2a5 5 0 01-10 0c0-2 .9-3.2 2-4.2 0 2 1 3 2 3 0-3.2-1.2-5 1-8z"/></symbol>
+          <symbol id="ico-med" viewBox="0 0 24 24" fill="#fff"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></symbol>
+          <symbol id="ico-intel" viewBox="0 0 24 24" fill="#fff"><path d="M12 5.5c5.2 0 8.5 6.5 8.5 6.5s-3.3 6.5-8.5 6.5S3.5 12 3.5 12 6.8 5.5 12 5.5z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="2.6"/></symbol>
+          <symbol id="ico-hammer" viewBox="0 0 24 24" fill="#fff"><path d="M5 4.5L17.5 19M19 4.5L6.5 19" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol>
+          <symbol id="ico-tower" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.2L19 9H5zM7 9h10v11H7zM4.5 20h15v1.6h-15z"/></symbol>
+          <symbol id="ico-book" viewBox="0 0 24 24" fill="#fff"><path d="M9.6 2.5h4.8v6l5 8.7a2.4 2.4 0 01-2.1 3.6H6.7a2.4 2.4 0 01-2.1-3.6l5-8.7z"/></symbol>
+          <symbol id="ico-chateau" viewBox="0 0 24 24" fill="currentColor"><path d="M2 22V9h20v13zM2 9V3h4.4v6zM9.8 9V3h4.4v6zM17.6 9V3H22v6z"/><path d="M9.8 22v-5.6a2.2 2.2 0 014.4 0V22z" fill="#000" fill-opacity="0.28"/></symbol>
+        </defs>
+        <rect x="14" y="14" width="320" height="320" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+        <rect x="14" y="15" width="48" height="318" fill="#3b6fd4" fill-opacity="0.09"/>
+        <line x1="62" y1="15" x2="62" y2="333" stroke="#3b6fd4" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+          <use href="#ico-chateau" x="17.0" y="43.0" width="14" height="14" color="#3b6fd4"/>
+          <use href="#ico-chateau" x="17.0" y="73.0" width="14" height="14" color="#3b6fd4"/>
+          <use href="#ico-chateau" x="17.0" y="103.0" width="14" height="14" color="#3b6fd4"/>
+          <use href="#ico-chateau" x="17.0" y="133.0" width="14" height="14" color="#3b6fd4"/>
+          <use href="#ico-chateau" x="17.0" y="163.0" width="14" height="14" color="#3b6fd4"/>
+          <use href="#ico-chateau" x="17.0" y="193.0" width="14" height="14" color="#3b6fd4"/>
+          <use href="#ico-chateau" x="17.0" y="223.0" width="14" height="14" color="#3b6fd4"/>
+          <use href="#ico-chateau" x="17.0" y="253.0" width="14" height="14" color="#3b6fd4"/>
+          <use href="#ico-chateau" x="17.0" y="283.0" width="14" height="14" color="#3b6fd4"/>
+          <use href="#ico-chateau" x="17.0" y="313.0" width="14" height="14" color="#3b6fd4"/>
+        <text x="38" y="29" text-anchor="middle" font-size="8.5" font-weight="600" fill="#3b6fd4">başlangıç</text>
+        <rect x="286" y="15" width="48" height="318" fill="#c0392b" fill-opacity="0.09"/>
+        <line x1="286" y1="15" x2="286" y2="333" stroke="#c0392b" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+          <use href="#ico-chateau" x="317.0" y="43.0" width="14" height="14" color="#c0392b"/>
+          <use href="#ico-chateau" x="317.0" y="73.0" width="14" height="14" color="#c0392b"/>
+          <use href="#ico-chateau" x="317.0" y="103.0" width="14" height="14" color="#c0392b"/>
+          <use href="#ico-chateau" x="317.0" y="133.0" width="14" height="14" color="#c0392b"/>
+          <use href="#ico-chateau" x="317.0" y="163.0" width="14" height="14" color="#c0392b"/>
+          <use href="#ico-chateau" x="317.0" y="193.0" width="14" height="14" color="#c0392b"/>
+          <use href="#ico-chateau" x="317.0" y="223.0" width="14" height="14" color="#c0392b"/>
+          <use href="#ico-chateau" x="317.0" y="253.0" width="14" height="14" color="#c0392b"/>
+          <use href="#ico-chateau" x="317.0" y="283.0" width="14" height="14" color="#c0392b"/>
+          <use href="#ico-chateau" x="317.0" y="313.0" width="14" height="14" color="#c0392b"/>
+        <text x="310" y="29" text-anchor="middle" font-size="8.5" font-weight="600" fill="#c0392b">başlangıç</text>
+        <line x1="174" y1="14" x2="174" y2="334" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 5"/>
+        <line x1="14" y1="174" x2="334" y2="174" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 5"/>
+        <g>
+          <rect x="106.0" y="58.0" width="24" height="24" rx="6" fill="#7a5bbd" stroke="var(--panel)" stroke-width="1.6"/>
+          <use href="#ico-intel" x="110.3" y="62.3" width="15.36" height="15.36"/>
+          <text x="118.0" y="94.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Intel</text>
+          <text x="118.0" y="106.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Post</text>
+          <text x="118.0" y="118.0" text-anchor="middle" font-size="9" fill="var(--muted)">10 puan/sn</text>
+        </g>
+        <g>
+          <rect x="218.0" y="58.0" width="24" height="24" rx="6" fill="#3f9168" stroke="var(--panel)" stroke-width="1.6"/>
+          <use href="#ico-med" x="222.3" y="62.3" width="15.36" height="15.36"/>
+          <text x="230.0" y="94.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Medical IV</text>
+          <text x="230.0" y="106.0" text-anchor="middle" font-size="9" fill="var(--muted)">30 puan/sn</text>
+        </g>
+        <g>
+          <rect x="162.0" y="90.0" width="24" height="24" rx="6" fill="#6b7f99" stroke="var(--panel)" stroke-width="1.6"/>
+          <use href="#ico-hammer" x="166.3" y="94.3" width="15.36" height="15.36"/>
+          <text x="174.0" y="126.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Weapon Forge</text>
+          <text x="174.0" y="138.0" text-anchor="middle" font-size="9" fill="var(--muted)">10 puan/sn</text>
+        </g>
+        <g>
+          <rect x="59.6" y="123.6" width="24" height="24" rx="6" fill="#c9603a" stroke="var(--panel)" stroke-width="1.6"/>
+          <use href="#ico-smelt" x="63.9" y="127.9" width="15.36" height="15.36"/>
+          <text x="71.6" y="159.6" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Smeltery I</text>
+          <text x="71.6" y="171.6" text-anchor="middle" font-size="9" fill="var(--muted)">50 puan/sn</text>
+        </g>
+        <g>
+          <rect x="264.4" y="133.2" width="24" height="24" rx="6" fill="#3f9168" stroke="var(--panel)" stroke-width="1.6"/>
+          <use href="#ico-med" x="268.7" y="137.5" width="15.36" height="15.36"/>
+          <text x="276.4" y="169.2" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Medical II</text>
+          <text x="276.4" y="181.2" text-anchor="middle" font-size="9" fill="var(--muted)">30 puan/sn</text>
+        </g>
+        <g>
+          <rect x="158.0" y="158.0" width="32" height="32" rx="8" fill="var(--gold-2)" stroke="var(--panel)" stroke-width="2.2"/>
+          <use href="#ico-mine" x="163.8" y="163.8" width="20.48" height="20.48"/>
+          <text x="174.0" y="204.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">Gold Mine</text>
+          <text x="174.0" y="218.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">80 puan/sn</text>
+        </g>
+        <g>
+          <rect x="59.6" y="190.8" width="24" height="24" rx="6" fill="#3f9168" stroke="var(--panel)" stroke-width="1.6"/>
+          <use href="#ico-med" x="63.9" y="195.1" width="15.36" height="15.36"/>
+          <text x="71.6" y="226.8" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Medical I</text>
+          <text x="71.6" y="238.8" text-anchor="middle" font-size="9" fill="var(--muted)">30 puan/sn</text>
+        </g>
+        <g>
+          <rect x="264.4" y="200.4" width="24" height="24" rx="6" fill="#c9603a" stroke="var(--panel)" stroke-width="1.6"/>
+          <use href="#ico-smelt" x="268.7" y="204.7" width="15.36" height="15.36"/>
+          <text x="276.4" y="236.4" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Smeltery II</text>
+          <text x="276.4" y="248.4" text-anchor="middle" font-size="9" fill="var(--muted)">50 puan/sn</text>
+        </g>
+        <g>
+          <rect x="162.0" y="234.0" width="24" height="24" rx="6" fill="#6b7f99" stroke="var(--panel)" stroke-width="1.6"/>
+          <use href="#ico-tower" x="166.3" y="238.3" width="15.36" height="15.36"/>
+          <text x="174.0" y="270.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Judgment</text>
+          <text x="174.0" y="282.0" text-anchor="middle" font-size="9" fill="var(--muted)">10 puan/sn</text>
+        </g>
+        <g>
+          <rect x="106.0" y="266.0" width="24" height="24" rx="6" fill="#3f9168" stroke="var(--panel)" stroke-width="1.6"/>
+          <use href="#ico-med" x="110.3" y="270.3" width="15.36" height="15.36"/>
+          <text x="118.0" y="302.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Medical III</text>
+          <text x="118.0" y="314.0" text-anchor="middle" font-size="9" fill="var(--muted)">30 puan/sn</text>
+        </g>
+        <g>
+          <rect x="218.0" y="266.0" width="24" height="24" rx="6" fill="#6b7f99" stroke="var(--panel)" stroke-width="1.6"/>
+          <use href="#ico-book" x="222.3" y="270.3" width="15.36" height="15.36"/>
+          <text x="230.0" y="302.0" text-anchor="middle" font-size="10" font-weight="600" fill="var(--fg)">Scholar</text>
+          <text x="230.0" y="314.0" text-anchor="middle" font-size="9" fill="var(--muted)">10 puan/sn</text>
+        </g>
+      </svg>
+      <p class="note">Renk: altın = maden (80 puan/sn), turuncu = dökümhaneler (50), yeşil = sağlık kampları (30), gri = küçük binalar (10). Morla, Intel Post: sadece 10 puan/sn, ama ittifakın tuttuğu her şeye +%10. Her binanın koordinatları aşağıdaki tabloda.</p>
+      <table class="tbl">
+        <tr><th></th><th>Bina</th><th>Pts/s</th><th>Koord.</th></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:var(--gold-2)"><use href="#ico-mine" x="3" y="3" width="18" height="18"/></svg></td><td>Gold Mine</td><td>80</td><td>500, 500</td></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:#c9603a"><use href="#ico-smelt" x="3" y="3" width="18" height="18"/></svg></td><td>Smeltery I</td><td>50</td><td>436, 524</td></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:#c9603a"><use href="#ico-smelt" x="3" y="3" width="18" height="18"/></svg></td><td>Smeltery II</td><td>50</td><td>564, 476</td></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:#3f9168"><use href="#ico-med" x="3" y="3" width="18" height="18"/></svg></td><td>Medical IV</td><td>30</td><td>535, 565</td></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:#3f9168"><use href="#ico-med" x="3" y="3" width="18" height="18"/></svg></td><td>Medical II</td><td>30</td><td>564, 518</td></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:#3f9168"><use href="#ico-med" x="3" y="3" width="18" height="18"/></svg></td><td>Medical I</td><td>30</td><td>436, 482</td></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:#3f9168"><use href="#ico-med" x="3" y="3" width="18" height="18"/></svg></td><td>Medical III</td><td>30</td><td>465, 435</td></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:#7a5bbd"><use href="#ico-intel" x="3" y="3" width="18" height="18"/></svg></td><td>Intel Post</td><td>10</td><td>465, 565</td></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:#6b7f99"><use href="#ico-hammer" x="3" y="3" width="18" height="18"/></svg></td><td>Weapon Forge</td><td>10</td><td>500, 545</td></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:#6b7f99"><use href="#ico-tower" x="3" y="3" width="18" height="18"/></svg></td><td>Judgment</td><td>10</td><td>500, 455</td></tr>
+        <tr><td><svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle;border-radius:5px;background:#6b7f99"><use href="#ico-book" x="3" y="3" width="18" height="18"/></svg></td><td>Scholar</td><td>10</td><td>535, 435</td></tr>
+      </table>
+      <p>Binan orada bir yerde: adını, sonra oraya gitmek için koordinatlarını bul. Harita simetriktir — batıdaki her binanın doğuda bir ikizi vardır.</p>
+    </div>
+
+    <div class="card">
+      <h3>😮 Başta şaşırtan üç şey</h3>
+      <p><b>Askerlerin ölmez.</b> Bu haritada yaralılar savaş bitince otomatik iyileşir. Saldırmak sana hiçbir şeye mal olmaz. Bu yüzden savaşı kazanacağından emin olmasan bile saldır, ve maç sırasında iyileştirme eşyalarını boşa harcama.</p>
+      <p><b>Oyun sana ışınlayıcı verir.</b> Savaş sırasında zaman zaman bedava bir tane alırsın. Lider "herkes madene" dediğinde hızla yer değiştirmen içindir. Sona bir tane sakla.</p>
+      <p><b>Bir bina el değiştirdiğinde etrafına puan saçılır.</b> Bunlar Gedik Puanlarıdır. Toplamak için bir keşifçi gönder: bedavadır, ve birçok oyuncu onları unutur.</p>
+    </div>
+
+    <div class="card warn">
+      <h3>🚫 Yeni başlayanların beş hatası</h3>
+      <ul>
+        <li><b>Hep birlikte Altın Madeni'ne koşmak.</b> En çok o kazandırır, ama 20 oyuncunun hepsi onun için savaşırsa haritanın geri kalanı düşmanın olur. Maç boyunca tutulan üç küçük bina, iki dakikada bir geri alınan bir madenden fazla kazandırır.</li>
+        <li><b>Bir binayı alıp sonra gitmek.</b> Puanlar sadece onu işgal ettiğin sürece gelir.</li>
+        <li><b>Müsait olmadan kaydolmak.</b> Boşa alınan bir yer, kimsenin tutmadığı bir binadır.</li>
+        <li><b>Intel Post'u unutmak.</b> Saniyede sadece 10 puan, ama ittifakın tuttuğu her şeye +%10.</li>
+        <li><b>Dinlemeden oynamak.</b> Talimatlara uyan ortalama bir oyuncu, doğaçlama yapan büyük bir oyuncudan fazla puan alır.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>📅 Bir gün önce: hazırlanacak iki şey</h3>
+      <ol>
+        <li><b>İlk kahraman takımın, eksiksiz</b>, saldırganlarda kılıç ve eldiven, tanklarda zırh ve dizlik yükseltilmiş.</li>
+        <li><b>Mümkün olduğunca çok asker</b>, eğitebildiğin en yüksek kademeden. Eğitimi on dakika önce değil, bir gün önce başlat.</li>
+      </ol>
+    </div>
+
+    <p class="src">ThoFy tarafından [LoVS] için yazıldı. Bina puanları ve koordinatlar: <a href="https://www.toplordsintel.com/events/40038" rel="noopener">Top Lords Intel – Gold Mine Conquest</a>. Plan, maçın süresi ve ödüller sadece oyundaki etkinlik ekranında okunabilir. Son güncelleme: 18 Kasım 2026.</p>
+  </section>
+
+  <section class="page" id="page-regles" hidden>
+    <h2>📜 #116 krallığının kuralları</h2>
+    <p class="lead">Büyük ittifaklar arasındaki saldırmazlık paktı, krallık Discord'unda duyurulduğu şekliyle, ve bizim için anlamı.</p>
+
+    <div class="card key">
+      <h3>🤝 NAP 15: yürürlükteki saldırmazlık paktı</h3>
+      <p>Krallığın ilk üç ittifakı tarafından kuruldu, ittifakta 4 Kasım 2026'da ve "Kingdom #116" Discord'unda 5 Kasım'da duyuruldu. En güçlü 15 ittifak birbirine saldırmaz, böylece herkes huzur içinde toplayabilir, inşa edebilir ve eğitebilir. Kural tüm sunucu için geçerlidir.</p>
+      <ol>
+        <li><b>İlk 15'teki bir ittifakın hiçbir oyuncusuna saldırmayız.</b> Kale saldırısı yok, keşif yok, toplama karesine saldırı yok.</li>
+        <li><b>Saldırıya uğrarsak karşılık vermeyiz.</b> Önce R4'lere ve R5'e haber veririz, onlar liderler arasında çözer.</li>
+        <li><b>Tehdit ya da taciz yok</b>, pakt ittifaklarının üyelerine karşı, sunucunun hiçbir yerinde.</li>
+      </ol>
+      <p><b>Yaptırımlar</b>: tekrarı halinde mağdurlar saldırganlarına yaptırım uygulayabilir, ve bu iki yönlü işler.</p>
+    </div>
+
+    <div class="card warn">
+      <h3>❓ İlk 10 mu ilk 15 mi?</h3>
+      <p>İttifak duyuruları (4 ve 8 Kasım) ve krallık Discord'u hep <b>ilk 15</b> diyor. 10 Kasım'da liderler arasında ilk 10 sorusu gündeme geldi, şu ana kadar yanıt yok. <b>Başka bir şey duyurulana kadar ilk 15 korunuyor.</b> [LoVS] son okumalarımızda krallığın ilk 10'undaydı.</p>
+    </div>
+
+    <div class="card">
+      <h3>🔎 Bir oyuncuya karşı herhangi bir eylemden önce</h3>
+      <ol>
+        <li>Profiline dokun.</li>
+        <li>İttifak etiketine bak.</li>
+        <li>O ittifakın sırasını kontrol et: profilin → Sıralamalar → İttifak Gücü (ya da İttifak → Ayarlar → İttifak listesi).</li>
+      </ol>
+      <p>İlk 15'teyse: dokunma. Emin değilsen birliklerini göndermeden önce ittifak sohbetinde sor.</p>
+    </div>
+
+    <div class="card">
+      <h3>🚨 Saldırıya uğrarsan ya da yanlışlıkla saldırırsan</h3>
+      <ul>
+        <li><b>Karşı saldırı yapma.</b></li>
+        <li>Raporun ekran görüntüsünü al.</li>
+        <li>Hemen özel mesajla bir R4'e ya da R5'e gönder.</li>
+        <li>Liderler sorunu diplomasiyle çözer.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🛡️ Paktın kapsamadığı şeyler</h3>
+      <ul>
+        <li>İttifaksız ya da ilk 15 dışındaki oyuncular sana yine de saldırabilir: kalen savunulmuyorsa kalkanını açık tut.</li>
+        <li>İttifak Düellosu cumartesisinde (savaş günü) sadece R4'lerin ve R5'in verdiği hedeflere saldır: bir pakt ittifakını hedeflemeden önce sor.</li>
+        <li>Birlik göndermeden önce toplama karesine bak, böylece yanlışlıkla korunan bir oyuncuya vurmazsın.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>👑 Krallık Yasaları (oyunda)</h3>
+      <p>1.0.41 sürümünden beri Kral üç yasa çıkarabilir: saldırmazlık (kaleler), ticaret koruması (vagonlar) ve ödül koruması.</p>
+      <ul>
+        <li>Bir yasa saldırmayı <b>teknik olarak engellemez</b>: her ihlal bir uyarı tetikler ve kamu kaydında kalır.</li>
+        <li>Kral sonra cezalandırabilir: olumsuz etkili bir "damga", ya da "Aranıyor" durumu (5 dakika kalkansız ve ışınlanmasız).</li>
+        <li>Bir savaş dışında saldırmadan önce yürürlükteki yasaları oku.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🎖️ İttifaktaki rütbeler</h3>
+      <table class="tbl">
+        <tr><th>R3</th><td>Kıdemliler, temel direkler: örnek olurlar, tavsiye verirler, katılırlar, iletişim kurarlar ve duyuruları ve postaları <b>okurlar</b>. Mantıken daha fazla ödül alırlar.</td></tr>
+        <tr><th>R2</th><td>Pek katılmadan iletişim kurar, ya da iletişim kurmadan veya cevap vermeden katılır. Ya da yeniden değerlendirilmeyi bekliyor.</td></tr>
+        <tr><th>R1</th><td>Aileye yeni katıldı, kendini kanıtlama zamanı. Ya da iletişim kurmayan, cevap vermeyen veya çok az katkı sağlayan bir oyuncu.</td></tr>
+      </table>
+      <ul>
+        <li>R1 üyeler yavaş yavaş değiştirilebilir. Yeni gelenler 3 gün korunur.</li>
+        <li><b>24 saatten fazla yoksan: bir R4'e haber ver</b>, o da ekibe bildirir. Haber vermeden bir günden fazla yokluk R1'e düşme, hatta çıkarılma riskini artırır.</li>
+        <li>Katılımın ya da iletişimin iyileşti mi? Terfin için R4'lere ya da R5'e sor: bir şey gözden kaçmış olabilir.</li>
+        <li>İşleyişle ilgili bir önerin mi var? R4'lerle ya da R5 ile iletişime geç.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>💜 [LoVS] ittifakında</h3>
+      <ul>
+        <li>Hedefler (şehirler, kuşatmalar, toplanmalar) R4'ler ve R5 tarafından belirlenir ve sohbette duyurulur.</li>
+        <li>Şehir sandıkları katılıma göre paylaşılır: kuşatmalar, VS düellosu, yardım, bağış ve öldürmeler (Sandıklar sekmesi).</li>
+        <li>Düello haftası boyunca kimse ittifaktan ayrılmaz.</li>
+        <li>İletişimi kolaylaştırmak için tanınabilir bir oyuncu adı kullan (varsayılan olanı değil).</li>
+        <li>Günün duyuruları Sohbet → İttifak → İttifak Duyurusu'nda: her girişinde oku.</li>
+        <li>Akşam kargo gemisi bir kaptan sırasına göre işler: 🚢 Kargo sekmesine bak.</li>
+      </ul>
+    </div>
+
+    <p class="src">Kaynaklar: 4 ve 8 Kasım 2026 [LoVS] ittifak duyuruları; 14 Kasım 2026 R5 postası (rütbeler); "Kingdom #116" Discord'u, nap15-laws kanalı (5 Kasım 2026 duyurusu ve resimli rehber); <a href="https://www.packsify.com/blogs/top-lords-kingdom-titles" rel="noopener">Packsify – kraliyet unvanları ve Krallık Yasaları</a>. Son güncelleme: 14 Kasım 2026.</p>
+  </section>
+</div>
+<script>
+function trDate(s){const M=["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],F=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];const m=/^(\d+)(?:er)? (\S+) (\d+)(?: à (\d+) h ?(\d*))?/.exec(s);if(!m)return s;const i=F.indexOf(m[2]);if(i<0)return s;return m[1]+' '+M[i]+' '+m[3]+(m[4]?', '+m[4].padStart(2,'0')+':'+(m[5]||'00').padStart(2,'0')+' (Paris saati)':'');}
+function main(DATA, CARGO) {
+DATA.date = trDate(DATA.date); (DATA.historique || []).forEach(h => h.date = trDate(h.date));
+const rp = p => Math.max(0, (100 - (p == null ? 100 : p)) / 99);
+const noS = L => !L.some(x => (x.s || 0) > 0);
+const M = DATA.membres;
+const maxP = Math.max(...M.map(m => m.p || 0));
+const rows = M.map(m => {
+  const s = m.s || 0, malus = Math.min(0.1, 0.01 * Math.max(0, (m.c || 0) - 2));
+  const part = Math.round(100 * ((m.v == null ? 0.4 * Math.min(s, 6) / 6 + 0.2 * rp(m.a) + 0.2 * rp(m.d) + 0.2 * rp(m.e) : (noS(M) ? 0.55 * rp(m.v) : 0.3 * Math.min(s, 6) / 6 + 0.25 * rp(m.v)) + 0.15 * rp(m.a) + 0.15 * rp(m.d) + 0.15 * rp(m.e)) - malus));
+  const puis = Math.round(100 * (m.p || 0) / maxP);
+  return {...m, part, puis, mix: Math.round(0.7 * part + 0.3 * puis)};
+});
+const byName = (a, b) => a.n.localeCompare(b.n, 'fr', {sensitivity: 'base'});
+for (const k of ['part', 'puis', 'mix']) [...rows].sort((a, b) => b[k] - a[k] || byName(a, b)).forEach((r, i) => r['pl_' + k] = i + 1);
+const scoreOf = L => { const mx = Math.max(...L.map(m => m.p || 0)), o = {};
+  L.forEach(m => { const s = m.s || 0, malus = Math.min(0.1, 0.01 * Math.max(0, (m.c || 0) - 2));
+    const part = Math.round(100 * ((m.v == null ? 0.4 * Math.min(s, 6) / 6 + 0.2 * rp(m.a) + 0.2 * rp(m.d) + 0.2 * rp(m.e) : (noS(L) ? 0.55 * rp(m.v) : 0.3 * Math.min(s, 6) / 6 + 0.25 * rp(m.v)) + 0.15 * rp(m.a) + 0.15 * rp(m.d) + 0.15 * rp(m.e)) - malus)), puis = Math.round(100 * (m.p || 0) / mx);
+    o[m.n] = {part, puis, mix: Math.round(0.7 * part + 0.3 * puis), p: m.p}; });
+  return o; };
+const HIST = (DATA.historique || []).slice(0, 2).map(h => ({date: h.date, by: scoreOf(h.membres)}));
+const bonus = {R5: 30, R4: 20, R3: 10, R2: 0, R1: -10};
+const slots = rows.flatMap(r => [0, 1, 2].map(k => ({r, k, prio: r.part + (bonus[r.r] || 0) - 25 * k})))
+  .sort((a, b) => b.prio - a.prio || byName(a.r, b.r));
+slots.forEach((s, i) => (s.r.seuils ||= [])[s.k] = i + 1);
+const v = x => x == null ? '–' : (Number.isInteger(x) ? x : x.toLocaleString('tr-TR'));
+const T = {
+  vs: {icon: '🆚', label: 'VS · Silahlanma', page: 'page-vs'},
+  astuces: {icon: '💡', label: 'İpuçları', page: 'page-astuces'},
+  optim: {icon: '⚡', label: 'Optimizasyon (beta)', page: 'page-optim'},
+  cargo: {icon: '🚢', label: 'Kargo', page: 'page-cargo'},
+  mine: {icon: '⛏️', label: 'Altın Madeni', page: 'page-mine'},
+  part: {icon: '🤝', label: 'Katılım', note: 'Haftanın kuşatmaları, VS düellosu, yardım, bağış ve öldürmeler.', key: 'part',
+    det: r => `Kuşatma ${v(r.s)} · ${r.v != null ? 'VS ' + v(r.v) + '. · ' : ''}Yardım ${v(r.a)}. · Bağış ${v(r.d)}. · Öldürme ${v(r.e)}.`, score: r => [r.part, '/ 100']},
+  puis: {icon: '⚔️', label: 'Güç', note: 'Güç, üye listesinden okundu.', key: 'puis',
+    det: r => `${v(r.p)} M güç`, score: r => [r.puis, '/ 100']},
+  mix: {icon: '🏆', label: 'Birleşik', note: '%70 katılım + %30 güç.', key: 'mix',
+    det: r => `Katılım ${r.part} · Güç ${r.puis}`, score: r => [r.mix, '/ 100']},
+  coffres: {icon: '🎁', label: 'Sandıklar', note: '', key: 'coffres'},
+  regles: {icon: '📜', label: 'Kurallar', page: 'page-regles'}
+};
+let tab = T[location.hash.slice(1)] ? location.hash.slice(1) : 'astuces';
+const el = id => document.getElementById(id);
+el('sub').textContent = `Ölçüm: ${DATA.date} · ${rows.length} üye`;
+const pod = el('podium');
+for (const k of ['part', 'puis', 'mix']) {
+  const d = document.createElement('div'); d.className = 'pod';
+  const b = document.createElement('b'); b.textContent = T[k].icon + ' ' + T[k].label; d.appendChild(b);
+  const t = document.createElement('div');
+  t.textContent = [...rows].sort((a, b) => a['pl_' + k] - b['pl_' + k]).slice(0, 3).map(r => r.n).join(', ');
+  d.appendChild(t); pod.appendChild(d);
+}
+for (const k of Object.keys(T)) {
+  const b = document.createElement('button'); b.className = 'tab'; b.role = 'tab'; b.textContent = T[k].icon + ' ' + T[k].label; b.dataset.k = k;
+  b.onclick = () => { tab = k; history.replaceState(null, '', k === 'astuces' ? location.pathname : '#' + k); draw(); }; el('tabs').appendChild(b);
+}
+{ const a = document.createElement('a'); a.className = 'tab'; a.href = '/map/'; a.textContent = '🗺️ Harita'; a.style.textDecoration = 'none'; el('tabs').appendChild(a); }
+function line(place, cls, name, rang, det, big, small, trend, delta) {
+  const row = document.createElement('div'); row.className = 'row';
+  const pl = document.createElement('div'); pl.className = 'pl ' + cls; pl.textContent = place;
+  const nm = document.createElement('div'); nm.className = 'nm';
+  const st = document.createElement('strong'); st.textContent = name;
+  const dt = document.createElement('div'); dt.className = 'det';
+  const rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = rang;
+  dt.appendChild(rk); dt.appendChild(document.createTextNode(det));
+  nm.append(st, dt);
+  if (trend) { const tr = document.createElement('div'); tr.className = 'tr'; tr.textContent = trend; nm.appendChild(tr); }
+  const sc = document.createElement('div'); sc.className = 'sc';
+  const bb = document.createElement('b'); bb.textContent = big; if (big === '✓') bb.className = 'ok';
+  const sm = document.createElement('span'); sm.textContent = small;
+  sc.append(bb, sm);
+  if (delta) { const dl = document.createElement('span'); dl.className = 'dl ' + delta.cls; dl.textContent = delta.txt; sc.appendChild(dl); }
+  row.append(pl, nm, sc); return row;
+}
+function draw() {
+  for (const b of el('tabs').children) b.setAttribute('aria-selected', b.dataset.k === tab);
+  for (const k in T) if (T[k].page) el(T[k].page).hidden = k !== tab;
+  el('rank').hidden = el('podium').hidden = !!T[tab].page;
+  if (T[tab].page) return;
+  const q = el('q').value.trim().toLowerCase(), rg = el('rang').value;
+  const keep = r => (!q || r.n.toLowerCase().includes(q)) && (!rg || r.r === rg);
+  const list = el('list'); list.replaceChildren();
+  el('stockbox').hidden = tab !== 'coffres';
+  let shown;
+  if (tab === 'coffres') {
+    const stock = Math.max(0, parseInt(el('stock').value, 10) || 0);
+    const nb = r => r.seuils.filter(x => x <= stock).length;
+    const gagnants = rows.filter(r => nb(r) > 0).length;
+    el('note').textContent = `${stock} sandıkla: ${gagnants} üye ödüllendirildi. "1. sandık ≥ 12" = şehirde en az 12 sandık varsa 1. sandık. Liste, oyundaki « Ödülleri Dağıt » penceresinin sırasında (R5, R4, R3, R2, R1), satır satır dağıtmak için.`;
+    const prio = new Map([...rows].sort((a, b) => a.seuils[0] - b.seuils[0]).map((r, i) => [r, i + 1]));
+    shown = rows.filter(keep);
+    shown.forEach(r => list.appendChild(line(rows.indexOf(r) + 1, '', r.n, r.r,
+      `Öncelik ${prio.get(r)} · 1. sandık ≥ ${r.seuils[0]} · 2. ≥ ${r.seuils[1]} · 3. ≥ ${r.seuils[2]}`, nb(r) ? '×' + nb(r) : '0', 'sandık' + (nb(r) > 1 ? '' : ''))));
+  } else {
+    const t = T[tab]; el('note').textContent = t.note + (HIST.length ? ' Şu ölçümden beri gidişat: ' + HIST[0].date + '.' : '');
+    const val = o => o == null ? null : (tab === 'puis' ? o.p : o[t.key]), unit = tab === 'puis' ? ' M' : '';
+    shown = [...rows].sort((a, b) => a['pl_' + t.key] - b['pl_' + t.key]).filter(keep);
+    shown.forEach(r => { const p = r['pl_' + t.key], [big, small] = t.score(r);
+      const cur = tab === 'puis' ? r.p : r[t.key], past = HIST.map(h => val(h.by[r.n])).reverse().filter(x => x != null);
+      const prev = HIST.length ? val(HIST[0].by[r.n]) : null;
+      let delta = null;
+      if (HIST.length && cur != null) {
+        if (prev == null) delta = {txt: 'yeni', cls: ''};
+        else { const d = Math.round((cur - prev) * 10) / 10; delta = {txt: (d > 0 ? '▲ +' + v(d) : d < 0 ? '▼ −' + v(-d) : '= 0') + unit, cls: d > 0 ? 'up' : d < 0 ? 'down' : ''}; }
+      }
+      list.appendChild(line(p, p <= 3 ? 'g' + p : '', r.n, r.r, t.det(r), big, small, past.length ? '📈 ' + [...past, cur].map(v).join(' → ') + unit : '', delta)); });
+  }
+  if (!shown.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Eşleşen üye yok.'; list.appendChild(e); }
+}
+const DUEL = [
+  ['😴 Pazar: dinlenme', "Bugün düello yok. Önemli hiçbir şey harcama, uzun inşaatlarını başlat ve pazartesiyi hazırla."],
+  ['🦅 Pazartesi: İstihbarat, grifon ve toplama', "Dayanıklılığını harca, İstihbarat Görevlerini yap, Canavar Çekirdeklerini kullan ve toplayıcı gönder. Geri kalan her şeyi sakla."],
+  ['🏰 Salı: kale', "İnşaat hızlandırıcıları, UR vagonlar ve ödüller, işçi biletleri. Binalarını bugün bitir."],
+  ['🔬 Çarşamba: araştırma', "Araştırma hızlandırıcıları, Onur Madalyaları, İstihbarat Görevleri. Araştırmalarını bugün bitir."],
+  ['🦸 Perşembe: kahramanlar', "Askere alma biletleri, kahraman parçaları ve Yetenek Madalyaları günü."],
+  ['🛡️ Cuma: askerler', "En yüksek seviyeden asker eğit, eğitim hızlandırıcıları, UR vagonlar ve ödüller kullan."],
+  ['⚔️ Cumartesi: savaş', "Bu gün çift sayılır. Tüm hızlandırıcılar sayılır. R4'lerin ve R5'in talimatlarına uy, yoksan kalkan aç."]];
+const RA = {G: ['Grifon', 1], C: ['Kale', 2], R: ['Araştırma', 3], H: ['Kahramanlar', 4], S: ['Askerler', 5]};
+const RAW = ['RHSGCR', 'GCRSHG', 'CRHSGC', 'RHSGCR', 'HSGCRH', 'SGCRHS', 'CRHSGC']; // dimanche → samedi, créneaux serveur 0-4-8-12-16-20 h
+{
+  const now = new Date(), dow = now.getUTCDay(), slot = Math.floor(now.getUTCHours() / 4);
+  const box = el('today'), h = document.createElement('h3'), pp = document.createElement('p'), p2 = document.createElement('p');
+  h.textContent = 'Bugün · ' + DUEL[dow][0]; pp.textContent = DUEL[dow][1];
+  const cur = RA[RAW[dow][slot]];
+  p2.textContent = '⏱️ Şu anda Race to Ace: ' + cur[0] + (cur[1] === dow ? ' (düelloyla aynı: çift sayılır)' : '') + '.';
+  box.append(h, pp, p2);
+  const names = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'], order = [1, 2, 3, 4, 5, 6, 0], t = el('ra');
+  const tr = (cells, tag) => { const r = document.createElement('tr'); cells.forEach(c => { const x = document.createElement(c.th ? 'th' : tag); x.textContent = c.t; if (c.bg) x.style.background = c.bg; if (c.b) x.style.fontWeight = '700'; r.appendChild(x); }); t.appendChild(r); };
+  tr([{t: 'Paris', th: 1}, ...order.map(d => ({t: names[d], th: 1}))], 'th');
+  for (let sl = 0; sl < 6; sl++) tr([{t: String(sl * 4 + 1).padStart(2, '0') + ':00', th: 1}, ...order.map(d => { const c = RA[RAW[d][sl]]; return {t: c[0], bg: c[1] === d ? 'var(--accent-soft)' : '', b: d === dow && sl === slot}; })], 'td');
+}
+document.querySelectorAll('.gnav [data-g]').forEach(b => b.onclick = () => el(b.dataset.g).scrollIntoView({behavior: 'smooth'}));
+el('go-vs').onclick = () => { tab = 'vs'; history.replaceState(null, '', '#vs'); draw(); scrollTo(0, 0); };
+el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.replaceState(null, '', '#part'); draw(); scrollTo(0, 0); };
+{
+  const H = (CARGO.historique || []).slice().sort((a, b) => a.date < b.date ? -1 : 1);
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const fr = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('tr-TR', {weekday: 'long', day: 'numeric', month: 'long'}); };
+  const lundi = s => { const [y, m, d] = s.split('-').map(Number), x = new Date(y, m - 1, d); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+  const today = iso(new Date()), w0 = lundi(today);
+  const semaine = [0, 1, 2, 3, 4, 5, 6].map(k => { const x = new Date(w0); x.setDate(x.getDate() + k); return iso(x); });
+  const fait = Object.fromEntries(H.map(h => [h.date, h.capitaine]));
+  const PL = CARGO.planning || null;
+  const planOf = d => {
+    if (!PL || d < PL.debut || d > PL.fin) return null;
+    if (PL.exceptions && PL.exceptions[d]) return PL.exceptions[d];
+    let i = 0;
+    for (let x = PL.debut; x <= d; ) {
+      const [y, m, j] = x.split('-').map(Number), dt = new Date(y, m - 1, j), wd = (dt.getDay() + 6) % 7;
+      if (wd < 5) { if (x === d) return PL.ordre[i % PL.ordre.length]; i++; } else if (x === d) return PL.week_end;
+      dt.setDate(dt.getDate() + 1); x = iso(dt);
+    }
+    return null;
+  };
+  const lc = x => String(x).toLowerCase(), taken = new Set(semaine.map(d => fait[d]).filter(Boolean).map(lc));
+  const byV = rows.filter(r => r.v != null).sort((a, b) => a.v - b.v);
+  const vsPool = () => { const deja = new Set(taken); semaine.slice(0, 6).forEach(d => { const p = !fait[d] && d >= today && planOf(d); if (p && (!PL || p !== PL.week_end)) deja.add(lc(p)); }); return byV.filter(r => !deja.has(lc(r.n))); };
+  const HE = CARGO.heros || null, HV = HE ? Object.fromEntries(Object.entries(HE.valeurs).map(([k, x]) => [lc(k), x])) : {};
+  const heroOf = r => !HE ? null : (lc(r.n) in HV ? {h: HV[lc(r.n)], k: 'ok'} : (r.p || 0) * HE.part_estimee < HE.seuil ? {h: (r.p || 0) * HE.part_estimee, k: 'est'} : {h: HE.seuil - 0.01, k: 'out'});
+  rows.forEach(r => r.hero = heroOf(r));
+  const byP = HE ? [...rows].sort((a, b) => b.hero.h - a.hero.h || (b.p || 0) - (a.p || 0)) : [...rows].sort((a, b) => a.pl_puis - b.pl_puis), byC = [...rows].sort((a, b) => a.pl_part - b.pl_part);
+  const powTxt = r => !r.hero ? v(r.p) + ' M güç' : r.hero.k === 'ok' ? v(r.hero.h) + ' M de héros' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' M de héros (estimé)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + ' M güç';
+  const names = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'], t = el('cargo-rot');
+  const cell = (tag, txt, bold) => { const x = document.createElement(tag); if (bold) { const b = document.createElement('b'); b.textContent = txt; x.appendChild(b); } else x.textContent = txt; return x; };
+  semaine.forEach((d, k) => {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    tr.appendChild(cell('th', names[k] + ' ' + Number(d.slice(8)) + (d === today ? ' · bu akşam' : '')));
+    const vsDay = k === 6 && !fait[d] && d >= today && (!planOf(d) || planOf(d) === PL.week_end);
+    if (vsDay) { const pool = vsPool(), r = pool[0]; if (r) td.append(cell('span', '🏅 ' + r.n, true), ' (' + r.r + ') · VS ' + r.v + '.' + (pool[1] ? ' · sonra: ' + pool[1].n : '')); else td.textContent = 'VS şampiyonu'; }
+    else if (fait[d]) { td.append(cell('span', '✅ ' + fait[d], true), ' · kargo yapıldı'); }
+    else if (d < today) td.textContent = '– kayıtlı kargo yok';
+    else if (planOf(d)) { const p = planOf(d); if (p === PL.week_end) td.append(cell('span', 'Diğer oyuncular', true), ' · tüm gönüllülere açık'); else td.append(cell('span', '📅 ' + p, true), ' · planlandı'); }
+    else {
+      const pool = (k === 5 ? byC : byP).filter(r => !taken.has(lc(r.n))), r = pool[0];
+      if (r) { taken.add(lc(r.n)); td.append(cell('span', r.n, true), ' (' + r.r + ') · ' + (k === 5 ? 'katılım ' + r.part + ' / 100' : powTxt(r)) + (pool[1] ? ' · sonra: ' + pool[1].n : '')); }
+    }
+    tr.appendChild(td); t.appendChild(tr);
+  });
+  if (PL) {
+    const pt = el('cargo-plan'), hd = document.createElement('tr'); ['Tarih', 'Kaptan'].forEach(x => hd.appendChild(cell('th', x))); pt.appendChild(hd);
+    for (let x = PL.debut; x <= PL.fin; ) {
+      const [y, m, j] = x.split('-').map(Number), dt = new Date(y, m - 1, j), p = planOf(x), tr = document.createElement('tr');
+      tr.append(cell('td', fr(x) + (x === today ? ' · bu akşam' : '')), cell('td', (fait[x] ? '✅ ' + fait[x] : p === PL.week_end ? (dt.getDay() === 0 ? 'VS şampiyonu' : 'Diğer oyuncular') : p), p !== PL.week_end || dt.getDay() === 0));
+      if (x < today) tr.style.opacity = '.55';
+      pt.appendChild(tr); dt.setDate(dt.getDate() + 1); x = iso(dt);
+    }
+    el('cargo-plan-by').textContent = 'Planı belirleyen: ' + PL.decide_par + ', ' + fr(PL.debut) + ' – ' + fr(PL.fin) + '. Sıra: ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
+  }
+  el('cargo-note').textContent = 'Hafta: ' + fr(semaine[0]) + ' – ' + fr(semaine[6]) + '. Sıralama şu ölçüme göre: ' + DATA.date + '. Bu hafta zaten kaptan olanlar önerilerden çıkarılır.';
+  const hist = el('cargo-hist');
+  if (!H.length) hist.appendChild(cell('p', 'Henüz kayıtlı kargo yok.'));
+  else {
+    const head = document.createElement('tr'); ['Tarih', 'Kaptan', 'Yeniden mümkün'].forEach(x => head.appendChild(cell('th', x))); hist.appendChild(head);
+    H.slice().reverse().forEach(h => {
+      const nx = lundi(h.date); nx.setDate(nx.getDate() + 7); const n = iso(nx), tr = document.createElement('tr');
+      tr.append(cell('td', fr(h.date)), cell('td', h.capitaine, true), cell('td', n <= today ? '✅ evet, şu tarihten beri: ' + fr(n) : '⏳ şu tarihten itibaren: ' + fr(n)));
+      hist.appendChild(tr);
+    });
+  }
+}
+el('q').oninput = draw; el('rang').onchange = draw; el('stock').oninput = draw;
+draw();
+}
+Promise.all([fetch('../data.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()), fetch('../cargo.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({historique: []}))]).then(([d, c]) => main(d, c))
+  .catch(() => { document.getElementById('sub').textContent = 'Sıralama yüklenemedi, birazdan tekrar dene.'; });
+{ // planning duel + course
+  const pl = document.getElementById('planning');
+  if (pl) {
+    const now = new Date(), dw = now.getUTCDay(), sl = Math.floor(now.getUTCHours() / 4);
+    const show = d => { pl.querySelectorAll('.pl-day').forEach(x => x.hidden = x.dataset.d != d); pl.querySelectorAll('.pl-tab').forEach(b => b.setAttribute('aria-selected', b.dataset.d == d)); };
+    pl.querySelectorAll('.pl-tab').forEach(b => { if (b.dataset.d == dw) b.classList.add('today'); b.addEventListener('click', () => show(b.dataset.d)); });
+    const cur = pl.querySelector('.pl-day[data-d="' + dw + '"] .slot[data-s="' + sl + '"]'); if (cur) cur.classList.add('now');
+    show(dw);
+  }
+}
+</script>
+</body>
+</html>
