@@ -240,6 +240,7 @@ summary::marker{color:var(--gold)}
       <ul>
         <li><b>Haftada sadece bir kez</b>: kimse aynı hafta iki kez kaptan olamaz. Puanların seni yeniden seçtirirse, senden hemen sonraki oyuncu kargo gemisini alır.</li>
         <li><b>Değiş tokuş serbest</b>: planlanan kaptandan yerini isteyebilirsin. Kabul ederse sorun yok.</li>
+        <li><b>Yerini bırakan sırasını kaybeder</b>: önerilen kaptan yerini başkasına bırakırsa, ancak bir sonraki hafta yeniden önerilir.</li>
       </ul>
     </div>
 
@@ -1346,6 +1347,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
   rows.forEach(r => r.hero = heroOf(r));
   const byP = HE ? [...rows].sort((a, b) => b.hero.h - a.hero.h || (b.p || 0) - (a.p || 0)) : [...rows].sort((a, b) => a.pl_puis - b.pl_puis), byC = [...rows].sort((a, b) => a.pl_part - b.pl_part);
   const powTxt = r => !r.hero ? v(r.p) + ' M güç' : r.hero.k === 'ok' ? v(r.hero.h) + ' M de héros' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' M de héros (estimé)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + ' M güç';
+  const cede = {}; { const seen = new Set(); semaine.forEach((d, k) => { if (k > 5 || !fait[d] || planOf(d)) { if (fait[d]) seen.add(lc(fait[d])); return; } const prop = (k === 5 ? byC : byP).find(r => !seen.has(lc(r.n))); if (prop && lc(prop.n) !== lc(fait[d])) { cede[d] = prop.n; seen.add(lc(prop.n)); taken.add(lc(prop.n)); } seen.add(lc(fait[d])); }); }
   const names = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'], t = el('cargo-rot');
   const cell = (tag, txt, bold) => { const x = document.createElement(tag); if (bold) { const b = document.createElement('b'); b.textContent = txt; x.appendChild(b); } else x.textContent = txt; return x; };
   semaine.forEach((d, k) => {
@@ -1353,7 +1355,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     tr.appendChild(cell('th', names[k] + ' ' + Number(d.slice(8)) + (d === today ? ' · bu akşam' : '')));
     const vsDay = k === 6 && !fait[d] && d >= today && (!planOf(d) || planOf(d) === PL.week_end);
     if (vsDay) { const pool = vsPool(), r = pool[0]; if (r) td.append(cell('span', '🏅 ' + r.n, true), ' (' + r.r + ') · VS ' + r.v + '.' + (pool[1] ? ' · sonra: ' + pool[1].n : '')); else td.textContent = 'VS şampiyonu'; }
-    else if (fait[d]) { td.append(cell('span', '✅ ' + fait[d], true), ' · kargo yapıldı'); }
+    else if (fait[d]) { td.append(cell('span', '✅ ' + fait[d], true), ' · kargo yapıldı'); if (cede[d]) td.append(' (' + cede[d] + ' yerini bıraktı)'); }
     else if (d < today) td.textContent = '– kayıtlı kargo yok';
     else if (planOf(d)) { const p = planOf(d); if (p === PL.week_end) td.append(cell('span', 'Diğer oyuncular', true), ' · tüm gönüllülere açık'); else td.append(cell('span', '📅 ' + p, true), ' · planlandı'); }
     else {
@@ -1372,7 +1374,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     }
     el('cargo-plan-by').textContent = 'Planı belirleyen: ' + PL.decide_par + ', ' + fr(PL.debut) + ' – ' + fr(PL.fin) + '. Sıra: ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
   }
-  el('cargo-note').textContent = 'Hafta: ' + fr(semaine[0]) + ' – ' + fr(semaine[6]) + '. Sıralama şu ölçüme göre: ' + DATA.date + '. Bu hafta zaten kaptan olanlar önerilerden çıkarılır.';
+  el('cargo-note').textContent = 'Hafta: ' + fr(semaine[0]) + ' – ' + fr(semaine[6]) + '. Sıralama şu ölçüme göre: ' + DATA.date + '. Bu hafta zaten kaptan olanlar önerilerden çıkarılır.' + ' Yerini bırakan önerilen kaptan, bir sonraki haftaya kadar sırasını kaybeder.';
   const hist = el('cargo-hist');
   if (!H.length) hist.appendChild(cell('p', 'Henüz kayıtlı kargo yok.'));
   else {

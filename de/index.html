@@ -240,6 +240,7 @@ summary::marker{color:var(--gold)}
       <ul>
         <li><b>Nur einmal pro Woche</b>: Niemand kann in derselben Woche zweimal Kapitän sein. Wenn du dich durch deine Punkte erneut qualifizierst, übernimmt der Spieler direkt hinter dir das Frachtschiff.</li>
         <li><b>Tausch möglich</b>: Du kannst den vorgesehenen Kapitän fragen, ob du seinen Platz übernehmen darfst. Wenn er zustimmt, kein Problem.</li>
+        <li><b>Platz abgegeben = Runde ausgesetzt</b>: Gibt der vorgeschlagene Kapitän seinen Platz an jemand anderen ab, wird er erst in der folgenden Woche wieder vorgeschlagen.</li>
       </ul>
     </div>
 
@@ -1346,6 +1347,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
   rows.forEach(r => r.hero = heroOf(r));
   const byP = HE ? [...rows].sort((a, b) => b.hero.h - a.hero.h || (b.p || 0) - (a.p || 0)) : [...rows].sort((a, b) => a.pl_puis - b.pl_puis), byC = [...rows].sort((a, b) => a.pl_part - b.pl_part);
   const powTxt = r => !r.hero ? v(r.p) + ' Mio. Stärke' : r.hero.k === 'ok' ? v(r.hero.h) + ' M de héros' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' M de héros (estimé)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + ' Mio. Stärke';
+  const cede = {}; { const seen = new Set(); semaine.forEach((d, k) => { if (k > 5 || !fait[d] || planOf(d)) { if (fait[d]) seen.add(lc(fait[d])); return; } const prop = (k === 5 ? byC : byP).find(r => !seen.has(lc(r.n))); if (prop && lc(prop.n) !== lc(fait[d])) { cede[d] = prop.n; seen.add(lc(prop.n)); taken.add(lc(prop.n)); } seen.add(lc(fait[d])); }); }
   const names = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'], t = el('cargo-rot');
   const cell = (tag, txt, bold) => { const x = document.createElement(tag); if (bold) { const b = document.createElement('b'); b.textContent = txt; x.appendChild(b); } else x.textContent = txt; return x; };
   semaine.forEach((d, k) => {
@@ -1353,7 +1355,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     tr.appendChild(cell('th', names[k] + ' ' + Number(d.slice(8)) + (d === today ? ' · heute Abend' : '')));
     const vsDay = k === 6 && !fait[d] && d >= today && (!planOf(d) || planOf(d) === PL.week_end);
     if (vsDay) { const pool = vsPool(), r = pool[0]; if (r) td.append(cell('span', '🏅 ' + r.n, true), ' (' + r.r + ') · ' + r.v + '. im VS' + (pool[1] ? ' · danach: ' + pool[1].n : '')); else td.textContent = 'VS-Champion'; }
-    else if (fait[d]) { td.append(cell('span', '✅ ' + fait[d], true), ' · erledigt'); }
+    else if (fait[d]) { td.append(cell('span', '✅ ' + fait[d], true), ' · erledigt'); if (cede[d]) td.append(' (' + cede[d] + ' hat seinen Platz abgegeben)'); }
     else if (d < today) td.textContent = '– kein Frachtschiff erfasst';
     else if (planOf(d)) { const p = planOf(d); if (p === PL.week_end) td.append(cell('span', 'Andere Spieler', true), ' · offen für alle Freiwilligen'); else td.append(cell('span', '📅 ' + p, true), ' · laut Plan'); }
     else {
@@ -1372,7 +1374,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     }
     el('cargo-plan-by').textContent = 'Plan beschlossen von ' + PL.decide_par + ', vom ' + fr(PL.debut) + ' bis ' + fr(PL.fin) + '. Reihenfolge: ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
   }
-  el('cargo-note').textContent = 'Woche von ' + fr(semaine[0]) + ' bis ' + fr(semaine[6]) + '. Rangliste nach dem Stand vom ' + DATA.date + '. Kapitäne, die diese Woche schon dran waren, werden bei den Vorschlägen ausgelassen.';
+  el('cargo-note').textContent = 'Woche von ' + fr(semaine[0]) + ' bis ' + fr(semaine[6]) + '. Rangliste nach dem Stand vom ' + DATA.date + '. Kapitäne, die diese Woche schon dran waren, werden bei den Vorschlägen ausgelassen.' + ' Ein vorgeschlagener Kapitän, der seinen Platz abgibt, setzt bis zur folgenden Woche aus.';
   const hist = el('cargo-hist');
   if (!H.length) hist.appendChild(cell('p', 'Noch kein Frachtschiff erfasst.'));
   else {

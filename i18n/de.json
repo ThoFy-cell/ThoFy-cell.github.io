@@ -621,5 +621,6 @@
  "Jang-geum, Theresa, Hilde": "Jang-geum, Theresa, Hilde",
  "Paston, Beaufort, Claire": "Paston, Beaufort, Claire",
  "Stromer, Despin, Suger": "Stromer, Despin, Suger",
- "Goemon, Fugger, Ali Baba": "Goemon, Fugger, Ali Baba"
+ "Goemon, Fugger, Ali Baba": "Goemon, Fugger, Ali Baba",
+"<b>Place laissée = tour passé</b> : si le capitaine proposé laisse sa place à un autre, il ne sera reproposé que la semaine suivante.": "<b>Platz abgegeben = Runde ausgesetzt</b>: Gibt der vorgeschlagene Kapitän seinen Platz an jemand anderen ab, wird er erst in der folgenden Woche wieder vorgeschlagen."
 }

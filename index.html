@@ -240,6 +240,7 @@ summary::marker{color:var(--gold)}
       <ul>
         <li><b>Une seule fois par semaine</b> : personne ne peut être capitaine deux fois dans la même semaine. Si tu es de nouveau qualifié grâce à tes points, c'est le joueur classé juste après toi qui prend le cargo.</li>
         <li><b>Échange possible</b> : tu peux demander au capitaine prévu de prendre sa place. S'il accepte, pas de souci.</li>
+        <li><b>Place laissée = tour passé</b> : si le capitaine proposé laisse sa place à un autre, il ne sera reproposé que la semaine suivante.</li>
       </ul>
     </div>
 
@@ -1344,6 +1345,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
   rows.forEach(r => r.hero = heroOf(r));
   const byP = HE ? [...rows].sort((a, b) => b.hero.h - a.hero.h || (b.p || 0) - (a.p || 0)) : [...rows].sort((a, b) => a.pl_puis - b.pl_puis), byC = [...rows].sort((a, b) => a.pl_part - b.pl_part);
   const powTxt = r => !r.hero ? v(r.p) + ' M de puissance' : r.hero.k === 'ok' ? v(r.hero.h) + ' M de héros' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' M de héros (estimé)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + ' M de puissance';
+  const cede = {}; { const seen = new Set(); semaine.forEach((d, k) => { if (k > 5 || !fait[d] || planOf(d)) { if (fait[d]) seen.add(lc(fait[d])); return; } const prop = (k === 5 ? byC : byP).find(r => !seen.has(lc(r.n))); if (prop && lc(prop.n) !== lc(fait[d])) { cede[d] = prop.n; seen.add(lc(prop.n)); taken.add(lc(prop.n)); } seen.add(lc(fait[d])); }); }
   const names = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'], t = el('cargo-rot');
   const cell = (tag, txt, bold) => { const x = document.createElement(tag); if (bold) { const b = document.createElement('b'); b.textContent = txt; x.appendChild(b); } else x.textContent = txt; return x; };
   semaine.forEach((d, k) => {
@@ -1351,7 +1353,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     tr.appendChild(cell('th', names[k] + ' ' + Number(d.slice(8)) + (d === today ? ' ·  ce soir' : '')));
     const vsDay = k === 6 && !fait[d] && d >= today && (!planOf(d) || planOf(d) === PL.week_end);
     if (vsDay) { const pool = vsPool(), r = pool[0]; if (r) td.append(cell('span', '🏅 ' + r.n, true), ' (' + r.r + ') · ' + r.v + 'e au VS' + (pool[1] ? ' · ensuite : ' + pool[1].n : '')); else td.textContent = 'Champion du VS'; }
-    else if (fait[d]) { td.append(cell('span', '✅ ' + fait[d], true), ' · cargo fait'); }
+    else if (fait[d]) { td.append(cell('span', '✅ ' + fait[d], true), ' · cargo fait'); if (cede[d]) td.append(' (' + cede[d] + ' a laissé sa place)'); }
     else if (d < today) td.textContent = '– pas de cargo enregistré';
     else if (planOf(d)) { const p = planOf(d); if (p === PL.week_end) td.append(cell('span', 'Autres joueurs', true), ' · ouvert à tous les volontaires'); else td.append(cell('span', '📅 ' + p, true), ' · prévu au planning'); }
     else {
@@ -1370,7 +1372,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     }
     el('cargo-plan-by').textContent = 'Planning décidé par ' + PL.decide_par + ', du ' + fr(PL.debut) + ' au ' + fr(PL.fin) + '. Ordre de rotation : ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
   }
-  el('cargo-note').textContent = 'Semaine du ' + fr(semaine[0]) + ' au ' + fr(semaine[6]) + ". Classement d'après le relevé du " + DATA.date + '. Les capitaines déjà passés cette semaine sont écartés des propositions.';
+  el('cargo-note').textContent = 'Semaine du ' + fr(semaine[0]) + ' au ' + fr(semaine[6]) + ". Classement d'après le relevé du " + DATA.date + '. Les capitaines déjà passés cette semaine sont écartés des propositions.' + ' Un capitaine proposé qui laisse sa place passe son tour jusqu’à la semaine suivante.';
   const hist = el('cargo-hist');
   if (!H.length) hist.appendChild(cell('p', 'Aucun cargo enregistré pour le moment.'));
   else {
