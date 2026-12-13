@@ -201,6 +201,7 @@ summary::marker{color:var(--gold)}
     <summary>🧮 How the scores are calculated</summary>
     <p><b>Participation</b> (out of 100): sieges played during the week 30% (out of 6), rank in the ⚔️ VS ranking of the alliance duel (Monday to Saturday total) 25%, ranks in the weekly help, donation and kill rankings 15% each (1st place = full points). <b>Week without sieges</b>: if nobody has played a siege (no attack or counter-attack), sieges do not count and penalise no one: their 30% goes to the VS duel (55%). As soon as one member has played a siege, the normal calculation is back. Penalty of 1 point per chest received beyond 2 (10 maximum).</p>
     <p><b>Reading without VS</b> (on Sundays the VS ranking is no longer shown): help, donations and kills are counted; if there were no sieges either, each of these three rankings counts for one third.</p>
+    <p><b>VS: top 20 only</b> (final duel ranking, read in the end-of-week mail): the top 20 keep their place; the others are “outside top 20” and get the score of a place in the middle of the rest of the ranking.</p>
     <p><b>Power</b>: the player's power compared with the strongest member of the alliance (= 100).</p>
     <p><b>Combined</b>: 70% participation + 30% power.</p>
     <p><b>Trend</b>: ▲ or ▼ under the score = difference from the previous reading. The 📈 line shows the last three readings, oldest to newest. Participation restarts from zero every Monday, because sieges and rankings are counted per week.</p>
@@ -1189,11 +1190,12 @@ function main(DATA, CARGO) {
 DATA.date = trDate(DATA.date); (DATA.historique || []).forEach(h => h.date = trDate(h.date));
 const rp = p => Math.max(0, (100 - (p == null ? 100 : p)) / 99);
 const noS = L => !L.some(x => (x.s || 0) > 0);
+const vsOf = (m, L) => m.v != null ? rp(m.v) : m.vh ? rp((21 + L.length) / 2) : null;
 const M = DATA.membres;
 const maxP = Math.max(...M.map(m => m.p || 0));
 const rows = M.map(m => {
   const s = m.s || 0, malus = Math.min(0.1, 0.01 * Math.max(0, (m.c || 0) - 2));
-  const part = Math.round(100 * ((m.v == null ? (noS(M) ? (rp(m.a) + rp(m.d) + rp(m.e)) / 3 : 0.4 * Math.min(s, 6) / 6 + 0.2 * rp(m.a) + 0.2 * rp(m.d) + 0.2 * rp(m.e)) : (noS(M) ? 0.55 * rp(m.v) : 0.3 * Math.min(s, 6) / 6 + 0.25 * rp(m.v)) + 0.15 * rp(m.a) + 0.15 * rp(m.d) + 0.15 * rp(m.e)) - malus));
+  const vs = vsOf(m, M), part = Math.round(100 * ((vs == null ? (noS(M) ? (rp(m.a) + rp(m.d) + rp(m.e)) / 3 : 0.4 * Math.min(s, 6) / 6 + 0.2 * rp(m.a) + 0.2 * rp(m.d) + 0.2 * rp(m.e)) : (noS(M) ? 0.55 * vs : 0.3 * Math.min(s, 6) / 6 + 0.25 * vs) + 0.15 * rp(m.a) + 0.15 * rp(m.d) + 0.15 * rp(m.e)) - malus));
   const puis = Math.round(100 * (m.p || 0) / maxP);
   return {...m, part, puis, mix: Math.round(0.7 * part + 0.3 * puis)};
 });
@@ -1201,7 +1203,7 @@ const byName = (a, b) => a.n.localeCompare(b.n, 'fr', {sensitivity: 'base'});
 for (const k of ['part', 'puis', 'mix']) [...rows].sort((a, b) => b[k] - a[k] || byName(a, b)).forEach((r, i) => r['pl_' + k] = i + 1);
 const scoreOf = L => { const mx = Math.max(...L.map(m => m.p || 0)), o = {};
   L.forEach(m => { const s = m.s || 0, malus = Math.min(0.1, 0.01 * Math.max(0, (m.c || 0) - 2));
-    const part = Math.round(100 * ((m.v == null ? (noS(L) ? (rp(m.a) + rp(m.d) + rp(m.e)) / 3 : 0.4 * Math.min(s, 6) / 6 + 0.2 * rp(m.a) + 0.2 * rp(m.d) + 0.2 * rp(m.e)) : (noS(L) ? 0.55 * rp(m.v) : 0.3 * Math.min(s, 6) / 6 + 0.25 * rp(m.v)) + 0.15 * rp(m.a) + 0.15 * rp(m.d) + 0.15 * rp(m.e)) - malus)), puis = Math.round(100 * (m.p || 0) / mx);
+    const vs = vsOf(m, L), part = Math.round(100 * ((vs == null ? (noS(L) ? (rp(m.a) + rp(m.d) + rp(m.e)) / 3 : 0.4 * Math.min(s, 6) / 6 + 0.2 * rp(m.a) + 0.2 * rp(m.d) + 0.2 * rp(m.e)) : (noS(L) ? 0.55 * vs : 0.3 * Math.min(s, 6) / 6 + 0.25 * vs) + 0.15 * rp(m.a) + 0.15 * rp(m.d) + 0.15 * rp(m.e)) - malus)), puis = Math.round(100 * (m.p || 0) / mx);
     o[m.n] = {part, puis, mix: Math.round(0.7 * part + 0.3 * puis), p: m.p}; });
   return o; };
 const HIST = (DATA.historique || []).slice(0, 2).map(h => ({date: h.date, by: scoreOf(h.membres)}));
@@ -1217,7 +1219,7 @@ const T = {
   cargo: {icon: '🚢', label: 'Cargo', page: 'page-cargo'},
   mine: {icon: '⛏️', label: 'Gold Mine', page: 'page-mine'},
   part: {icon: '🤝', label: 'Participation', note: 'Sieges of the week, VS duel, help, donations and kills.', key: 'part',
-    det: r => `Sieges ${v(r.s)} · ${r.v != null ? 'VS #' + v(r.v) + ' · ' : ''}Help #${v(r.a)} · Donations #${v(r.d)} · Kills #${v(r.e)}`, score: r => [r.part, '/ 100']},
+    det: r => `Sieges ${v(r.s)} · ${r.v != null ? 'VS #' + v(r.v) + ' · ' : r.vh ? 'VS outside top 20 · ' : ''}Help #${v(r.a)} · Donations #${v(r.d)} · Kills #${v(r.e)}`, score: r => [r.part, '/ 100']},
   puis: {icon: '⚔️', label: 'Power', note: 'Power read from the member list.', key: 'puis',
     det: r => `${v(r.p)}M power`, score: r => [r.puis, '/ 100']},
   mix: {icon: '🏆', label: 'Combined', note: '70% participation + 30% power.', key: 'mix',
