@@ -1348,7 +1348,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
   rows.forEach(r => r.hero = heroOf(r));
   const byP = HE ? [...rows].sort((a, b) => b.hero.h - a.hero.h || (b.p || 0) - (a.p || 0)) : [...rows].sort((a, b) => a.pl_puis - b.pl_puis), byC = [...rows].sort((a, b) => a.pl_part - b.pl_part);
   const powTxt = r => !r.hero ? v(r.p) + ' Mio. Stärke' : r.hero.k === 'ok' ? v(r.hero.h) + ' M de héros' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' M de héros (estimé)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + ' Mio. Stärke';
-  const cede = {}; { const seen = new Set(); semaine.forEach((d, k) => { if (k > 5 || !fait[d] || planOf(d)) { if (fait[d]) seen.add(lc(fait[d])); return; } const prop = (k === 5 ? byC : byP).find(r => !seen.has(lc(r.n))); if (prop && lc(prop.n) !== lc(fait[d])) { cede[d] = prop.n; seen.add(lc(prop.n)); taken.add(lc(prop.n)); } seen.add(lc(fait[d])); }); }
+  const cede = {}; { const seen = new Set(); semaine.forEach((d, k) => { if (k > 5 || !fait[d] || planOf(d)) { if (fait[d]) seen.add(lc(fait[d])); return; } const H0 = H.find(h => h.date === d), prop = H0 && H0.cede ? {n: H0.cede} : (k === 5 ? byC : byP).find(r => !seen.has(lc(r.n))); if (prop && lc(prop.n) !== lc(fait[d])) { cede[d] = prop.n; seen.add(lc(prop.n)); taken.add(lc(prop.n)); } seen.add(lc(fait[d])); }); }
   const names = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'], t = el('cargo-rot');
   const cell = (tag, txt, bold) => { const x = document.createElement(tag); if (bold) { const b = document.createElement('b'); b.textContent = txt; x.appendChild(b); } else x.textContent = txt; return x; };
   semaine.forEach((d, k) => {
