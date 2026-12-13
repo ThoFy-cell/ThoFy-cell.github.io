@@ -1341,7 +1341,8 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     return null;
   };
   const lc = x => String(x).toLowerCase(), taken = new Set(semaine.map(d => fait[d]).filter(Boolean).map(lc));
-  const byV = rows.filter(r => r.v != null).sort((a, b) => a.v - b.v);
+  const VSW = CARGO.vs && CARGO.vs.date >= semaine[0] && CARGO.vs.date <= semaine[6] ? CARGO.vs.classement : null;
+  const byV = VSW ? VSW.map((n, i) => { const r = rows.find(x => lc(x.n) === lc(n)); return r ? {...r, v: i + 1} : null; }).filter(Boolean) : rows.filter(r => r.v != null).sort((a, b) => a.v - b.v);
   const vsPool = () => { const deja = new Set(taken); semaine.slice(0, 6).forEach(d => { const p = !fait[d] && d >= today && planOf(d); if (p && (!PL || p !== PL.week_end)) deja.add(lc(p)); }); return byV.filter(r => !deja.has(lc(r.n))); };
   const HE = CARGO.heros || null, HV = HE ? Object.fromEntries(Object.entries(HE.valeurs).map(([k, x]) => [lc(k), x])) : {};
   const heroOf = r => !HE ? null : (lc(r.n) in HV ? {h: HV[lc(r.n)], k: 'ok'} : (r.p || 0) * HE.part_estimee < HE.seuil ? {h: (r.p || 0) * HE.part_estimee, k: 'est'} : {h: HE.seuil - 0.01, k: 'out'});
