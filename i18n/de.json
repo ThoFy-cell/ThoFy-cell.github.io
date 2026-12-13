@@ -622,5 +622,6 @@
  "Paston, Beaufort, Claire": "Paston, Beaufort, Claire",
  "Stromer, Despin, Suger": "Stromer, Despin, Suger",
  "Goemon, Fugger, Ali Baba": "Goemon, Fugger, Ali Baba",
-"<b>Place laissée = tour passé</b> : si le capitaine proposé laisse sa place à un autre, il ne sera reproposé que la semaine suivante.": "<b>Platz abgegeben = Runde ausgesetzt</b>: Gibt der vorgeschlagene Kapitän seinen Platz an jemand anderen ab, wird er erst in der folgenden Woche wieder vorgeschlagen."
+"<b>Place laissée = tour passé</b> : si le capitaine proposé laisse sa place à un autre, il ne sera reproposé que la semaine suivante.": "<b>Platz abgegeben = Runde ausgesetzt</b>: Gibt der vorgeschlagene Kapitän seinen Platz an jemand anderen ab, wird er erst in der folgenden Woche wieder vorgeschlagen.",
+"<b>Relevé sans VS</b> (le dimanche, le classement VS n'est plus affiché) : on compte aide, dons et éliminations ; s'il n'y a eu aucun siège non plus, ces trois classements comptent pour un tiers chacun.": "<b>Erfassung ohne VS</b> (sonntags wird die VS-Rangliste nicht mehr angezeigt): Hilfe, Spenden und Kills zählen; gab es auch keine Belagerung, zählt jede dieser drei Ranglisten zu einem Drittel."
 }
