@@ -1186,8 +1186,10 @@ summary::marker{color:var(--gold)}
 </div>
 <script>
 function trDate(s){const M=["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],F=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];const m=/^(\d+)(?:er)? (\S+) (\d+)(?: à (\d+) h ?(\d*))?/.exec(s);if(!m)return s;const i=F.indexOf(m[2]);if(i<0)return s;return m[1]+' '+M[i]+' '+m[3]+(m[4]?', '+m[4].padStart(2,'0')+':'+(m[5]||'00').padStart(2,'0')+' (Paris saati)':'');}
+let HEROS = {};
 function main(DATA, CARGO) {
 DATA.date = trDate(DATA.date); (DATA.historique || []).forEach(h => h.date = trDate(h.date));
+  if (CARGO && CARGO.heros) { const RG = CARGO.heros.rangs || {}; HEROS = Object.fromEntries(Object.entries(CARGO.heros.valeurs).map(([k, x]) => [k.toLowerCase(), [x, RG[k] || '?']])); }
 const rp = p => Math.max(0, (100 - (p == null ? 100 : p)) / 99);
 const noS = L => !L.some(x => (x.s || 0) > 0);
 const vsOf = (m, L) => m.v != null ? rp(m.v) : m.vh ? rp((21 + L.length) / 2) : null;
@@ -1220,8 +1222,8 @@ const T = {
   mine: {icon: '⛏️', label: 'Altın Madeni', page: 'page-mine'},
   part: {icon: '🤝', label: 'Katılım', note: 'Haftanın kuşatmaları, VS düellosu, yardım, bağış ve öldürmeler.', key: 'part',
     det: r => `Kuşatma ${v(r.s)} · ${r.v != null ? 'VS ' + v(r.v) + '. · ' : r.vh ? 'VS ilk 20 dışında · ' : ''}Yardım ${v(r.a)}. · Bağış ${v(r.d)}. · Öldürme ${v(r.e)}.`, score: r => [r.part, '/ 100']},
-  puis: {icon: '⚔️', label: 'Güç', note: 'Güç, üye listesinden okundu.', key: 'puis',
-    det: r => `${v(r.p)} M güç`, score: r => [r.puis, '/ 100']},
+  puis: {icon: '⚔️', label: 'Güç', note: 'Güç: oyundaki ittifak Güç sıralaması. Kahraman gücü: sunucu sıralaması, yalnızca ilk 200 içindeki üyeler için biliniyor.', key: 'puis',
+    det: r => `${v(r.p)} M güç · ` + (HEROS[r.n.toLowerCase()] ? `kahramanlar ${v(HEROS[r.n.toLowerCase()][0])} M (sunucuda ${HEROS[r.n.toLowerCase()][1]}.)` : 'kahramanlar: sunucu ilk 200 dışında'), score: r => [r.puis, '/ 100']},
   mix: {icon: '🏆', label: 'Birleşik', note: '%70 katılım + %30 güç.', key: 'mix',
     det: r => `Katılım ${r.part} · Güç ${r.puis}`, score: r => [r.mix, '/ 100']},
   coffres: {icon: '🎁', label: 'Sandıklar', note: '', key: 'coffres'},

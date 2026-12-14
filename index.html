@@ -1185,7 +1185,9 @@ summary::marker{color:var(--gold)}
   </section>
 </div>
 <script>
+let HEROS = {};
 function main(DATA, CARGO) {
+  if (CARGO && CARGO.heros) { const RG = CARGO.heros.rangs || {}; HEROS = Object.fromEntries(Object.entries(CARGO.heros.valeurs).map(([k, x]) => [k.toLowerCase(), [x, RG[k] || '?']])); }
 const rp = p => Math.max(0, (100 - (p == null ? 100 : p)) / 99);
 const noS = L => !L.some(x => (x.s || 0) > 0);
 const vsOf = (m, L) => m.v != null ? rp(m.v) : m.vh ? rp((21 + L.length) / 2) : null;
@@ -1218,8 +1220,8 @@ const T = {
   mine: {icon: '⛏️', label: "Mine d'or", page: 'page-mine'},
   part: {icon: '🤝', label: 'Participation', note: 'Sièges de la semaine, duel VS, aide, dons et éliminations.', key: 'part',
     det: r => `Sièges ${v(r.s)} · ${r.v != null ? 'VS ' + v(r.v) + 'e · ' : r.vh ? 'VS hors top 20 · ' : ''}Aide ${v(r.a)}e · Dons ${v(r.d)}e · Élim. ${v(r.e)}e`, score: r => [r.part, '/ 100']},
-  puis: {icon: '⚔️', label: 'Puissance', note: 'Puissance relevée dans la liste des membres.', key: 'puis',
-    det: r => `${v(r.p)} M de puissance`, score: r => [r.puis, '/ 100']},
+  puis: {icon: '⚔️', label: 'Puissance', note: "Puissance : classement Puissance de l'alliance dans le jeu. Puissance des héros : classement du serveur, connue seulement pour les membres du top 200.", key: 'puis',
+    det: r => `${v(r.p)} M de puissance · ` + (HEROS[r.n.toLowerCase()] ? `héros ${v(HEROS[r.n.toLowerCase()][0])} M (${HEROS[r.n.toLowerCase()][1]}e du serveur)` : 'héros : hors top 200 du serveur'), score: r => [r.puis, '/ 100']},
   mix: {icon: '🏆', label: 'Combiné', note: '70 % participation + 30 % puissance.', key: 'mix',
     det: r => `Participation ${r.part} · Puissance ${r.puis}`, score: r => [r.mix, '/ 100']},
   coffres: {icon: '🎁', label: 'Coffres', note: '', key: 'coffres'},

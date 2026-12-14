@@ -1186,8 +1186,10 @@ summary::marker{color:var(--gold)}
 </div>
 <script>
 function trDate(s){const M=["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],F=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];const m=/^(\d+)(?:er)? (\S+) (\d+)(?: à (\d+) h ?(\d*))?/.exec(s);if(!m)return s;const i=F.indexOf(m[2]);if(i<0)return s;return m[1]+'. '+M[i]+' '+m[3]+(m[4]?' um '+m[4]+':'+(m[5]||'00').padStart(2,'0')+' Uhr (MEZ)':'');}
+let HEROS = {};
 function main(DATA, CARGO) {
 DATA.date = trDate(DATA.date); (DATA.historique || []).forEach(h => h.date = trDate(h.date));
+  if (CARGO && CARGO.heros) { const RG = CARGO.heros.rangs || {}; HEROS = Object.fromEntries(Object.entries(CARGO.heros.valeurs).map(([k, x]) => [k.toLowerCase(), [x, RG[k] || '?']])); }
 const rp = p => Math.max(0, (100 - (p == null ? 100 : p)) / 99);
 const noS = L => !L.some(x => (x.s || 0) > 0);
 const vsOf = (m, L) => m.v != null ? rp(m.v) : m.vh ? rp((21 + L.length) / 2) : null;
@@ -1220,8 +1222,8 @@ const T = {
   mine: {icon: '⛏️', label: 'Goldmine', page: 'page-mine'},
   part: {icon: '🤝', label: 'Beteiligung', note: 'Belagerungen der Woche, VS-Duell, Hilfe, Spenden und Kills.', key: 'part',
     det: r => `Belagerungen ${v(r.s)} · ${r.v != null ? 'VS ' + v(r.v) + '. · ' : r.vh ? 'VS außerhalb Top 20 · ' : ''}Hilfe ${v(r.a)}. · Spenden ${v(r.d)}. · Kills ${v(r.e)}.`, score: r => [r.part, '/ 100']},
-  puis: {icon: '⚔️', label: 'Stärke', note: 'Stärke aus der Mitgliederliste.', key: 'puis',
-    det: r => `${v(r.p)} Mio. Stärke`, score: r => [r.puis, '/ 100']},
+  puis: {icon: '⚔️', label: 'Stärke', note: "Stärke: Allianz-Rangliste Stärke im Spiel. Heldenstärke: Server-Rangliste, nur für Mitglieder in den Top 200 bekannt.", key: 'puis',
+    det: r => `${v(r.p)} Mio. Stärke · ` + (HEROS[r.n.toLowerCase()] ? `Helden ${v(HEROS[r.n.toLowerCase()][0])} Mio. (${HEROS[r.n.toLowerCase()][1]}. auf dem Server)` : 'Helden: außerhalb der Server-Top 200'), score: r => [r.puis, '/ 100']},
   mix: {icon: '🏆', label: 'Kombiniert', note: '70 % Beteiligung + 30 % Stärke.', key: 'mix',
     det: r => `Beteiligung ${r.part} · Stärke ${r.puis}`, score: r => [r.mix, '/ 100']},
   coffres: {icon: '🎁', label: 'Truhen', note: '', key: 'coffres'},
