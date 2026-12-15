@@ -102,6 +102,11 @@ JS = [  # (fragment exact du script français, anglais, allemand)
  ("' Évolution depuis le relevé du ' + HIST[0].date + '.'", "' Trend since the reading of ' + HIST[0].date + '.'", "' Entwicklung seit der Ablesung vom ' + HIST[0].date + '.'"),
  ("{txt: 'nouveau', cls: ''}", "{txt: 'new', cls: ''}", "{txt: 'neu', cls: ''}"),
  ("unit = tab === 'puis' ? ' M' : ''", "unit = tab === 'puis' ? 'M' : ''", "unit = tab === 'puis' ? ' Mio.' : ''"),
+ ("' Lundi → vendredi : rotation entre les membres du top 200 du serveur en puissance des héros.'", "' Monday → Friday: rotation among the members in the server top 200 for hero power.'", "' Montag → Freitag: Rotation unter den Mitgliedern in den Top 200 des Servers bei der Heldenstärke.'"),
+ ("' · dernier tour en semaine : '", "' · last weekday turn: '", "' · letzter Einsatz unter der Woche: '"),
+ ("' · pas encore capitaine en semaine'", "' · not yet a weekday captain'", "' · noch nie Kapitän unter der Woche'"),
+ ("' M de héros'", "'M hero power'", "' Mio. Heldenstärke'"),
+ ("' M de héros (estimé)'", "'M hero power (estimated)'", "' Mio. Heldenstärke (geschätzt)'"),
 ]
 JS_TR = {  # fragment français exact → turc (même ordre que JS)
  "') · ' + r.v + 'e au VS'": "') · VS ' + r.v + '.'",
@@ -170,6 +175,11 @@ JS_TR = {  # fragment français exact → turc (même ordre que JS)
  "' Évolution depuis le relevé du ' + HIST[0].date + '.'": "' Şu ölçümden beri gidişat: ' + HIST[0].date + '.'",
  "{txt: 'nouveau', cls: ''}": "{txt: 'yeni', cls: ''}",
  "unit = tab === 'puis' ? ' M' : ''": "unit = tab === 'puis' ? ' M' : ''",
+ "' Lundi → vendredi : rotation entre les membres du top 200 du serveur en puissance des héros.'": "' Pazartesi → cuma: kahraman gücünde sunucunun ilk 200 oyuncusu içindeki üyeler arasında sıra.'",
+ "' · dernier tour en semaine : '": "' · son hafta içi sırası: '",
+ "' · pas encore capitaine en semaine'": "' · henüz hafta içi kaptan olmadı'",
+ "' M de héros'": "' M kahraman gücü'",
+ "' M de héros (estimé)'": "' M kahraman gücü (tahmini)'",
 }
 MONTHS = {'en': ['January','February','March','April','May','June','July','August','September','October','November','December'],
           'tr': ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],
