@@ -246,6 +246,13 @@ summary::marker{color:var(--gold)}
       </ul>
     </div>
 
+    <div class="card" id="cargo-heros-card">
+      <h3>🦸 Members in the server top 200 for hero power</h3>
+      <p>These are the members who take turns from Monday to Friday. Server ranking « Total Hero Power ».</p>
+      <p class="src" id="cargo-heros-note"></p>
+      <div style="overflow-x:auto"><table class="tbl" id="cargo-heros"></table></div>
+    </div>
+
     <div class="card key" id="cargo-plan-card">
       <h3>📅 Agreed schedule</h3>
       <p class="src" id="cargo-plan-by"></p>
@@ -1387,6 +1394,14 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     el('cargo-plan-by').textContent = 'Schedule decided by ' + PL.decide_par + ', from ' + fr(PL.debut) + ' to ' + fr(PL.fin) + '. Rotation order: ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
   }
   el('cargo-note').textContent = 'Week from ' + fr(semaine[0]) + ' to ' + fr(semaine[6]) + '. Ranking based on the data from ' + DATA.date + '. Captains who already sailed this week are left out of the proposals.' + (useRot ? ' Monday → Friday: rotation among the members in the server top 200 for hero power.' : ' This week: the strongest in heroes, as before.' + ' From Monday 21 December: rotation among the members in the server top 200 for hero power.') + ' A proposed captain who gives up their place passes their turn until the following week.';
+  const hT = el('cargo-heros');
+  if (!HE) el('cargo-heros-card').hidden = true;
+  else {
+    const L = Object.entries(HE.valeurs).sort((a, b) => b[1] - a[1]), RG = HE.rangs || {};
+    el('cargo-heros-note').textContent = 'Reading of ' + fr(HE.date) + ': ' + L.length + ' LoVS members in the top 200. The 200th on the server has ' + v(HE.seuil) + 'M.';
+    const hd = document.createElement('tr'); ['#', 'Member', 'Heroes', 'Server rank'].forEach(x => hd.appendChild(cell('th', x))); hT.appendChild(hd);
+    L.forEach(([n, h], i) => { const tr = document.createElement('tr'), rg = RG[n]; tr.append(cell('td', String(i + 1)), cell('td', n, true), cell('td', v(h) + 'M'), cell('td', rg ? '#' + rg : '–')); hT.appendChild(tr); });
+  }
   const hist = el('cargo-hist');
   if (!H.length) hist.appendChild(cell('p', 'No cargo recorded yet.'));
   else {

@@ -246,6 +246,13 @@ summary::marker{color:var(--gold)}
       </ul>
     </div>
 
+    <div class="card" id="cargo-heros-card">
+      <h3>🦸 Kahraman gücünde sunucunun ilk 200 oyuncusu içindeki üyeler</h3>
+      <p>Pazartesiden cumaya sırayla kaptan olanlar bunlar. Sunucu sıralaması « Toplam Kahraman Gücü ».</p>
+      <p class="src" id="cargo-heros-note"></p>
+      <div style="overflow-x:auto"><table class="tbl" id="cargo-heros"></table></div>
+    </div>
+
     <div class="card key" id="cargo-plan-card">
       <h3>📅 Kararlaştırılan plan</h3>
       <p class="src" id="cargo-plan-by"></p>
@@ -1387,6 +1394,14 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     el('cargo-plan-by').textContent = 'Planı belirleyen: ' + PL.decide_par + ', ' + fr(PL.debut) + ' – ' + fr(PL.fin) + '. Sıra: ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
   }
   el('cargo-note').textContent = 'Hafta: ' + fr(semaine[0]) + ' – ' + fr(semaine[6]) + '. Sıralama şu ölçüme göre: ' + DATA.date + '. Bu hafta zaten kaptan olanlar önerilerden çıkarılır.' + (useRot ? ' Pazartesi → cuma: kahraman gücünde sunucunun ilk 200 oyuncusu içindeki üyeler arasında sıra.' : ' Bu hafta: kahramanlarda en güçlüler, eskisi gibi.' + ' 21 Aralık pazartesiden itibaren: kahraman gücünde sunucunun ilk 200 oyuncusu içindeki üyeler arasında sıra.') + ' Yerini bırakan önerilen kaptan, bir sonraki haftaya kadar sırasını kaybeder.';
+  const hT = el('cargo-heros');
+  if (!HE) el('cargo-heros-card').hidden = true;
+  else {
+    const L = Object.entries(HE.valeurs).sort((a, b) => b[1] - a[1]), RG = HE.rangs || {};
+    el('cargo-heros-note').textContent = fr(HE.date) + ' ölçümü: ilk 200 içinde ' + L.length + ' LoVS üyesi. Sunucunun 200. oyuncusu ' + v(HE.seuil) + ' M.';
+    const hd = document.createElement('tr'); ['#', 'Üye', 'Kahramanlar', 'Sunucu sırası'].forEach(x => hd.appendChild(cell('th', x))); hT.appendChild(hd);
+    L.forEach(([n, h], i) => { const tr = document.createElement('tr'), rg = RG[n]; tr.append(cell('td', String(i + 1)), cell('td', n, true), cell('td', v(h) + ' M'), cell('td', rg ? rg + '.' : '–')); hT.appendChild(tr); });
+  }
   const hist = el('cargo-hist');
   if (!H.length) hist.appendChild(cell('p', 'Henüz kayıtlı kargo yok.'));
   else {

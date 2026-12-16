@@ -246,6 +246,13 @@ summary::marker{color:var(--gold)}
       </ul>
     </div>
 
+    <div class="card" id="cargo-heros-card">
+      <h3>🦸 Membres dans le top 200 du serveur en puissance des héros</h3>
+      <p>Ce sont eux qui passent à tour de rôle du lundi au vendredi. Classement serveur « Puissance Totale des Héros ».</p>
+      <p class="src" id="cargo-heros-note"></p>
+      <div style="overflow-x:auto"><table class="tbl" id="cargo-heros"></table></div>
+    </div>
+
     <div class="card key" id="cargo-plan-card">
       <h3>📅 Planning décidé</h3>
       <p class="src" id="cargo-plan-by"></p>
@@ -1385,6 +1392,14 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     el('cargo-plan-by').textContent = 'Planning décidé par ' + PL.decide_par + ', du ' + fr(PL.debut) + ' au ' + fr(PL.fin) + '. Ordre de rotation : ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
   }
   el('cargo-note').textContent = 'Semaine du ' + fr(semaine[0]) + ' au ' + fr(semaine[6]) + ". Classement d'après le relevé du " + DATA.date + '. Les capitaines déjà passés cette semaine sont écartés des propositions.' + (useRot ? ' Lundi → vendredi : rotation entre les membres du top 200 du serveur en puissance des héros.' : ' Cette semaine : les plus forts en héros, comme avant.' + ' À partir du lundi 21 décembre : rotation entre les membres du top 200 du serveur en puissance des héros.') + ' Un capitaine proposé qui laisse sa place passe son tour jusqu’à la semaine suivante.';
+  const hT = el('cargo-heros');
+  if (!HE) el('cargo-heros-card').hidden = true;
+  else {
+    const L = Object.entries(HE.valeurs).sort((a, b) => b[1] - a[1]), RG = HE.rangs || {};
+    el('cargo-heros-note').textContent = 'Relevé du ' + fr(HE.date) + ' : ' + L.length + ' membres de LoVS dans le top 200. Le 200e du serveur est à ' + v(HE.seuil) + ' M.';
+    const hd = document.createElement('tr'); ['#', 'Membre', 'Héros', 'Place au serveur'].forEach(x => hd.appendChild(cell('th', x))); hT.appendChild(hd);
+    L.forEach(([n, h], i) => { const tr = document.createElement('tr'), rg = RG[n]; tr.append(cell('td', String(i + 1)), cell('td', n, true), cell('td', v(h) + ' M'), cell('td', rg ? rg + 'e' : '–')); hT.appendChild(tr); });
+  }
   const hist = el('cargo-hist');
   if (!H.length) hist.appendChild(cell('p', 'Aucun cargo enregistré pour le moment.'));
   else {

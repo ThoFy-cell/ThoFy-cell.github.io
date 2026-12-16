@@ -36,6 +36,10 @@ def norm(s):  # compatibilité avec les clés d'origine (<a46_0>) : on numérote
     return re.sub(r'<(a|span|small|i|em|code)\d+_\d+>', r, s)
 
 JS = [  # (fragment exact du script français, anglais, allemand)
+ ("'Relevé du ' + fr(HE.date) + ' : ' + L.length + ' membres de LoVS dans le top 200. Le 200e du serveur est à ' + v(HE.seuil) + ' M.'", "'Reading of ' + fr(HE.date) + ': ' + L.length + ' LoVS members in the top 200. The 200th on the server has ' + v(HE.seuil) + 'M.'", "'Stand vom ' + fr(HE.date) + ': ' + L.length + ' LoVS-Mitglieder in den Top 200. Der 200. des Servers hat ' + v(HE.seuil) + ' Mio.'"),
+ ("['#', 'Membre', 'Héros', 'Place au serveur']", "['#', 'Member', 'Heroes', 'Server rank']", "['#', 'Mitglied', 'Helden', 'Platz auf dem Server']"),
+ ("cell('td', v(h) + ' M')", "cell('td', v(h) + 'M')", "cell('td', v(h) + ' Mio.')"),
+ ("rg ? rg + 'e' : '–'", "rg ? '#' + rg : '–'", "rg ? rg + '.' : '–'"),
  ("') · ' + r.v + 'e au VS'", "') · #' + r.v + ' in VS'", "') · ' + r.v + '. im VS'"),
  ("'Champion du VS'", "'VS champion'", "'VS-Champion'"),
  ("x.toLocaleString('fr-FR')", "x.toLocaleString('en-GB')", "x.toLocaleString('de-DE')"),
@@ -110,7 +114,11 @@ JS = [  # (fragment exact du script français, anglais, allemand)
  ("' M de héros'", "'M hero power'", "' Mio. Heldenstärke'"),
  ("' M de héros (estimé)'", "'M hero power (estimated)'", "' Mio. Heldenstärke (geschätzt)'"),
 ]
-JS_TR = {  # fragment français exact → turc (même ordre que JS)
+JS_TR = { "'Relevé du ' + fr(HE.date) + ' : ' + L.length + ' membres de LoVS dans le top 200. Le 200e du serveur est à ' + v(HE.seuil) + ' M.'": "fr(HE.date) + ' ölçümü: ilk 200 içinde ' + L.length + ' LoVS üyesi. Sunucunun 200. oyuncusu ' + v(HE.seuil) + ' M.'",
+ "['#', 'Membre', 'Héros', 'Place au serveur']": "['#', 'Üye', 'Kahramanlar', 'Sunucu sırası']",
+ "cell('td', v(h) + ' M')": "cell('td', v(h) + ' M')",
+ "rg ? rg + 'e' : '–'": "rg ? rg + '.' : '–'",
+  # fragment français exact → turc (même ordre que JS)
  "') · ' + r.v + 'e au VS'": "') · VS ' + r.v + '.'",
  "'Champion du VS'": "'VS şampiyonu'",
  "x.toLocaleString('fr-FR')": "x.toLocaleString('tr-TR')",
