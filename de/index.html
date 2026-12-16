@@ -235,7 +235,7 @@ summary::marker{color:var(--gold)}
     <div class="card">
       <h3>🗓️ Wer ist Kapitän?</h3>
       <table class="tbl">
-        <tr><th>Montag → Freitag</th><td><b>Den Mitgliedern in den Top 200 des Servers vorbehalten</b> bei der Heldenstärke (Rangliste « Gesamte Heldenstärke »): Deine Trupps verteidigen das Frachtschiff, zuerst Trupp 1, dann 2 und 3. Diese Mitglieder sind <b>reihum</b> dran, einer pro Abend: zuerst wer am längsten (oder noch nie) Kapitän unter der Woche war, bei Gleichstand der Stärkste bei den Helden. Ein abgegebener Platz zählt als genutzter Einsatz. Waren in der Woche schon alle dran, kommen die Stärksten außerhalb der Top 200 (Schätzung aus der Gesamtstärke).</td></tr>
+        <tr><th>Montag → Freitag</th><td>Ab Montag, 21. Dezember: <b>Den Mitgliedern in den Top 200 des Servers vorbehalten</b> bei der Heldenstärke (Rangliste « Gesamte Heldenstärke »): Deine Trupps verteidigen das Frachtschiff, zuerst Trupp 1, dann 2 und 3. Diese Mitglieder sind <b>reihum</b> dran, einer pro Abend: zuerst wer am längsten (oder noch nie) Kapitän unter der Woche war, bei Gleichstand der Stärkste bei den Helden. Ein abgegebener Platz zählt als genutzter Einsatz. Waren in der Woche schon alle dran, kommen die Stärksten außerhalb der Top 200 (Schätzung aus der Gesamtstärke).</td></tr>
         <tr><th>Samstag</th><td>Der <b>Beitrags-Champion</b> der Allianz: Platz 1 der Rangliste 🤝 Beteiligung auf dieser Seite.</td></tr>
         <tr><th>Sonntag</th><td>Der <b>VS-Champion</b> (Allianzduell) der Woche. Ist er diese Woche schon Kapitän gewesen, übernimmt der Nächste im VS-Ranking.</td></tr>
       </table>
@@ -1355,8 +1355,9 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
   const isWd = d => { const [y, m, j] = d.split('-').map(Number); return (new Date(y, m - 1, j).getDay() + 6) % 7 < 5; };
   const dern = {}; H.forEach(h => { if (h.date < semaine[0] && isWd(h.date)) { dern[lc(h.capitaine)] = h.date; if (h.cede) dern[lc(h.cede)] = h.date; } });
   const top = byP.filter(r => r.hero && r.hero.k === 'ok').sort((a, b) => (dern[lc(a.n)] || '').localeCompare(dern[lc(b.n)] || '') || b.hero.h - a.hero.h);
-  const byW = HE ? [...top, ...byP.filter(r => !top.includes(r))] : byP;
-  const dernTxt = r => r.hero && r.hero.k === 'ok' ? (dern[lc(r.n)] ? ' · letzter Einsatz unter der Woche: ' + fr(dern[lc(r.n)]) : ' · noch nie Kapitän unter der Woche') : '';
+  const ROT = '2026-12-21', useRot = semaine[0] >= ROT;
+  const byW = HE && useRot ? [...top, ...byP.filter(r => !top.includes(r))] : byP;
+  const dernTxt = r => useRot && r.hero && r.hero.k === 'ok' ? (dern[lc(r.n)] ? ' · letzter Einsatz unter der Woche: ' + fr(dern[lc(r.n)]) : ' · noch nie Kapitän unter der Woche') : '';
   const powTxt = r => !r.hero ? v(r.p) + ' Mio. Stärke' : r.hero.k === 'ok' ? v(r.hero.h) + ' Mio. Heldenstärke' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' Mio. Heldenstärke (geschätzt)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + ' Mio. Stärke';
   const cede = {}; { const seen = new Set(); semaine.forEach((d, k) => { if (k > 5 || !fait[d] || planOf(d)) { if (fait[d]) seen.add(lc(fait[d])); return; } const H0 = H.find(h => h.date === d), prop = H0 && H0.cede ? {n: H0.cede} : (k === 5 ? byC : byW).find(r => !seen.has(lc(r.n))); if (prop && lc(prop.n) !== lc(fait[d])) { cede[d] = prop.n; seen.add(lc(prop.n)); taken.add(lc(prop.n)); } seen.add(lc(fait[d])); }); }
   const names = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'], t = el('cargo-rot');
@@ -1385,7 +1386,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     }
     el('cargo-plan-by').textContent = 'Plan beschlossen von ' + PL.decide_par + ', vom ' + fr(PL.debut) + ' bis ' + fr(PL.fin) + '. Reihenfolge: ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
   }
-  el('cargo-note').textContent = 'Woche von ' + fr(semaine[0]) + ' bis ' + fr(semaine[6]) + '. Rangliste nach dem Stand vom ' + DATA.date + '. Kapitäne, die diese Woche schon dran waren, werden bei den Vorschlägen ausgelassen.' + ' Montag → Freitag: Rotation unter den Mitgliedern in den Top 200 des Servers bei der Heldenstärke.' + ' Ein vorgeschlagener Kapitän, der seinen Platz abgibt, setzt bis zur folgenden Woche aus.';
+  el('cargo-note').textContent = 'Woche von ' + fr(semaine[0]) + ' bis ' + fr(semaine[6]) + '. Rangliste nach dem Stand vom ' + DATA.date + '. Kapitäne, die diese Woche schon dran waren, werden bei den Vorschlägen ausgelassen.' + (useRot ? ' Montag → Freitag: Rotation unter den Mitgliedern in den Top 200 des Servers bei der Heldenstärke.' : ' Diese Woche: die Stärksten bei den Helden, wie bisher.' + ' Ab Montag, 21. Dezember: Rotation unter den Mitgliedern in den Top 200 des Servers bei der Heldenstärke.') + ' Ein vorgeschlagener Kapitän, der seinen Platz abgibt, setzt bis zur folgenden Woche aus.';
   const hist = el('cargo-hist');
   if (!H.length) hist.appendChild(cell('p', 'Noch kein Frachtschiff erfasst.'));
   else {

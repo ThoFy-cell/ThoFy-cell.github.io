@@ -235,7 +235,7 @@ summary::marker{color:var(--gold)}
     <div class="card">
       <h3>🗓️ Kaptan kim?</h3>
       <table class="tbl">
-        <tr><th>Pazartesi → Cuma</th><td><b>Kahraman gücünde sunucu ilk 200'ündeki üyelere ayrılmıştır</b> (« Toplam Kahraman Gücü » sıralaması): kargoyu takımların savunur, önce 1. takım, sonra 2. ve 3. Bu üyeler <b>sırayla</b>, her akşam bir kişi kaptan olur: önce en uzun süredir (ya da hiç) hafta içi kaptan olmayanlar, eşitlikte kahramanlarda en güçlü olan. Bırakılan yer, kullanılmış sıra sayılır. Hafta içinde hepsi kaptan olduysa, ilk 200 dışındaki en güçlüler alınır (toplam güçten tahmin).</td></tr>
+        <tr><th>Pazartesi → Cuma</th><td>21 Aralık pazartesiden itibaren: <b>Kahraman gücünde sunucu ilk 200'ündeki üyelere ayrılmıştır</b> (« Toplam Kahraman Gücü » sıralaması): kargoyu takımların savunur, önce 1. takım, sonra 2. ve 3. Bu üyeler <b>sırayla</b>, her akşam bir kişi kaptan olur: önce en uzun süredir (ya da hiç) hafta içi kaptan olmayanlar, eşitlikte kahramanlarda en güçlü olan. Bırakılan yer, kullanılmış sıra sayılır. Hafta içinde hepsi kaptan olduysa, ilk 200 dışındaki en güçlüler alınır (toplam güçten tahmin).</td></tr>
         <tr><th>Cumartesi</th><td>İttifakın <b>katkı şampiyonu</b>: bu sitedeki 🤝 Katılım sıralamasının birincisi.</td></tr>
         <tr><th>Pazar</th><td>Haftanın <b>VS şampiyonu</b> (İttifak Düellosu). Bu hafta kargoyu zaten yaptıysa, VS sıralamasındaki bir sonraki oyuncu alır.</td></tr>
       </table>
@@ -1355,8 +1355,9 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
   const isWd = d => { const [y, m, j] = d.split('-').map(Number); return (new Date(y, m - 1, j).getDay() + 6) % 7 < 5; };
   const dern = {}; H.forEach(h => { if (h.date < semaine[0] && isWd(h.date)) { dern[lc(h.capitaine)] = h.date; if (h.cede) dern[lc(h.cede)] = h.date; } });
   const top = byP.filter(r => r.hero && r.hero.k === 'ok').sort((a, b) => (dern[lc(a.n)] || '').localeCompare(dern[lc(b.n)] || '') || b.hero.h - a.hero.h);
-  const byW = HE ? [...top, ...byP.filter(r => !top.includes(r))] : byP;
-  const dernTxt = r => r.hero && r.hero.k === 'ok' ? (dern[lc(r.n)] ? ' · son hafta içi sırası: ' + fr(dern[lc(r.n)]) : ' · henüz hafta içi kaptan olmadı') : '';
+  const ROT = '2026-12-21', useRot = semaine[0] >= ROT;
+  const byW = HE && useRot ? [...top, ...byP.filter(r => !top.includes(r))] : byP;
+  const dernTxt = r => useRot && r.hero && r.hero.k === 'ok' ? (dern[lc(r.n)] ? ' · son hafta içi sırası: ' + fr(dern[lc(r.n)]) : ' · henüz hafta içi kaptan olmadı') : '';
   const powTxt = r => !r.hero ? v(r.p) + ' M güç' : r.hero.k === 'ok' ? v(r.hero.h) + ' M kahraman gücü' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' M kahraman gücü (tahmini)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + ' M güç';
   const cede = {}; { const seen = new Set(); semaine.forEach((d, k) => { if (k > 5 || !fait[d] || planOf(d)) { if (fait[d]) seen.add(lc(fait[d])); return; } const H0 = H.find(h => h.date === d), prop = H0 && H0.cede ? {n: H0.cede} : (k === 5 ? byC : byW).find(r => !seen.has(lc(r.n))); if (prop && lc(prop.n) !== lc(fait[d])) { cede[d] = prop.n; seen.add(lc(prop.n)); taken.add(lc(prop.n)); } seen.add(lc(fait[d])); }); }
   const names = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'], t = el('cargo-rot');
@@ -1385,7 +1386,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     }
     el('cargo-plan-by').textContent = 'Planı belirleyen: ' + PL.decide_par + ', ' + fr(PL.debut) + ' – ' + fr(PL.fin) + '. Sıra: ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
   }
-  el('cargo-note').textContent = 'Hafta: ' + fr(semaine[0]) + ' – ' + fr(semaine[6]) + '. Sıralama şu ölçüme göre: ' + DATA.date + '. Bu hafta zaten kaptan olanlar önerilerden çıkarılır.' + ' Pazartesi → cuma: kahraman gücünde sunucunun ilk 200 oyuncusu içindeki üyeler arasında sıra.' + ' Yerini bırakan önerilen kaptan, bir sonraki haftaya kadar sırasını kaybeder.';
+  el('cargo-note').textContent = 'Hafta: ' + fr(semaine[0]) + ' – ' + fr(semaine[6]) + '. Sıralama şu ölçüme göre: ' + DATA.date + '. Bu hafta zaten kaptan olanlar önerilerden çıkarılır.' + (useRot ? ' Pazartesi → cuma: kahraman gücünde sunucunun ilk 200 oyuncusu içindeki üyeler arasında sıra.' : ' Bu hafta: kahramanlarda en güçlüler, eskisi gibi.' + ' 21 Aralık pazartesiden itibaren: kahraman gücünde sunucunun ilk 200 oyuncusu içindeki üyeler arasında sıra.') + ' Yerini bırakan önerilen kaptan, bir sonraki haftaya kadar sırasını kaybeder.';
   const hist = el('cargo-hist');
   if (!H.length) hist.appendChild(cell('p', 'Henüz kayıtlı kargo yok.'));
   else {

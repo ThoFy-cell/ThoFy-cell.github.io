@@ -235,7 +235,7 @@ summary::marker{color:var(--gold)}
     <div class="card">
       <h3>🗓️ Qui est capitaine ?</h3>
       <table class="tbl">
-        <tr><th>Lundi → vendredi</th><td><b>Réservé aux membres du top 200 du serveur</b> en puissance des héros (classement « Puissance Totale des Héros ») : ce sont tes escouades qui défendent le cargo, la 1 d'abord, puis la 2 et la 3. Ces membres passent <b>à tour de rôle</b>, un par soir : d'abord ceux qui n'ont pas été capitaine en semaine depuis le plus longtemps (ou jamais), à égalité le plus fort en héros. Une place laissée compte comme un tour passé. Si tous sont déjà passés dans la semaine, on prend les plus forts hors top 200 (estimation à partir de la puissance totale).</td></tr>
+        <tr><th>Lundi → vendredi</th><td>À partir du lundi 21 décembre : <b>Réservé aux membres du top 200 du serveur</b> en puissance des héros (classement « Puissance Totale des Héros ») : ce sont tes escouades qui défendent le cargo, la 1 d'abord, puis la 2 et la 3. Ces membres passent <b>à tour de rôle</b>, un par soir : d'abord ceux qui n'ont pas été capitaine en semaine depuis le plus longtemps (ou jamais), à égalité le plus fort en héros. Une place laissée compte comme un tour passé. Si tous sont déjà passés dans la semaine, on prend les plus forts hors top 200 (estimation à partir de la puissance totale).</td></tr>
         <tr><th>Samedi</th><td>Le <b>champion de contribution</b> à l'alliance : le premier du classement 🤝 Participation de ce site.</td></tr>
         <tr><th>Dimanche</th><td>Le <b>champion du VS</b> (duel d'alliance) de la semaine. S'il a déjà fait le cargo cette semaine, c'est le suivant au classement VS.</td></tr>
       </table>
@@ -1353,8 +1353,9 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
   const isWd = d => { const [y, m, j] = d.split('-').map(Number); return (new Date(y, m - 1, j).getDay() + 6) % 7 < 5; };
   const dern = {}; H.forEach(h => { if (h.date < semaine[0] && isWd(h.date)) { dern[lc(h.capitaine)] = h.date; if (h.cede) dern[lc(h.cede)] = h.date; } });
   const top = byP.filter(r => r.hero && r.hero.k === 'ok').sort((a, b) => (dern[lc(a.n)] || '').localeCompare(dern[lc(b.n)] || '') || b.hero.h - a.hero.h);
-  const byW = HE ? [...top, ...byP.filter(r => !top.includes(r))] : byP;
-  const dernTxt = r => r.hero && r.hero.k === 'ok' ? (dern[lc(r.n)] ? ' · dernier tour en semaine : ' + fr(dern[lc(r.n)]) : ' · pas encore capitaine en semaine') : '';
+  const ROT = '2026-12-21', useRot = semaine[0] >= ROT;
+  const byW = HE && useRot ? [...top, ...byP.filter(r => !top.includes(r))] : byP;
+  const dernTxt = r => useRot && r.hero && r.hero.k === 'ok' ? (dern[lc(r.n)] ? ' · dernier tour en semaine : ' + fr(dern[lc(r.n)]) : ' · pas encore capitaine en semaine') : '';
   const powTxt = r => !r.hero ? v(r.p) + ' M de puissance' : r.hero.k === 'ok' ? v(r.hero.h) + ' M de héros' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + ' M de héros (estimé)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + ' M de puissance';
   const cede = {}; { const seen = new Set(); semaine.forEach((d, k) => { if (k > 5 || !fait[d] || planOf(d)) { if (fait[d]) seen.add(lc(fait[d])); return; } const H0 = H.find(h => h.date === d), prop = H0 && H0.cede ? {n: H0.cede} : (k === 5 ? byC : byW).find(r => !seen.has(lc(r.n))); if (prop && lc(prop.n) !== lc(fait[d])) { cede[d] = prop.n; seen.add(lc(prop.n)); taken.add(lc(prop.n)); } seen.add(lc(fait[d])); }); }
   const names = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'], t = el('cargo-rot');
@@ -1383,7 +1384,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     }
     el('cargo-plan-by').textContent = 'Planning décidé par ' + PL.decide_par + ', du ' + fr(PL.debut) + ' au ' + fr(PL.fin) + '. Ordre de rotation : ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
   }
-  el('cargo-note').textContent = 'Semaine du ' + fr(semaine[0]) + ' au ' + fr(semaine[6]) + ". Classement d'après le relevé du " + DATA.date + '. Les capitaines déjà passés cette semaine sont écartés des propositions.' + ' Lundi → vendredi : rotation entre les membres du top 200 du serveur en puissance des héros.' + ' Un capitaine proposé qui laisse sa place passe son tour jusqu’à la semaine suivante.';
+  el('cargo-note').textContent = 'Semaine du ' + fr(semaine[0]) + ' au ' + fr(semaine[6]) + ". Classement d'après le relevé du " + DATA.date + '. Les capitaines déjà passés cette semaine sont écartés des propositions.' + (useRot ? ' Lundi → vendredi : rotation entre les membres du top 200 du serveur en puissance des héros.' : ' Cette semaine : les plus forts en héros, comme avant.' + ' À partir du lundi 21 décembre : rotation entre les membres du top 200 du serveur en puissance des héros.') + ' Un capitaine proposé qui laisse sa place passe son tour jusqu’à la semaine suivante.';
   const hist = el('cargo-hist');
   if (!H.length) hist.appendChild(cell('p', 'Aucun cargo enregistré pour le moment.'));
   else {
