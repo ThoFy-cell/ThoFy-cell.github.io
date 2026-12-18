@@ -202,6 +202,7 @@ summary::marker{color:var(--gold)}
     <p><b>Katılım</b> (100 üzerinden): hafta içinde oynanan kuşatmalar %30 (6 üzerinden), ittifak düellosunun ⚔️ VS sıralamasındaki yer (pazartesiden cumartesiye toplam) %25, haftalık yardım, bağış ve öldürme sıralamalarındaki yerler her biri %15 (1. sıra = tam puan). <b>Kuşatmasız hafta</b>: hiç kimse kuşatma oynamadıysa (saldırı ya da karşı saldırı yoksa), kuşatmalar sayılmaz ve kimseyi cezalandırmaz: %30'luk payları VS düellosuna geçer (%55). Bir üye bir kuşatma oynar oynamaz normal hesaplama geri gelir. 2'nin üzerinde alınan her sandık için 1 puan ceza (en fazla 10).</p>
     <p><b>VS'siz ölçüm</b> (pazar günü VS sıralaması artık gösterilmez): yardım, bağış ve öldürmeler sayılır; hiç kuşatma da olmadıysa, bu üç sıralamanın her biri üçte bir sayılır.</p>
     <p><b>VS: yalnızca ilk 20</b> (hafta sonu postasındaki düello final sıralaması): ilk 20 yerini korur; diğerleri “ilk 20 dışında” sayılır ve sıralamanın geri kalanının ortasındaki bir yerin puanını alır.</p>
+    <p><b>VS puanları</b>: oyuncunun haftalık İttifak Düellosu sıralamasındaki puanı (İttifak Düellosu → Sıralamalar → Haftalık Sıralama); herkesin gelişimini izlemek için her hafta kaydedilir. İşaretler: 🟢 ittifak medyanının üstünde, 🟠 altında, 🔴 medyanın dörtte birinden az, ⚪ 0 puan. Cumartesi çift sayılır: düello bitmeden alınan ölçüm henüz son sonuç değildir.</p>
     <p><b>Güç</b>: oyuncunun gücü, ittifakın en güçlü üyesine göre (= 100).</p>
     <p><b>Birleşik</b>: %70 katılım + %30 güç.</p>
     <p><b>Gidişat</b>: puanın altındaki ▲ veya ▼ = önceki ölçüme göre fark. 📈 satırı son üç ölçümü eskiden yeniye gösterir. Kuşatmalar ve sıralamalar haftalık sayıldığı için katılım her pazartesi sıfırdan başlar.</p>
@@ -1193,7 +1194,7 @@ summary::marker{color:var(--gold)}
 </div>
 <script>
 function trDate(s){const M=["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],F=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];const m=/^(\d+)(?:er)? (\S+) (\d+)(?: à (\d+) h ?(\d*))?/.exec(s);if(!m)return s;const i=F.indexOf(m[2]);if(i<0)return s;return m[1]+' '+M[i]+' '+m[3]+(m[4]?', '+m[4].padStart(2,'0')+':'+(m[5]||'00').padStart(2,'0')+' (Paris saati)':'');}
-let HEROS = {};
+let HEROS = {}, VSD = {semaines: []};
 function main(DATA, CARGO) {
 DATA.date = trDate(DATA.date); (DATA.historique || []).forEach(h => h.date = trDate(h.date));
   if (CARGO && CARGO.heros) { const RG = CARGO.heros.rangs || {}; HEROS = Object.fromEntries(Object.entries(CARGO.heros.valeurs).map(([k, x]) => [k.toLowerCase(), [x, RG[k] || '?']])); }
@@ -1233,6 +1234,7 @@ const T = {
     det: r => `${v(r.p)} M güç · ` + (HEROS[r.n.toLowerCase()] ? `kahramanlar ${v(HEROS[r.n.toLowerCase()][0])} M (sunucuda ${HEROS[r.n.toLowerCase()][1]}.)` : 'kahramanlar: sunucu ilk 200 dışında'), score: r => [r.puis, '/ 100']},
   mix: {icon: '🏆', label: 'Birleşik', note: '%70 katılım + %30 güç.', key: 'mix',
     det: r => `Katılım ${r.part} · Güç ${r.puis}`, score: r => [r.mix, '/ 100']},
+  duel: {icon: '🎯', label: 'VS puanları', note: '', key: 'duel'},
   coffres: {icon: '🎁', label: 'Sandıklar', note: '', key: 'coffres'},
   regles: {icon: '📜', label: 'Kurallar', page: 'page-regles'}
 };
@@ -1280,7 +1282,8 @@ function draw() {
   const list = el('list'); list.replaceChildren();
   el('stockbox').hidden = tab !== 'coffres';
   let shown;
-  if (tab === 'coffres') {
+  if (tab === 'duel') shown = drawDuel(keep, list);
+  else if (tab === 'coffres') {
     const stock = Math.max(0, parseInt(el('stock').value, 10) || 0);
     const nb = r => r.seuils.filter(x => x <= stock).length;
     const gagnants = rows.filter(r => nb(r) > 0).length;
@@ -1304,6 +1307,33 @@ function draw() {
       list.appendChild(line(p, p <= 3 ? 'g' + p : '', r.n, r.r, t.det(r), big, small, past.length ? '📈 ' + [...past, cur].map(v).join(' → ') + unit : '', delta)); });
   }
   if (!shown.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Eşleşen üye yok.'; list.appendChild(e); }
+}
+function drawDuel(keep, list) {
+  const S = VSD.semaines || [], W = S[0];
+  if (!W) { el('note').textContent = 'Henüz VS puanı ölçümü yok.'; return []; }
+  const pts = W.points, prev = S[1] ? S[1].points : null;
+  const all = rows.map(r => ({r, p: pts[r.n] || 0})).sort((a, b) => b.p - a.p || byName(a.r, b.r));
+  const vals = all.map(x => x.p), tot = vals.reduce((a, b) => a + b, 0), top = vals[0] || 1;
+  const med = [...vals].sort((a, b) => a - b)[Math.floor(vals.length / 2)], zero = vals.filter(x => !x).length;
+  const M1 = x => (x / 1e6).toLocaleString('tr-TR', {maximumFractionDigits: 2});
+  const dm = x => x.slice(8, 10) + '/' + x.slice(5, 7);
+  el('note').textContent = 'Haftalık İttifak Düellosu sıralaması, hafta başı ' + dm(W.lundi) + ', ölçüm ' + dm(W.releve) + ' saat ' + W.releve.slice(11) + (W.final ? ' (son sıralama). ' : ' (düello sürüyor). ')
+    + 'İttifak: toplam ' + M1(tot) + ' M puan, medyan ' + M1(med) + ' M, 0 puanlı üye: ' + zero + '.'
+    + (prev ? ' ▲/▼ = şu haftaya göre fark: ' + dm(S[1].lundi) + '.' : ' Haftalık takip (▲/▼ ve 📈) bir sonraki ölçümle başlar.');
+  const shown = all.filter(x => keep(x.r));
+  shown.forEach(x => {
+    const i = all.indexOf(x) + 1, r = x.r, p = x.p;
+    const niv = !p ? '⚪ 0 puan' : p >= med ? '🟢 medyanın üstünde' : p >= med / 4 ? '🟠 medyanın altında' : '🔴 medyanın dörtte birinden az';
+    let delta = null;
+    if (prev) {
+      if (prev[r.n] == null) delta = {txt: 'yeni', cls: ''};
+      else { const d = Math.round((p - prev[r.n]) / 1e4) / 100; delta = {txt: (d > 0 ? '▲ +' + v(d) : d < 0 ? '▼ −' + v(-d) : '= 0') + ' M', cls: d > 0 ? 'up' : d < 0 ? 'down' : ''}; }
+    }
+    const hist = S.slice(0, 6).map(w => w.points[r.n]).reverse();
+    list.appendChild(line(i, i <= 3 ? 'g' + i : '', r.n, r.r, Math.round(100 * p / top) + ' % (1.ye göre) · ' + niv, M1(p), 'M puan',
+      S.length > 1 ? '📈 ' + hist.map(h => h == null ? '–' : M1(h)).join(' → ') + ' M' : '', delta));
+  });
+  return shown.map(x => x.r);
 }
 const DUEL = [
   ['😴 Pazar: dinlenme', "Bugün düello yok. Önemli hiçbir şey harcama, uzun inşaatlarını başlat ve pazartesiyi hazırla."],
@@ -1416,7 +1446,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
 el('q').oninput = draw; el('rang').onchange = draw; el('stock').oninput = draw;
 draw();
 }
-Promise.all([fetch('../data.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()), fetch('../cargo.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({historique: []}))]).then(([d, c]) => main(d, c))
+Promise.all([fetch('../data.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()), fetch('../cargo.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({historique: []})), fetch('../vs.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({semaines: []}))]).then(([d, c, w]) => { VSD = w; main(d, c); })
   .catch(() => { document.getElementById('sub').textContent = 'Sıralama yüklenemedi, birazdan tekrar dene.'; });
 { // planning duel + course
   const pl = document.getElementById('planning');

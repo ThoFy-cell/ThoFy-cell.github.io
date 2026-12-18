@@ -202,6 +202,7 @@ summary::marker{color:var(--gold)}
     <p><b>Beteiligung</b> (von 100): Belagerungen der Woche 30 % (von 6), Platz in der ⚔️ VS-Wertung des Allianzduells (Summe von Montag bis Samstag) 25 %, Plätze in den Wochenwertungen für Hilfe, Spenden und Kills je 15 % (1. Platz = volle Punktzahl). <b>Woche ohne Belagerung</b>: Hat niemand eine Belagerung gespielt (kein Angriff, kein Gegenangriff), zählen Belagerungen nicht und benachteiligen niemanden: Ihre 30 % gehen an das VS-Duell (55 %). Sobald ein Mitglied eine Belagerung gespielt hat, gilt wieder die normale Berechnung. Abzug von 1 Punkt pro Truhe über 2 hinaus (höchstens 10).</p>
     <p><b>Erfassung ohne VS</b> (sonntags wird die VS-Rangliste nicht mehr angezeigt): Hilfe, Spenden und Kills zählen; gab es auch keine Belagerung, zählt jede dieser drei Ranglisten zu einem Drittel.</p>
     <p><b>VS: nur die ersten 20</b> (Endstand des Duells, aus der Post zum Wochenende): Die ersten 20 behalten ihren Platz; die anderen sind „außerhalb Top 20“ und erhalten die Note eines Platzes in der Mitte der übrigen Rangliste.</p>
+    <p><b>VS-Punkte</b>: Punkte des Spielers in der Wochenrangliste des Allianzduells (Allianzduell → Ranglisten → Wochenrangliste), jede Woche erfasst, um den Fortschritt jedes Mitglieds zu verfolgen. Markierungen: 🟢 über dem Median der Allianz, 🟠 darunter, 🔴 unter einem Viertel des Medians, ⚪ 0 Punkte. Der Samstag zählt doppelt: Ein Stand vor dem Ende des Duells ist noch nicht das Endergebnis.</p>
     <p><b>Stärke</b>: Stärke des Spielers im Verhältnis zum stärksten Mitglied der Allianz (= 100).</p>
     <p><b>Kombiniert</b>: 70 % Beteiligung + 30 % Stärke.</p>
     <p><b>Entwicklung</b>: ▲ oder ▼ unter der Note = Unterschied zur vorigen Ablesung. Die Zeile 📈 zeigt die letzten drei Ablesungen, von der ältesten zur neuesten. Die Beteiligung beginnt jeden Montag wieder bei null, weil Belagerungen und Ranglisten pro Woche gezählt werden.</p>
@@ -1193,7 +1194,7 @@ summary::marker{color:var(--gold)}
 </div>
 <script>
 function trDate(s){const M=["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],F=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];const m=/^(\d+)(?:er)? (\S+) (\d+)(?: à (\d+) h ?(\d*))?/.exec(s);if(!m)return s;const i=F.indexOf(m[2]);if(i<0)return s;return m[1]+'. '+M[i]+' '+m[3]+(m[4]?' um '+m[4]+':'+(m[5]||'00').padStart(2,'0')+' Uhr (MEZ)':'');}
-let HEROS = {};
+let HEROS = {}, VSD = {semaines: []};
 function main(DATA, CARGO) {
 DATA.date = trDate(DATA.date); (DATA.historique || []).forEach(h => h.date = trDate(h.date));
   if (CARGO && CARGO.heros) { const RG = CARGO.heros.rangs || {}; HEROS = Object.fromEntries(Object.entries(CARGO.heros.valeurs).map(([k, x]) => [k.toLowerCase(), [x, RG[k] || '?']])); }
@@ -1233,6 +1234,7 @@ const T = {
     det: r => `${v(r.p)} Mio. Stärke · ` + (HEROS[r.n.toLowerCase()] ? `Helden ${v(HEROS[r.n.toLowerCase()][0])} Mio. (${HEROS[r.n.toLowerCase()][1]}. auf dem Server)` : 'Helden: außerhalb der Server-Top 200'), score: r => [r.puis, '/ 100']},
   mix: {icon: '🏆', label: 'Kombiniert', note: '70 % Beteiligung + 30 % Stärke.', key: 'mix',
     det: r => `Beteiligung ${r.part} · Stärke ${r.puis}`, score: r => [r.mix, '/ 100']},
+  duel: {icon: '🎯', label: 'VS-Punkte', note: '', key: 'duel'},
   coffres: {icon: '🎁', label: 'Truhen', note: '', key: 'coffres'},
   regles: {icon: '📜', label: 'Regeln', page: 'page-regles'}
 };
@@ -1280,7 +1282,8 @@ function draw() {
   const list = el('list'); list.replaceChildren();
   el('stockbox').hidden = tab !== 'coffres';
   let shown;
-  if (tab === 'coffres') {
+  if (tab === 'duel') shown = drawDuel(keep, list);
+  else if (tab === 'coffres') {
     const stock = Math.max(0, parseInt(el('stock').value, 10) || 0);
     const nb = r => r.seuils.filter(x => x <= stock).length;
     const gagnants = rows.filter(r => nb(r) > 0).length;
@@ -1304,6 +1307,33 @@ function draw() {
       list.appendChild(line(p, p <= 3 ? 'g' + p : '', r.n, r.r, t.det(r), big, small, past.length ? '📈 ' + [...past, cur].map(v).join(' → ') + unit : '', delta)); });
   }
   if (!shown.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Kein Mitglied passt.'; list.appendChild(e); }
+}
+function drawDuel(keep, list) {
+  const S = VSD.semaines || [], W = S[0];
+  if (!W) { el('note').textContent = 'Noch kein Stand der VS-Punkte.'; return []; }
+  const pts = W.points, prev = S[1] ? S[1].points : null;
+  const all = rows.map(r => ({r, p: pts[r.n] || 0})).sort((a, b) => b.p - a.p || byName(a.r, b.r));
+  const vals = all.map(x => x.p), tot = vals.reduce((a, b) => a + b, 0), top = vals[0] || 1;
+  const med = [...vals].sort((a, b) => a - b)[Math.floor(vals.length / 2)], zero = vals.filter(x => !x).length;
+  const M1 = x => (x / 1e6).toLocaleString('de-DE', {maximumFractionDigits: 2});
+  const dm = x => x.slice(8, 10) + '/' + x.slice(5, 7);
+  el('note').textContent = 'Wochenrangliste des Allianzduells, Woche vom ' + dm(W.lundi) + ', Stand vom ' + dm(W.releve) + ' um ' + W.releve.slice(11) + (W.final ? ' (Endstand). ' : ' (Duell läuft noch). ')
+    + 'Allianz: insgesamt ' + M1(tot) + ' Mio. Punkte, Median ' + M1(med) + ' Mio., ' + zero + ' Mitglied(er) mit 0 Punkten.'
+    + (prev ? ' ▲/▼ = Unterschied zur Woche vom ' + dm(S[1].lundi) + '.' : ' Die Entwicklung Woche für Woche (▲/▼ und 📈) beginnt mit dem nächsten Stand.');
+  const shown = all.filter(x => keep(x.r));
+  shown.forEach(x => {
+    const i = all.indexOf(x) + 1, r = x.r, p = x.p;
+    const niv = !p ? '⚪ 0 Punkte' : p >= med ? '🟢 über dem Median' : p >= med / 4 ? '🟠 unter dem Median' : '🔴 unter einem Viertel des Medians';
+    let delta = null;
+    if (prev) {
+      if (prev[r.n] == null) delta = {txt: 'neu', cls: ''};
+      else { const d = Math.round((p - prev[r.n]) / 1e4) / 100; delta = {txt: (d > 0 ? '▲ +' + v(d) : d < 0 ? '▼ −' + v(-d) : '= 0') + ' M', cls: d > 0 ? 'up' : d < 0 ? 'down' : ''}; }
+    }
+    const hist = S.slice(0, 6).map(w => w.points[r.n]).reverse();
+    list.appendChild(line(i, i <= 3 ? 'g' + i : '', r.n, r.r, Math.round(100 * p / top) + ' % des Ersten · ' + niv, M1(p), 'Mio. Pkt.',
+      S.length > 1 ? '📈 ' + hist.map(h => h == null ? '–' : M1(h)).join(' → ') + ' M' : '', delta));
+  });
+  return shown.map(x => x.r);
 }
 const DUEL = [
   ['😴 Sonntag: Ruhetag', "Heute kein Duell. Gib nichts Wichtiges aus, starte lange Bauten und bereite Montag vor."],
@@ -1416,7 +1446,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
 el('q').oninput = draw; el('rang').onchange = draw; el('stock').oninput = draw;
 draw();
 }
-Promise.all([fetch('../data.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()), fetch('../cargo.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({historique: []}))]).then(([d, c]) => main(d, c))
+Promise.all([fetch('../data.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()), fetch('../cargo.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({historique: []})), fetch('../vs.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({semaines: []}))]).then(([d, c, w]) => { VSD = w; main(d, c); })
   .catch(() => { document.getElementById('sub').textContent = 'Die Rangliste konnte nicht geladen werden, versuch es gleich noch einmal.'; });
 { // planning duel + course
   const pl = document.getElementById('planning');

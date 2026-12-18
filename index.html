@@ -202,6 +202,7 @@ summary::marker{color:var(--gold)}
     <p><b>Participation</b> (sur 100) : sièges joués dans la semaine 30 % (sur 6), place au classement ⚔️ VS du duel d'alliance (cumul du lundi au samedi) 25 %, places aux classements hebdomadaires d'aide, de dons et d'éliminations 15 % chacun (1re place = tous les points). <b>Semaine sans siège</b> : si personne n'a joué de siège (aucune attaque ni contre-attaque), les sièges ne comptent pas et ne pénalisent personne : leurs 30 % passent au duel VS (55 %). Dès qu'un membre a joué un siège, le calcul normal revient. Malus de 1 point par coffre reçu au-delà de 2 (10 au maximum).</p>
     <p><b>Relevé sans VS</b> (le dimanche, le classement VS n'est plus affiché) : on compte aide, dons et éliminations ; s'il n'y a eu aucun siège non plus, ces trois classements comptent pour un tiers chacun.</p>
     <p><b>VS : 20 premiers seulement</b> (classement final du duel, lu dans le courrier de fin de semaine) : les 20 premiers gardent leur place ; les autres sont « hors top 20 » et reçoivent la note d'une place au milieu du reste du classement.</p>
+    <p><b>Points VS</b> : points du joueur au classement hebdo du duel d'alliance (Duel d'Alliance → Classements → Classement Hebdo), relevés chaque semaine pour suivre la progression de chacun. Repères : 🟢 au-dessus de la médiane de l'alliance, 🟠 en dessous, 🔴 moins du quart de la médiane, ⚪ 0 point. Le samedi compte double : un relevé avant la fin du duel n'est pas encore le résultat final.</p>
     <p><b>Puissance</b> : puissance du joueur rapportée au plus puissant de l'alliance (= 100).</p>
     <p><b>Combiné</b> : 70 % participation + 30 % puissance.</p>
     <p><b>Évolution</b> : ▲ ou ▼ sous la note = écart avec le relevé précédent. La ligne 📈 montre les trois derniers relevés, du plus ancien au plus récent. La participation repart de zéro chaque lundi, car les sièges et les classements sont comptés par semaine.</p>
@@ -1192,7 +1193,7 @@ summary::marker{color:var(--gold)}
   </section>
 </div>
 <script>
-let HEROS = {};
+let HEROS = {}, VSD = {semaines: []};
 function main(DATA, CARGO) {
   if (CARGO && CARGO.heros) { const RG = CARGO.heros.rangs || {}; HEROS = Object.fromEntries(Object.entries(CARGO.heros.valeurs).map(([k, x]) => [k.toLowerCase(), [x, RG[k] || '?']])); }
 const rp = p => Math.max(0, (100 - (p == null ? 100 : p)) / 99);
@@ -1231,6 +1232,7 @@ const T = {
     det: r => `${v(r.p)} M de puissance · ` + (HEROS[r.n.toLowerCase()] ? `héros ${v(HEROS[r.n.toLowerCase()][0])} M (${HEROS[r.n.toLowerCase()][1]}e du serveur)` : 'héros : hors top 200 du serveur'), score: r => [r.puis, '/ 100']},
   mix: {icon: '🏆', label: 'Combiné', note: '70 % participation + 30 % puissance.', key: 'mix',
     det: r => `Participation ${r.part} · Puissance ${r.puis}`, score: r => [r.mix, '/ 100']},
+  duel: {icon: '🎯', label: 'Points VS', note: '', key: 'duel'},
   coffres: {icon: '🎁', label: 'Coffres', note: '', key: 'coffres'},
   regles: {icon: '📜', label: 'Règles', page: 'page-regles'}
 };
@@ -1278,7 +1280,8 @@ function draw() {
   const list = el('list'); list.replaceChildren();
   el('stockbox').hidden = tab !== 'coffres';
   let shown;
-  if (tab === 'coffres') {
+  if (tab === 'duel') shown = drawDuel(keep, list);
+  else if (tab === 'coffres') {
     const stock = Math.max(0, parseInt(el('stock').value, 10) || 0);
     const nb = r => r.seuils.filter(x => x <= stock).length;
     const gagnants = rows.filter(r => nb(r) > 0).length;
@@ -1302,6 +1305,33 @@ function draw() {
       list.appendChild(line(p, p <= 3 ? 'g' + p : '', r.n, r.r, t.det(r), big, small, past.length ? '📈 ' + [...past, cur].map(v).join(' → ') + unit : '', delta)); });
   }
   if (!shown.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Aucun membre ne correspond.'; list.appendChild(e); }
+}
+function drawDuel(keep, list) {
+  const S = VSD.semaines || [], W = S[0];
+  if (!W) { el('note').textContent = 'Pas encore de relevé des points VS.'; return []; }
+  const pts = W.points, prev = S[1] ? S[1].points : null;
+  const all = rows.map(r => ({r, p: pts[r.n] || 0})).sort((a, b) => b.p - a.p || byName(a.r, b.r));
+  const vals = all.map(x => x.p), tot = vals.reduce((a, b) => a + b, 0), top = vals[0] || 1;
+  const med = [...vals].sort((a, b) => a - b)[Math.floor(vals.length / 2)], zero = vals.filter(x => !x).length;
+  const M1 = x => (x / 1e6).toLocaleString('fr-FR', {maximumFractionDigits: 2});
+  const dm = x => x.slice(8, 10) + '/' + x.slice(5, 7);
+  el('note').textContent = 'Classement hebdo du duel d\'alliance, semaine du ' + dm(W.lundi) + ', relevé du ' + dm(W.releve) + ' à ' + W.releve.slice(11) + (W.final ? ' (classement final). ' : ' (duel en cours). ')
+    + 'Alliance : ' + M1(tot) + ' M de points au total, médiane ' + M1(med) + ' M, ' + zero + ' membre(s) à 0 point.'
+    + (prev ? ' ▲/▼ = écart avec la semaine du ' + dm(S[1].lundi) + '.' : ' Le suivi semaine par semaine (▲/▼ et 📈) commence au prochain relevé.');
+  const shown = all.filter(x => keep(x.r));
+  shown.forEach(x => {
+    const i = all.indexOf(x) + 1, r = x.r, p = x.p;
+    const niv = !p ? '⚪ 0 point' : p >= med ? '🟢 au-dessus de la médiane' : p >= med / 4 ? '🟠 sous la médiane' : '🔴 moins du quart de la médiane';
+    let delta = null;
+    if (prev) {
+      if (prev[r.n] == null) delta = {txt: 'nouveau', cls: ''};
+      else { const d = Math.round((p - prev[r.n]) / 1e4) / 100; delta = {txt: (d > 0 ? '▲ +' + v(d) : d < 0 ? '▼ −' + v(-d) : '= 0') + ' M', cls: d > 0 ? 'up' : d < 0 ? 'down' : ''}; }
+    }
+    const hist = S.slice(0, 6).map(w => w.points[r.n]).reverse();
+    list.appendChild(line(i, i <= 3 ? 'g' + i : '', r.n, r.r, Math.round(100 * p / top) + ' % du 1er · ' + niv, M1(p), 'M pts',
+      S.length > 1 ? '📈 ' + hist.map(h => h == null ? '–' : M1(h)).join(' → ') + ' M' : '', delta));
+  });
+  return shown.map(x => x.r);
 }
 const DUEL = [
   ['😴 Dimanche : repos', "Pas de duel aujourd'hui. Ne dépense rien d'important, lance tes longs chantiers et prépare lundi."],
@@ -1414,7 +1444,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
 el('q').oninput = draw; el('rang').onchange = draw; el('stock').oninput = draw;
 draw();
 }
-Promise.all([fetch('data.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()), fetch('cargo.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({historique: []}))]).then(([d, c]) => main(d, c))
+Promise.all([fetch('data.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()), fetch('cargo.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({historique: []})), fetch('vs.json?v=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).catch(() => ({semaines: []}))]).then(([d, c, w]) => { VSD = w; main(d, c); })
   .catch(() => { document.getElementById('sub').textContent = 'Impossible de charger le classement, réessaie dans un instant.'; });
 { // planning duel + course
   const pl = document.getElementById('planning');
