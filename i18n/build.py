@@ -36,6 +36,7 @@ def norm(s):  # compatibilité avec les clés d'origine (<a46_0>) : on numérote
     return re.sub(r'<(a|span|small|i|em|code)\d+_\d+>', r, s)
 
 JS = [  # (fragment exact du script français, anglais, allemand)
+ ("'🔁 Rotation sur 2 semaines entre les 10 plus forts en héros. Semaine suivante (prévision) : '", "'🔁 2-week rotation among the 10 strongest in heroes. Next week (forecast): '", "'🔁 Rotation über 2 Wochen unter den 10 Stärksten bei den Helden. Nächste Woche (Prognose): '"),
  ("'Relevé du ' + fr(HE.date) + ' : ' + L.length + ' membres de LoVS dans le top 200. Le 200e du serveur est à ' + v(HE.seuil) + ' M.'", "'Reading of ' + fr(HE.date) + ': ' + L.length + ' LoVS members in the top 200. The 200th on the server has ' + v(HE.seuil) + 'M.'", "'Stand vom ' + fr(HE.date) + ': ' + L.length + ' LoVS-Mitglieder in den Top 200. Der 200. des Servers hat ' + v(HE.seuil) + ' Mio.'"),
  ("['#', 'Membre', 'Héros', 'Place au serveur']", "['#', 'Member', 'Heroes', 'Server rank']", "['#', 'Mitglied', 'Helden', 'Platz auf dem Server']"),
  ("cell('td', v(h) + ' M')", "cell('td', v(h) + 'M')", "cell('td', v(h) + ' Mio.')"),
@@ -123,13 +124,14 @@ JS = [  # (fragment exact du script français, anglais, allemand)
  ("unit = tab === 'puis' ? ' M' : ''", "unit = tab === 'puis' ? 'M' : ''", "unit = tab === 'puis' ? ' Mio.' : ''"),
  ("' Cette semaine : les plus forts en héros, comme avant.'", "' This week: the strongest in heroes, as before.'", "' Diese Woche: die Stärksten bei den Helden, wie bisher.'"),
  ("' À partir du lundi 21 décembre : rotation entre les membres du top 200 du serveur en puissance des héros.'", "' From Monday 21 December: rotation among the members in the server top 200 for hero power.'", "' Ab Montag, 21. Dezember: Rotation unter den Mitgliedern in den Top 200 des Servers bei der Heldenstärke.'"),
- ("' Lundi → vendredi : rotation entre les membres du top 200 du serveur en puissance des héros.'", "' Monday → Friday: rotation among the members in the server top 200 for hero power.'", "' Montag → Freitag: Rotation unter den Mitgliedern in den Top 200 des Servers bei der Heldenstärke.'"),
+ ("' Lundi → vendredi : rotation entre les 10 membres les plus forts en puissance des héros.'", "' Monday → Friday: rotation among the 10 strongest members in hero power.'", "' Montag → Freitag: Rotation unter den 10 stärksten Mitgliedern bei der Heldenstärke.'"),
  ("' · dernier tour en semaine : '", "' · last weekday turn: '", "' · letzter Einsatz unter der Woche: '"),
  ("' · pas encore capitaine en semaine'", "' · not yet a weekday captain'", "' · noch nie Kapitän unter der Woche'"),
  ("' M de héros'", "'M hero power'", "' Mio. Heldenstärke'"),
  ("' M de héros (estimé)'", "'M hero power (estimated)'", "' Mio. Heldenstärke (geschätzt)'"),
 ]
-JS_TR = { "'Relevé du ' + fr(HE.date) + ' : ' + L.length + ' membres de LoVS dans le top 200. Le 200e du serveur est à ' + v(HE.seuil) + ' M.'": "fr(HE.date) + ' ölçümü: ilk 200 içinde ' + L.length + ' LoVS üyesi. Sunucunun 200. oyuncusu ' + v(HE.seuil) + ' M.'",
+JS_TR = { "'🔁 Rotation sur 2 semaines entre les 10 plus forts en héros. Semaine suivante (prévision) : '": "'🔁 Kahramanlarda en güçlü 10 üye arasında 2 haftalık sıra. Sonraki hafta (tahmin): '",
+ "'Relevé du ' + fr(HE.date) + ' : ' + L.length + ' membres de LoVS dans le top 200. Le 200e du serveur est à ' + v(HE.seuil) + ' M.'": "fr(HE.date) + ' ölçümü: ilk 200 içinde ' + L.length + ' LoVS üyesi. Sunucunun 200. oyuncusu ' + v(HE.seuil) + ' M.'",
  "['#', 'Membre', 'Héros', 'Place au serveur']": "['#', 'Üye', 'Kahramanlar', 'Sunucu sırası']",
  "cell('td', v(h) + ' M')": "cell('td', v(h) + ' M')",
  "rg ? rg + 'e' : '–'": "rg ? rg + '.' : '–'",
@@ -217,7 +219,7 @@ JS_TR = { "'Relevé du ' + fr(HE.date) + ' : ' + L.length + ' membres de LoVS da
  "unit = tab === 'puis' ? ' M' : ''": "unit = tab === 'puis' ? ' M' : ''",
  "' Cette semaine : les plus forts en héros, comme avant.'": "' Bu hafta: kahramanlarda en güçlüler, eskisi gibi.'",
  "' À partir du lundi 21 décembre : rotation entre les membres du top 200 du serveur en puissance des héros.'": "' 21 Aralık pazartesiden itibaren: kahraman gücünde sunucunun ilk 200 oyuncusu içindeki üyeler arasında sıra.'",
- "' Lundi → vendredi : rotation entre les membres du top 200 du serveur en puissance des héros.'": "' Pazartesi → cuma: kahraman gücünde sunucunun ilk 200 oyuncusu içindeki üyeler arasında sıra.'",
+ "' Lundi → vendredi : rotation entre les 10 membres les plus forts en puissance des héros.'": "' Pazartesi → cuma: kahraman gücünde en güçlü 10 üye arasında sıra.'",
  "' · dernier tour en semaine : '": "' · son hafta içi sırası: '",
  "' · pas encore capitaine en semaine'": "' · henüz hafta içi kaptan olmadı'",
  "' M de héros'": "' M kahraman gücü'",

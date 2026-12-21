@@ -233,6 +233,7 @@ summary::marker{color:var(--gold)}
       <h3>📋 This week's rotation</h3>
       <p class="src" id="cargo-note"></p>
       <table class="tbl" id="cargo-rot"></table>
+      <p class="src" id="cargo-next"></p>
       <p class="src">✅ = cargo already done. Beyond the agreed schedule, days are a proposal calculated automatically from the ranking, as a starting point. The real schedule is decided and announced by the R4s and the R5.</p>
     </div>
 
@@ -244,7 +245,7 @@ summary::marker{color:var(--gold)}
     <div class="card">
       <h3>🗓️ Who is captain?</h3>
       <table class="tbl">
-        <tr><th>Monday → Friday</th><td>From Monday 21 December: <b>Reserved for members in the server top 200</b> for hero power (« Total Hero Power » ranking): your squads defend the cargo, squad 1 first, then 2 and 3. These members take turns <b>in rotation</b>, one per evening: first those who have gone longest without being a weekday captain (or never), with ties going to the strongest in heroes. A place given up counts as a turn taken. If all of them have already gone that week, the strongest players outside the top 200 are taken (estimated from total power).</td></tr>
+        <tr><th>Monday → Friday</th><td><b>Reserved for the 10 strongest members in hero power</b> (server ranking « Total Hero Power »): your squads defend the cargo, squad 1 first, then 2 and 3. These 10 members take <b>turns</b>, one per evening: first those who have not been a weekday captain for the longest time (or never), and on a tie the strongest in heroes. A place given up counts as a turn taken. If all 10 have already sailed that week, the next ones in the hero ranking step in.</td></tr>
         <tr><th>Saturday</th><td>The <b>contribution champion</b> of the alliance: first place in the 🤝 Participation ranking on this site.</td></tr>
         <tr><th>Sunday</th><td>The <b>VS champion</b> (Alliance Duel) of the week. If they already did the cargo this week, the next one in the VS ranking takes it.</td></tr>
       </table>
@@ -257,7 +258,7 @@ summary::marker{color:var(--gold)}
 
     <div class="card" id="cargo-heros-card">
       <h3>🦸 Members in the server top 200 for hero power</h3>
-      <p>These are the members who take turns from Monday to Friday. Server ranking « Total Hero Power ».</p>
+      <p>The first 10 take turns from Monday to Friday. Server ranking « Total Hero Power ».</p>
       <p class="src" id="cargo-heros-note"></p>
       <div style="overflow-x:auto"><table class="tbl" id="cargo-heros"></table></div>
     </div>
@@ -1402,16 +1403,18 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
   const byP = HE ? [...rows].sort((a, b) => b.hero.h - a.hero.h || (b.p || 0) - (a.p || 0)) : [...rows].sort((a, b) => a.pl_puis - b.pl_puis), byC = [...rows].sort((a, b) => a.pl_part - b.pl_part);
   const isWd = d => { const [y, m, j] = d.split('-').map(Number); return (new Date(y, m - 1, j).getDay() + 6) % 7 < 5; };
   const dern = {}; H.forEach(h => { if (h.date < semaine[0] && isWd(h.date)) { dern[lc(h.capitaine)] = h.date; if (h.cede) dern[lc(h.cede)] = h.date; } });
-  const top = byP.filter(r => r.hero && r.hero.k === 'ok').sort((a, b) => (dern[lc(a.n)] || '').localeCompare(dern[lc(b.n)] || '') || b.hero.h - a.hero.h);
+  const top = byP.filter(r => r.hero && r.hero.k === 'ok').slice(0, 10).sort((a, b) => (dern[lc(a.n)] || '').localeCompare(dern[lc(b.n)] || '') || b.hero.h - a.hero.h);
   const ROT = '2026-12-21', useRot = semaine[0] >= ROT;
   const byW = HE && useRot ? [...top, ...byP.filter(r => !top.includes(r))] : byP;
-  const dernTxt = r => useRot && r.hero && r.hero.k === 'ok' ? (dern[lc(r.n)] ? ' · last weekday turn: ' + fr(dern[lc(r.n)]) : ' · not yet a weekday captain') : '';
+  const dernTxt = r => useRot && top.includes(r) ? (dern[lc(r.n)] ? ' · last weekday turn: ' + fr(dern[lc(r.n)]) : ' · not yet a weekday captain') : '';
   const powTxt = r => !r.hero ? v(r.p) + 'M power' : r.hero.k === 'ok' ? v(r.hero.h) + 'M hero power' : r.hero.k === 'est' ? '≈ ' + v(Math.round(r.hero.h * 10) / 10) + 'M hero power (estimated)' : 'héros < ' + v(HE.seuil) + ' M (hors top 200) · ' + v(r.p) + 'M power';
   const cede = {}; { const seen = new Set(); semaine.forEach((d, k) => { if (k > 5 || !fait[d] || planOf(d)) { if (fait[d]) seen.add(lc(fait[d])); return; } const H0 = H.find(h => h.date === d), prop = H0 && H0.cede ? {n: H0.cede} : (k === 5 ? byC : byW).find(r => !seen.has(lc(r.n))); if (prop && lc(prop.n) !== lc(fait[d])) { cede[d] = prop.n; seen.add(lc(prop.n)); taken.add(lc(prop.n)); } seen.add(lc(fait[d])); }); }
   const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], t = el('cargo-rot');
   const cell = (tag, txt, bold) => { const x = document.createElement(tag); if (bold) { const b = document.createElement('b'); b.textContent = txt; x.appendChild(b); } else x.textContent = txt; return x; };
+  const semW = new Set();
   semaine.forEach((d, k) => {
     const tr = document.createElement('tr'), td = document.createElement('td');
+    if (k < 5 && fait[d]) { semW.add(lc(fait[d])); if (cede[d]) semW.add(lc(cede[d])); }
     tr.appendChild(cell('th', names[k] + ' ' + Number(d.slice(8)) + (d === today ? ' · tonight' : '')));
     const vsDay = k === 6 && !fait[d] && d >= today && (!planOf(d) || planOf(d) === PL.week_end);
     if (vsDay) { const pool = vsPool(), r = pool[0]; if (r) td.append(cell('span', '🏅 ' + r.n, true), ' (' + r.r + ') · #' + r.v + ' in VS' + (pool[1] ? ' · next: ' + pool[1].n : '')); else td.textContent = 'VS champion'; }
@@ -1420,10 +1423,12 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     else if (planOf(d)) { const p = planOf(d); if (p === PL.week_end) td.append(cell('span', 'Other players', true), ' · open to all volunteers'); else td.append(cell('span', '📅 ' + p, true), ' · scheduled'); }
     else {
       const pool = (k === 5 ? byC : byW).filter(r => !taken.has(lc(r.n))), r = pool[0];
-      if (r) { taken.add(lc(r.n)); td.append(cell('span', r.n, true), ' (' + r.r + ') · ' + (k === 5 ? 'participation ' + r.part + ' / 100' : powTxt(r) + dernTxt(r)) + (pool[1] ? ' · next: ' + pool[1].n : '')); }
+      if (r) { taken.add(lc(r.n)); if (k < 5) semW.add(lc(r.n)); td.append(cell('span', r.n, true), ' (' + r.r + ') · ' + (k === 5 ? 'participation ' + r.part + ' / 100' : powTxt(r) + dernTxt(r)) + (pool[1] ? ' · next: ' + pool[1].n : '')); }
     }
     tr.appendChild(td); t.appendChild(tr);
   });
+  const nxt = useRot ? top.filter(r => !semW.has(lc(r.n))).slice(0, 5) : [];
+  if (nxt.length) el('cargo-next').textContent = '🔁 2-week rotation among the 10 strongest in heroes. Next week (forecast): ' + nxt.map(r => r.n).join(' → ') + '.';
   if (PL) {
     const pt = el('cargo-plan'), hd = document.createElement('tr'); ['Date', 'Captain'].forEach(x => hd.appendChild(cell('th', x))); pt.appendChild(hd);
     for (let x = PL.debut; x <= PL.fin; ) {
@@ -1434,7 +1439,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     }
     el('cargo-plan-by').textContent = 'Schedule decided by ' + PL.decide_par + ', from ' + fr(PL.debut) + ' to ' + fr(PL.fin) + '. Rotation order: ' + PL.ordre.join(' → ') + '.' + (PL.note ? ' Changement : ' + PL.note : '');
   }
-  el('cargo-note').textContent = 'Week from ' + fr(semaine[0]) + ' to ' + fr(semaine[6]) + '. Ranking based on the data from ' + DATA.date + '. Captains who already sailed this week are left out of the proposals.' + (useRot ? ' Monday → Friday: rotation among the members in the server top 200 for hero power.' : ' This week: the strongest in heroes, as before.' + ' From Monday 21 December: rotation among the members in the server top 200 for hero power.') + ' A proposed captain who gives up their place passes their turn until the following week.';
+  el('cargo-note').textContent = 'Week from ' + fr(semaine[0]) + ' to ' + fr(semaine[6]) + '. Ranking based on the data from ' + DATA.date + '. Captains who already sailed this week are left out of the proposals.' + (useRot ? ' Monday → Friday: rotation among the 10 strongest members in hero power.' : ' This week: the strongest in heroes, as before.' + ' From Monday 21 December: rotation among the members in the server top 200 for hero power.') + ' A proposed captain who gives up their place passes their turn until the following week.';
   const hT = el('cargo-heros');
   if (!HE) el('cargo-heros-card').hidden = true;
   else {
