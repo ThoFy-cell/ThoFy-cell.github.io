@@ -172,7 +172,9 @@
   },
   {
    "date": "2026-12-25",
-   "capitaine": "ThoFy"
+   "capitaine": "ThoFy",
+   "cede": "la Fripouille",
+   "echange": true
   },
   {
    "date": "2026-12-26",

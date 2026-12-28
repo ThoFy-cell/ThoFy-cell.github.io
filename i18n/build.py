@@ -36,6 +36,7 @@ def norm(s):  # compatibilité avec les clés d'origine (<a46_0>) : on numérote
     return re.sub(r'<(a|span|small|i|em|code)\d+_\d+>', r, s)
 
 JS = [  # (fragment exact du script français, anglais, allemand)
+ ("' (échange avec ' + cede[d] + ')'", "' (swapped with ' + cede[d] + ')'", "' (Tausch mit ' + cede[d] + ')'"),
  ("'🔁 Rotation sur 2 semaines entre les 10 plus forts en héros. Semaine suivante (prévision) : '", "'🔁 2-week rotation among the 10 strongest in heroes. Next week (forecast): '", "'🔁 Rotation über 2 Wochen unter den 10 Stärksten bei den Helden. Nächste Woche (Prognose): '"),
  ("'Relevé du ' + fr(HE.date) + ' : ' + L.length + ' membres de LoVS dans le top 200. Le 200e du serveur est à ' + v(HE.seuil) + ' M.'", "'Reading of ' + fr(HE.date) + ': ' + L.length + ' LoVS members in the top 200. The 200th on the server has ' + v(HE.seuil) + 'M.'", "'Stand vom ' + fr(HE.date) + ': ' + L.length + ' LoVS-Mitglieder in den Top 200. Der 200. des Servers hat ' + v(HE.seuil) + ' Mio.'"),
  ("['#', 'Membre', 'Héros', 'Place au serveur']", "['#', 'Member', 'Heroes', 'Server rank']", "['#', 'Mitglied', 'Helden', 'Platz auf dem Server']"),
@@ -130,7 +131,8 @@ JS = [  # (fragment exact du script français, anglais, allemand)
  ("' M de héros'", "'M hero power'", "' Mio. Heldenstärke'"),
  ("' M de héros (estimé)'", "'M hero power (estimated)'", "' Mio. Heldenstärke (geschätzt)'"),
 ]
-JS_TR = { "'🔁 Rotation sur 2 semaines entre les 10 plus forts en héros. Semaine suivante (prévision) : '": "'🔁 Kahramanlarda en güçlü 10 üye arasında 2 haftalık sıra. Sonraki hafta (tahmin): '",
+JS_TR = { "' (échange avec ' + cede[d] + ')'": "' (' + cede[d] + ' ile değişim)'",
+ "'🔁 Rotation sur 2 semaines entre les 10 plus forts en héros. Semaine suivante (prévision) : '": "'🔁 Kahramanlarda en güçlü 10 üye arasında 2 haftalık sıra. Sonraki hafta (tahmin): '",
  "'Relevé du ' + fr(HE.date) + ' : ' + L.length + ' membres de LoVS dans le top 200. Le 200e du serveur est à ' + v(HE.seuil) + ' M.'": "fr(HE.date) + ' ölçümü: ilk 200 içinde ' + L.length + ' LoVS üyesi. Sunucunun 200. oyuncusu ' + v(HE.seuil) + ' M.'",
  "['#', 'Membre', 'Héros', 'Place au serveur']": "['#', 'Üye', 'Kahramanlar', 'Sunucu sırası']",
  "cell('td', v(h) + ' M')": "cell('td', v(h) + ' M')",
