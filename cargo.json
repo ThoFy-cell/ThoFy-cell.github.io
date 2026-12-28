@@ -275,7 +275,7 @@
  "cycle": {
   "debut": "2026-12-21",
   "fin": "2027-01-08",
-  "note": "Liste figée lundi → vendredi (décidée par ThoFy le 28 déc. 2026). Un nouveau relevé des héros ne la change pas ; prochain cycle à valider par ThoFy.",
+  "note": "Liste figée lundi → vendredi (décidée par ThoFy le 28 déc. 2026). Un nouveau relevé des héros ne la change pas. Par défaut, chaque passage prévu est considéré comme fait une fois le jour passé ; ThoFy signale les changements (échange, place laissée, absence).",
   "semaines": {
    "2026-12-28": [
     "Alison7",

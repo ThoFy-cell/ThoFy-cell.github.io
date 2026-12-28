@@ -1377,6 +1377,8 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
   const fr = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}); };
   const lundi = s => { const [y, m, d] = s.split('-').map(Number), x = new Date(y, m - 1, d); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
   const today = iso(new Date()), w0 = lundi(today);
+  Object.entries((CARGO.cycle && CARGO.cycle.semaines) || {}).forEach(([l, L]) => L.forEach((n, k) => { const [y, m, j] = l.split('-').map(Number), d = iso(new Date(y, m - 1, j + k)); if (d < today && !H.some(h => h.date === d)) H.push({date: d, capitaine: n, auto: true}); }));
+  H.sort((a, b) => a.date < b.date ? -1 : 1);
   const semaine = [0, 1, 2, 3, 4, 5, 6].map(k => { const x = new Date(w0); x.setDate(x.getDate() + k); return iso(x); });
   const fait = Object.fromEntries(H.map(h => [h.date, h.capitaine]));
   const PL = CARGO.planning || null;
