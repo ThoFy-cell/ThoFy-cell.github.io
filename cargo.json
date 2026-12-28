@@ -271,5 +271,26 @@
  "exclus": [
   "Staskang"
  ],
- "exclus_note": "Pas encore proposé comme capitaine (décision de ThoFy, 27 déc. 2026)."
+ "exclus_note": "Pas encore proposé comme capitaine (décision de ThoFy, 27 déc. 2026).",
+ "cycle": {
+  "debut": "2026-12-21",
+  "fin": "2027-01-08",
+  "note": "Liste figée lundi → vendredi (décidée par ThoFy le 28 déc. 2026). Un nouveau relevé des héros ne la change pas ; prochain cycle à valider par ThoFy.",
+  "semaines": {
+   "2026-12-28": [
+    "Alison7",
+    "Ludwig",
+    "Yurry",
+    "ThoFy",
+    "nonobzh"
+   ],
+   "2027-01-04": [
+    "Slashinsky",
+    "FHALCON",
+    "Default Username",
+    "Master of night",
+    "la Fripouille"
+   ]
+  }
+ }
 }
