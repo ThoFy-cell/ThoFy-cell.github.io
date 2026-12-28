@@ -1380,6 +1380,7 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
   const lundi = s => { const [y, m, d] = s.split('-').map(Number), x = new Date(y, m - 1, d); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
   const today = iso(new Date()), w0 = lundi(today);
   Object.entries((CARGO.cycle && CARGO.cycle.semaines) || {}).forEach(([l, L]) => L.forEach((n, k) => { const [y, m, j] = l.split('-').map(Number), d = iso(new Date(y, m - 1, j + k)); if (d < today && !H.some(h => h.date === d)) H.push({date: d, capitaine: n, auto: true}); }));
+  Object.entries(CARGO.prevus || {}).forEach(([d, n]) => { if (d < today && !H.some(h => h.date === d)) H.push({date: d, capitaine: n, auto: true}); });
   H.sort((a, b) => a.date < b.date ? -1 : 1);
   const semaine = [0, 1, 2, 3, 4, 5, 6].map(k => { const x = new Date(w0); x.setDate(x.getDate() + k); return iso(x); });
   const fait = Object.fromEntries(H.map(h => [h.date, h.capitaine]));
@@ -1419,15 +1420,15 @@ el('go-rank').onclick = el('go-rank2').onclick = () => { tab = 'part'; history.r
     const tr = document.createElement('tr'), td = document.createElement('td');
     if (k < 5 && fait[d]) { semW.add(lc(fait[d])); if (cede[d]) semW.add(lc(cede[d])); }
     tr.appendChild(cell('th', names[k] + ' ' + Number(d.slice(8)) + (d === today ? ' · heute Abend' : '')));
-    const vsDay = k === 6 && !fait[d] && d >= today && (!planOf(d) || planOf(d) === PL.week_end);
+    const PRV = CARGO.prevus || {}, vsDay = k === 6 && !PRV[d] && !fait[d] && d >= today && (!planOf(d) || planOf(d) === PL.week_end);
     if (vsDay) { const pool = vsPool(), r = pool[0]; if (r) td.append(cell('span', '🏅 ' + r.n, true), ' (' + r.r + ') · ' + r.v + '. im VS' + (pool[1] ? ' · danach: ' + pool[1].n : '')); else td.textContent = 'VS-Champion'; }
     else if (fait[d]) { td.append(cell('span', '✅ ' + fait[d], true), ' · erledigt'); if (cede[d]) { const H1 = H.find(h => h.date === d); td.append(H1 && H1.echange ? ' (Tausch mit ' + cede[d] + ')' : ' (' + cede[d] + ' hat seinen Platz abgegeben)'); } }
     else if (d < today) td.textContent = '– kein Frachtschiff erfasst';
     else if (planOf(d)) { const p = planOf(d); if (p === PL.week_end) td.append(cell('span', 'Andere Spieler', true), ' · offen für alle Freiwilligen'); else td.append(cell('span', '📅 ' + p, true), ' · laut Plan'); }
     else {
-      const fixe = k < 5 && LW && LW[k] ? (rows.find(x => lc(x.n) === lc(LW[k])) || {n: LW[k], r: '?'}) : null;
+      const nf = PRV[d] || (k < 5 && LW && LW[k]), fixe = nf ? (rows.find(x => lc(x.n) === lc(nf)) || {n: nf, r: '?'}) : null;
       const pool = fixe ? [fixe] : (k === 5 ? byC : byW).filter(r => !taken.has(lc(r.n))), r = pool[0];
-      if (r) { taken.add(lc(r.n)); if (k < 5) semW.add(lc(r.n)); td.append(cell('span', r.n, true), ' (' + r.r + ') · ' + (k === 5 ? 'Beteiligung ' + r.part + ' / 100' : fixe ? (r.hero ? powTxt(r) : '') : powTxt(r) + dernTxt(r)) + (pool[1] ? ' · danach: ' + pool[1].n : '')); }
+      if (r) { taken.add(lc(r.n)); if (k < 5) semW.add(lc(r.n)); td.append(cell('span', (k === 6 ? '🏅 ' : '') + r.n, true), ' (' + r.r + ')' + (k === 6 ? '' : ' · ' + (k === 5 ? 'Beteiligung ' + r.part + ' / 100' : fixe ? (r.hero ? powTxt(r) : '') : powTxt(r) + dernTxt(r))) + (pool[1] ? ' · danach: ' + pool[1].n : '')); }
     }
     tr.appendChild(td); t.appendChild(tr);
   });
